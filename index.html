@@ -643,4 +643,657 @@ const QUESTIONS = [
       "放熱量減少：心拍抑制・皮膚血管拡張 ／ 発熱量増加：チロキシン分泌抑制"
     ],
     answer: "放熱量減少：立毛筋収縮・皮膚血管収縮・心拍促進 ／ 発熱量増加：アドレナリン・糖質コルチコイド・チロキシンによる筋肉・肝臓での代謝促進",
-    explain: "寒冷時は交感神経により立毛筋収縮・皮膚血
+    explain: "寒冷時は交感神経により立毛筋収縮・皮膚血管収縮・心拍促進が起こり（○放熱量減少）、さらにアドレナリン・糖質コルチコイド・チロキシンが筋肉・肝臓の代謝を促進します（●発熱量増加）。"
+  },
+  {
+    id: "q30", unit: "u4", page: "p.63", hot: true, type: "choice",
+    text: "体温が「上昇」したとき（温熱刺激）の調節において、立毛筋の弛緩と皮膚の血管の拡張を引き起こす直接的な仕組みはどれか。",
+    choices: [
+      "副交感神経からの作用の促進",
+      "交感神経からの作用の停止",
+      "アドレナリンの分泌促進",
+      "チロキシンの分泌促進"
+    ],
+    answer: "交感神経からの作用の停止",
+    explain: "立毛筋と皮膚血管には副交感神経が分布していないため、「交感神経からの作用停止」によって弛緩・拡張し放熱量を増やします！一方、発汗は交感神経によって促進されます。"
+  },
+
+  // ================= Unit 5: 生体防御・自然免疫 (p.64-67) =================
+  {
+    id: "q31", unit: "u5", page: "p.64,66", hot: true, type: "text",
+    text: "物理的・化学的防御において、だ液・汗・涙に含まれ、細菌の細胞壁を破壊する酵素を何というか。",
+    answer: ["リゾチーム"],
+    explain: "皮膚表面の角質層（死細胞）、だ液・汗・涙に含まれるリゾチーム、胃液（強酸性 pH1〜2）や皮脂（弱酸性）、粘膜・繊毛が物理的・化学的防御にあたります。"
+  },
+  {
+    id: "q32", unit: "u5", page: "p.64", hot: true, type: "choice",
+    text: "免疫に関わる細胞のうち、「食細胞（自然免疫）」と「リンパ球（獲得免疫）」の正しい分類はどれか。（※NK細胞はリンパ球だが自然免疫に働く）",
+    choices: [
+      "食細胞：好中球・マクロファージ・樹状細胞 ／ 獲得免疫のリンパ球：ヘルパーT細胞・キラーT細胞・B細胞",
+      "食細胞：B細胞・好中球・NK細胞 ／ 獲得免疫のリンパ球：マクロファージ・樹状細胞",
+      "食細胞：好中球・キラーT細胞 ／ 獲得免疫のリンパ球：樹状細胞・B細胞",
+      "食細胞：マクロファージ・NK細胞 ／ 獲得免疫のリンパ球：好中球・ヘルパーT細胞"
+    ],
+    answer: "食細胞：好中球・マクロファージ・樹状細胞 ／ 獲得免疫のリンパ球：ヘルパーT細胞・キラーT細胞・B細胞",
+    explain: "p.64の分類図そのままです！NK細胞はリンパ球ですが自然免疫に関わります。"
+  },
+  {
+    id: "q33", unit: "u5", page: "p.64", hot: false, type: "choice",
+    text: "自然免疫と獲得免疫の特徴を比較した記述として正しいものはどれか。",
+    choices: [
+      "自然免疫は即座に排除にあたり（24時間以内）免疫記憶がある。獲得免疫は7〜10日かかり免疫記憶がない。",
+      "自然免疫は即座に排除にあたり（24時間以内）免疫記憶はない。獲得免疫は特異的に認識し1回目の応答には7〜10日かかるが免疫記憶がある。",
+      "自然免疫も獲得免疫も免疫記憶があり、抗原提示を必要とする。",
+      "自然免疫は獲得免疫を活性化しない。"
+    ],
+    answer: "自然免疫は即座に排除にあたり（24時間以内）免疫記憶はない。獲得免疫は特異的に認識し1回目の応答には7〜10日かかるが免疫記憶がある。",
+    explain: "自然免疫と獲得免疫は互いに活性化しあって非自己の排除にあたります（例：樹状細胞が抗原提示し、ヘルパーT細胞が好中球やマクロファージを活性化）。"
+  },
+  {
+    id: "q34", unit: "u5", page: "p.65", hot: true, type: "choice",
+    text: "免疫細胞の「産生・分化（一次リンパ器官）」に関わる組織・器官の説明として正しいものはどれか。",
+    choices: [
+      "骨髄：T細胞の成熟が行われる ／ 胸腺：B細胞の成熟が行われる",
+      "骨髄：血球やリンパ球などの産生・分化を行い、B細胞の成熟も行われる ／ 胸腺：骨髄で作られた未熟な細胞からT細胞の成熟が行われる",
+      "脾臓：T細胞の成熟が行われる ／ パイエル板：B細胞の産生が行われる",
+      "リンパ節：赤血球や白血球の産生を行う"
+    ],
+    answer: "骨髄：血球やリンパ球などの産生・分化を行い、B細胞の成熟も行われる ／ 胸腺：骨髄で作られた未熟な細胞からT細胞の成熟が行われる",
+    explain: "B細胞はBone marrow（骨髄）のB、T細胞はThymus（胸腺）のTです。病原体侵入防御（二次リンパ器官）はリンパ節・パイエル板（小腸）・脾臓（血液中の病原体）・扁桃腺（鼻腔・口腔・咽頭）です。"
+  },
+  {
+    id: "q35", unit: "u5", page: "p.65", hot: true, type: "text",
+    text: "小腸にあり、腸管から侵入した病原体に対する免疫反応が起こる組織を何というか。",
+    answer: ["パイエル板", "パイエルばん"],
+    explain: "小腸にあるリンパ組織はパイエル板です。"
+  },
+  {
+    id: "q36", unit: "u5", page: "p.66", hot: true, type: "text",
+    text: "自然免疫で多くの病原体が共通して持っている分子を認識し細胞を活性化する「パターン認識受容体」の代表例である「トル様受容体」をアルファベット3文字で何というか。",
+    answer: ["TLR", "tlr"],
+    explain: "TLR（Toll Like Receptor：トル様受容体）はパターン認識受容体の代表で、細胞膜・細胞質基質・エンドソームに存在します。"
+  },
+  {
+    id: "q37", unit: "u5", page: "p.66", hot: false, type: "choice",
+    text: "食細胞による「食作用」の説明として正しいものはどれか。",
+    choices: [
+      "病原体をエキソサイトーシスで取り込み、ゴルジ体内の酵素で分解する",
+      "病原体をエンドサイトーシスで取り込み（エンドソーム）、リソソームと合体させて酵素や強力な殺菌作用をもつ活性酸素で分解する",
+      "リソソームだけで完全にすべての抗原を分解できるため活性酸素は使わない",
+      "B細胞が主に食作用によって細菌を殺菌する"
+    ],
+    answer: "病原体をエンドサイトーシスで取り込み（エンドソーム）、リソソームと合体させて酵素や強力な殺菌作用をもつ活性酸素で分解する",
+    explain: "p.66の図の通り、エンドソーム＋リソソームの合体と活性酸素による殺菌作用が重要です。"
+  },
+  {
+    id: "q38", unit: "u5", page: "p.67", hot: true, type: "choice",
+    text: "NK細胞（ナチュラルキラー細胞）が正常細胞と感染細胞・がん細胞を見分ける仕組み（MHC）について正しいものはどれか。",
+    choices: [
+      "正常細胞はMHCクラスIを発現せず自己の成分を提示しないためNK細胞に攻撃されない",
+      "正常細胞ではMHCクラスI分子が発現し自己成分を提示しているためNK細胞は活性化しないが、感染細胞ではMHCクラスIの発現が低下したりウイルス由来のタンパク質を提示するためNK細胞が活性化し細胞ごと破壊する",
+      "NK細胞はMHCクラスIをまったく認識せず、抗体のみに結合して破壊する",
+      "ヒトのMHCはTLRと呼ばれる"
+    ],
+    answer: "正常細胞ではMHCクラスI分子が発現し自己成分を提示しているためNK細胞は活性化しないが、感染細胞ではMHCクラスIの発現が低下したりウイルス由来のタンパク質を提示するためNK細胞が活性化し細胞ごと破壊する",
+    explain: "ヒトのMHCは「HLA」といいます（TLRはパターン認識受容体）。"
+  },
+  {
+    id: "q39", unit: "u5", page: "p.67", hot: true, type: "text",
+    text: "自然免疫の全体像において、病原体によって活性化したマスト細胞が分泌し、毛細血管を拡張させ血管透過性を高める物質は何か。",
+    answer: ["ヒスタミン"],
+    explain: "マスト細胞はヒスタミンを分泌→毛細血管拡張・血管透過性亢進→白血球（好中球・マクロファージ等）が血管から組織へ移動しやすくなり、炎症反応（発赤・発熱・はれ・痛み）が起こります。"
+  },
+  {
+    id: "q40", unit: "u5", page: "p.67", hot: false, type: "text",
+    text: "免疫細胞から放出され、標的となる細胞の増殖・分化・活性化・細胞死などを誘導する情報伝達物質の総称を何というか。（例：インターロイキン、インターフェロン、ケモカイン）",
+    answer: ["サイトカイン"],
+    explain: "サイトカインは自己にも、他の免疫細胞にも作用します。補体は病原体に穴をあけて破壊する物質です。"
+  },
+
+  // ================= Unit 6: 獲得免疫・相関図 (p.68-70) =================
+  {
+    id: "q41", unit: "u6", page: "p.68", hot: true, type: "choice",
+    text: "抗体の構造（免疫グロブリン）について誤っているものはどれか。",
+    choices: [
+      "H鎖とL鎖からなり、S-S結合（ジスルフィド結合）によって接続されている",
+      "先端にある「可変部」はB細胞ごとに異なる立体構造をしており、抗原と特異的に結合する",
+      "根元側の「定常部」はどの抗体でも特定の部位で同じ構造をしている",
+      "1つのB細胞からは、刺激を受けた抗原に応じて多種類の抗体が産生される"
+    ],
+    answer: "1つのB細胞からは、刺激を受けた抗原に応じて多種類の抗体が産生される",
+    explain: "「1つのB細胞では、1種類の抗体のみが産生される」が超重要です！"
+  },
+  {
+    id: "q42", unit: "u6", page: "p.69", hot: true, type: "choice",
+    text: "ある抗原に対して獲得免疫の反応が見られない状態を「免疫寛容」という。胸腺などで行われるリンパ球の2段階の選別として正しいものはどれか。",
+    choices: [
+      "第1段階：自己のMHCを認識できる細胞のみ残す ／ 第2段階：自己の成分に反応しない細胞のみ残す（自己を攻撃するものを排除）",
+      "第1段階：自己のMHCを認識できない細胞のみ残す ／ 第2段階：自己の成分に反応する細胞のみ残す",
+      "第1段階：すべてのB細胞を破壊する ／ 第2段階：キラーT細胞のみ残す",
+      "第1段階：非自己に反応しない細胞を残す ／ 第2段階：MHCを持たない細胞を残す"
+    ],
+    answer: "第1段階：自己のMHCを認識できる細胞のみ残す ／ 第2段階：自己の成分に反応しない細胞のみ残す（自己を攻撃するものを排除）",
+    explain: "第1段階で自分のMHCを認識できないと抗原提示を受けられないため排除し、第2段階で自己成分を攻撃してしまうものを排除します。"
+  },
+  {
+    id: "q43", unit: "u6", page: "p.69", hot: true, type: "text",
+    text: "細胞性免疫において、樹状細胞などが提示した抗原（MHC分子＋抗原ペプチド）を、ヘルパーT細胞やキラーT細胞が認識するときに使う細胞表面の受容体をアルファベット3文字で何というか。",
+    answer: ["TCR", "tcr"],
+    explain: "TCR（T細胞受容体）でMHC分子に結合した抗原ペプチドを認識します。"
+  },
+  {
+    id: "q44", unit: "u6", page: "p.69", hot: false, type: "choice",
+    text: "細胞性免疫におけるそれぞれの細胞の働きとして誤っているものはどれか。",
+    choices: [
+      "樹状細胞などが食作用により抗原を取り込み分解して抗原提示をする",
+      "キラーT細胞は抗原に感染した細胞を認識し、直接攻撃して破壊する",
+      "ヘルパーT細胞はマクロファージや好中球、NK細胞の活性化を行う",
+      "キラーT細胞が形質細胞に分化して抗体を産生する"
+    ],
+    answer: "キラーT細胞が形質細胞に分化して抗体を産生する",
+    explain: "形質細胞（抗体産生細胞）に分化して抗体を産生するのは体液性免疫における「B細胞」です。なおキラーT細胞やヘルパーT細胞の一部は免疫記憶細胞になります。"
+  },
+  {
+    id: "q45", unit: "u6", page: "p.70", hot: true, type: "text",
+    text: "体液性免疫において、B細胞が増殖して分化し、抗体を大量に産生するようになる細胞を何というか。",
+    answer: ["形質細胞", "抗体産生細胞", "形質細胞（抗体産生細胞）"],
+    explain: "B細胞は表面のB細胞レセプターで抗原を認識・取り込み、ヘルパーT細胞に活性化されて増殖し、形質細胞（抗体産生細胞）に分化します。一部は免疫記憶細胞になります。"
+  },
+  {
+    id: "q46", unit: "u6", page: "p.70", hot: false, type: "choice",
+    text: "体液性免疫で産生された抗体が抗原と特異的に結合して凝集・不活化し、さらにマクロファージや好中球の食作用を促進する現象を何というか。",
+    choices: ["オプソニン化", "免疫寛容", "フィードバック調節", "エンドサイトーシス"],
+    answer: "オプソニン化",
+    explain: "p.70図の⑦「抗原と結合した抗体は、マクロファージや好中球の食作用を促進させる（オプソニン化）」です。"
+  }
+];
+
+// ================= Data for Interactive Tables & Diagrams =================
+const HORMONES_DATA = [
+  { gland: "間脳視床下部", name: "放出ホルモン / 放出抑制ホルモン", work: "前葉のホルモンの分泌調節", skel: "ペプチド" },
+  { gland: "脳下垂体前葉", name: "成長ホルモン", work: "タンパク質合成・Ca²⁺代謝促進・糖代謝促進", skel: "ペプチド" },
+  { gland: "脳下垂体前葉", name: "甲状腺刺激ホルモン", work: "甲状腺の発達と甲状腺ホルモンの分泌促進", skel: "ペプチド" },
+  { gland: "脳下垂体前葉", name: "副腎皮質刺激ホルモン", work: "副腎皮質の発達と糖質コルチコイドの分泌促進", skel: "ペプチド" },
+  { gland: "脳下垂体後葉", name: "バソプレシン", work: "腎臓、集合管での水の再吸収促進、血圧上昇", skel: "ペプチド" },
+  { gland: "甲状腺", name: "チロキシン", work: "代謝・成長の促進", skel: "アミノ酸系" },
+  { gland: "副甲状腺", name: "パラトルモン", work: "血中Ca²⁺濃度の上昇", skel: "ペプチド" },
+  { gland: "副腎髄質", name: "アドレナリン", work: "グリコーゲン分解による血中グルコース濃度上昇", skel: "アミノ酸系" },
+  { gland: "副腎皮質", name: "糖質コルチコイド", work: "タンパク質分解による血中グルコース濃度上昇", skel: "ステロイド" },
+  { gland: "副腎皮質", name: "鉱質コルチコイド", work: "じん細管でのNa⁺の再吸収を促進、K⁺の排出", skel: "ステロイド" },
+  { gland: "すい臓(ランゲルハンス島A細胞)", name: "グルカゴン", work: "グリコーゲン分解による血中グルコース濃度上昇", skel: "ペプチド" },
+  { gland: "すい臓(ランゲルハンス島B細胞)", name: "インスリン", work: "グリコーゲン合成、細胞へのグルコース取り込み促進による血中グルコース濃度低下", skel: "ペプチド" }
+];
+
+const AUTONOMIC_DATA = [
+  { organ: "瞳孔", symp: "散大", para: "縮小", opts: ["散大", "縮小"] },
+  { organ: "心臓の拍動", symp: "促進", para: "抑制", opts: ["促進", "抑制"] },
+  { organ: "排尿", symp: "抑制", para: "促進", opts: ["促進", "抑制"] },
+  { organ: "気管・気管支", symp: "拡張", para: "収縮", opts: ["拡張", "収縮"] },
+  { organ: "消化管（ぜん動）", symp: "抑制", para: "促進", opts: ["促進", "抑制"] },
+  { organ: "皮膚血管", symp: "収縮", para: "分布していない", opts: ["収縮", "拡張", "分布していない"] },
+  { organ: "汗腺（汗の分泌）", symp: "促進", para: "分布していない", opts: ["促進", "抑制", "分布していない"] },
+  { organ: "立毛筋", symp: "収縮", para: "分布していない", opts: ["収縮", "弛緩", "分布していない"] }
+];
+
+const BLOOD_TEST_FLOW = [
+  { no: "①", label: "血糖量減少を感知する場所（左側）", ans: ["間脳視床下部", "視床下部"] },
+  { no: "②", label: "①から③へ血管で運ばれる物質", ans: ["放出ホルモン"] },
+  { no: "③", label: "②を受けて刺激ホルモンを出す部位", ans: ["脳下垂体前葉"] },
+  { no: "④", label: "①から⑦（すい臓）へつながる神経", ans: ["交感神経"] },
+  { no: "⑤", label: "①から⑧（副腎髄質）へつながる神経", ans: ["交感神経"] },
+  { no: "⑥", label: "③から⑨（副腎皮質）へ作用するホルモン", ans: ["副腎皮質刺激ホルモン"] },
+  { no: "⑦", label: "グルカゴンを出す内分泌腺（臓器＋細胞名）", ans: ["すい臓ランゲルハンス島A細胞", "ランゲルハンス島A細胞"] },
+  { no: "⑧", label: "アドレナリンを出す部位", ans: ["副腎髄質"] },
+  { no: "⑨", label: "糖質コルチコイドを出す部位", ans: ["副腎皮質"] },
+  { no: "⑩", label: "③から筋肉・肝臓側へ直接作用するホルモン", ans: ["成長ホルモン"] },
+  { no: "⑪", label: "⑦から分泌されるホルモン", ans: ["グルカゴン"] },
+  { no: "⑫", label: "⑧から分泌されるホルモン", ans: ["アドレナリン"] },
+  { no: "⑬", label: "⑨から分泌されるホルモン", ans: ["糖質コルチコイド"] },
+  { no: "⑭", label: "肝臓で分解される物質", ans: ["グリコーゲン"] },
+  { no: "⑮", label: "⑭が分解されて血中へ放出される物質", ans: ["グルコース"] },
+  { no: "⑯", label: "筋肉で分解される物質", ans: ["タンパク質"] },
+  { no: "⑰", label: "⑯が分解されて血中へ放出される物質", ans: ["グルコース"] },
+  { no: "⑱", label: "血糖量増加を感知する場所（左側）", ans: ["間脳視床下部", "視床下部"] },
+  { no: "⑲", label: "⑱から⑳へつながる神経", ans: ["副交感神経"] },
+  { no: "⑳", label: "インスリンを出す内分泌腺（臓器＋細胞名）", ans: ["すい臓ランゲルハンス島B細胞", "ランゲルハンス島B細胞"] },
+  { no: "㉑", label: "⑳から分泌されるホルモン", ans: ["インスリン"] },
+  { no: "㉒", label: "肝臓・筋肉で合成の材料となる物質", ans: ["グルコース"] },
+  { no: "㉓", label: "㉒から合成される物質", ans: ["グリコーゲン"] },
+  { no: "㉔", label: "細胞内へ取り込まれる物質", ans: ["グルコース"] }
+];
+
+const IMMUNE_MAP_DATA = [
+  { key: "1", label: "図中の 1（抗原を取り込み3や4に提示）", ans: ["樹状細胞"] },
+  { key: "2", label: "図中の 2（抗原の刺激を受け3に活性化される）", ans: ["B細胞"] },
+  { key: "3", label: "図中の 3（1から抗原提示を受け2や4を活性化）", ans: ["ヘルパーT細胞"] },
+  { key: "4", label: "図中の 4（がん細胞などを直接攻撃する）", ans: ["キラーT細胞"] },
+  { key: "5", label: "図中の 5（2が分化し、抗体を分泌する）", ans: ["形質細胞", "抗体産生細胞"] },
+  { key: "X", label: "X性免疫（2・5・抗体が関わる免疫）", ans: ["体液", "体液性免疫"] },
+  { key: "Y", label: "Y性免疫（4が直接攻撃する免疫）", ans: ["細胞", "細胞性免疫"] }
+];
+
+let currentUnit = "all";
+let showAllExp = false;
+const userResults = {}; // id -> true/false
+
+function normalize(str) {
+  return (str || "")
+    .trim()
+    .replace(/\s+/g, "")
+    .replace(/　/g, "")
+    .replace(/Ａ/g, "A").replace(/Ｂ/g, "B")
+    .replace(/（/g, "(").replace(/）/g, ")")
+    .toLowerCase();
+}
+
+function updateStats() {
+  const total = QUESTIONS.length;
+  const correctCount = Object.values(userResults).filter(v => v === true).length;
+  const pct = total ? Math.round((correctCount / total) * 100) : 0;
+  document.getElementById("scoreText").textContent = `正答: ${correctCount} / ${total} 問`;
+  document.getElementById("rateText").textContent = `(${pct}%)`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+function render() {
+  const main = document.getElementById("mainContainer");
+  main.innerHTML = "";
+
+  if (currentUnit !== "drills") {
+    const unitNames = {
+      u1: "① 浸透圧・体液濃度の調節（p.52〜53, p.60）",
+      u2: "② 神経系・脳・自律神経系（p.55〜56）",
+      u3: "③ ホルモン・内分泌系（p.57〜59・小テスト）",
+      u4: "④ 血糖量・体温の調節（p.61〜63・小テスト）",
+      u5: "⑤ 生体防御・自然免疫（p.64〜67）",
+      u6: "⑥ 獲得免疫・免疫寛容・相関図（p.68〜70）"
+    };
+
+    const filtered = currentUnit === "all"
+      ? QUESTIONS
+      : QUESTIONS.filter(q => q.unit === currentUnit);
+
+    let lastUnit = "";
+    filtered.forEach((q, idx) => {
+      if (q.unit !== lastUnit) {
+        const h = document.createElement("div");
+        h.className = "section-title";
+        h.textContent = unitNames[q.unit];
+        main.appendChild(h);
+        lastUnit = q.unit;
+      }
+      main.appendChild(createQuestionCard(q, idx + 1));
+    });
+  }
+
+  if (currentUnit === "all" || currentUnit === "drills") {
+    const dh = document.createElement("div");
+    dh.className = "section-title";
+    dh.textContent = "📊 重要表・図解 完全攻略ドリル（小テスト＆定期考査必出）";
+    main.appendChild(dh);
+    renderDrills(main);
+  }
+}
+
+function createQuestionCard(q, num) {
+  const card = document.createElement("div");
+  card.className = "q-card";
+  card.id = `card_${q.id}`;
+  if (userResults[q.id] === true) card.classList.add("correct");
+  if (userResults[q.id] === false) card.classList.add("incorrect");
+
+  const unitLabel = {
+    u1: "浸透圧・体液", u2: "神経・自律神経", u3: "ホルモン",
+    u4: "血糖・体温", u5: "自然免疫", u6: "獲得免疫"
+  }[q.unit];
+
+  let inputHtml = "";
+  if (q.type === "choice") {
+    inputHtml = `<div class="choices">` + q.choices.map((c, i) => `
+      <label class="choice-label">
+        <input type="radio" name="ans_${q.id}" value="${escapeHtml(c)}">
+        <span>${escapeHtml(c)}</span>
+      </label>
+    `).join("") + `</div>`;
+  } else {
+    inputHtml = `
+      <div class="text-answer-row">
+        <input type="text" class="text-input" id="ans_${q.id}" placeholder="解答を入力してください...">
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-meta">
+      <span class="badge badge-unit">${unitLabel}</span>
+      <span class="badge badge-page">${q.page}</span>
+      ${q.hot ? '<span class="badge badge-hot">頻出・小テスト範囲</span>' : ''}
+    </div>
+    <div class="q-text">Q${num}. ${escapeHtml(q.text)}</div>
+    ${inputHtml}
+    <div class="q-footer">
+      <button class="btn btn-primary" onclick="checkOne('${q.id}')">判定する</button>
+      <button class="btn btn-outline" onclick="showAnswerOne('${q.id}')">答えを見る</button>
+    </div>
+    <div class="feedback ${showAllExp ? 'show info' : ''}" id="fb_${q.id}">
+      ${showAllExp ? `<strong>正解：</strong>${escapeHtml(Array.isArray(q.answer) ? q.answer[0] : q.answer)}<br>${escapeHtml(q.explain)}` : ''}
+    </div>
+  `;
+  return card;
+}
+
+function checkOne(id) {
+  const q = QUESTIONS.find(x => x.id === id);
+  const card = document.getElementById(`card_${id}`);
+  const fb = document.getElementById(`fb_${id}`);
+  let userVal = "";
+
+  if (q.type === "choice") {
+    const checked = document.querySelector(`input[name="ans_${id}"]:checked`);
+    if (!checked) {
+      fb.className = "feedback show info";
+      fb.innerHTML = "選択肢を選んでから判定してください。";
+      return;
+    }
+    userVal = checked.value;
+  } else {
+    userVal = document.getElementById(`ans_${id}`).value;
+    if (!userVal.trim()) {
+      fb.className = "feedback show info";
+      fb.innerHTML = "解答を入力してから判定してください。";
+      return;
+    }
+  }
+
+  let isOk = false;
+  if (q.type === "choice") {
+    isOk = userVal === q.answer;
+  } else {
+    const normUser = normalize(userVal);
+    isOk = q.answer.some(a => normalize(a) === normUser);
+  }
+
+  userResults[id] = isOk;
+  card.classList.remove("correct", "incorrect");
+  card.classList.add(isOk ? "correct" : "incorrect");
+
+  const dispAns = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+  fb.className = `feedback show ${isOk ? "ok" : "ng"}`;
+  fb.innerHTML = `<strong>${isOk ? "⭕ 正解！" : "❌ 不正解"}</strong>（正解：${escapeHtml(dispAns)}）<br>${escapeHtml(q.explain)}`;
+  updateStats();
+}
+
+function showAnswerOne(id) {
+  const q = QUESTIONS.find(x => x.id === id);
+  const fb = document.getElementById(`fb_${id}`);
+  const dispAns = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+  fb.className = "feedback show info";
+  fb.innerHTML = `<strong>正解：</strong>${escapeHtml(dispAns)}<br>${escapeHtml(q.explain)}`;
+}
+
+function gradeAllVisible() {
+  const filtered = currentUnit === "all"
+    ? QUESTIONS
+    : (currentUnit === "drills" ? [] : QUESTIONS.filter(q => q.unit === currentUnit));
+  filtered.forEach(q => checkOne(q.id));
+}
+
+function toggleAllExplanations() {
+  showAllExp = !showAllExp;
+  render();
+}
+
+function resetAll() {
+  for (const k in userResults) delete userResults[k];
+  showAllExp = false;
+  updateStats();
+  render();
+}
+
+// ================= Drills Rendering =================
+function renderDrills(container) {
+  // 1. Hormones Table Drill
+  const d1 = document.createElement("div");
+  d1.className = "drill-card";
+  const allHormoneNames = HORMONES_DATA.map(h => h.name);
+  d1.innerHTML = `
+    <h3>ドリル1：ホルモン完全網羅テーブル（p.58・小テスト）</h3>
+    <p style="font-size:0.86rem;color:var(--muted);">各内分泌腺から分泌される「ホルモン名」と「骨格」を選んで判定してください。（※小テストで満点必須の表です）</p>
+    <table class="study-table" id="hormoneTable">
+      <thead>
+        <tr><th>内分泌腺</th><th>ホルモンの名称</th><th>主な働き</th><th>骨格</th></tr>
+      </thead>
+      <tbody>
+        ${HORMONES_DATA.map((h, i) => `
+          <tr>
+            <td><strong>${h.gland}</strong></td>
+            <td>
+              <select class="cell-select" id="h_name_${i}">
+                <option value="">-- 選択 --</option>
+                ${allHormoneNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")}
+              </select>
+              <span class="ans-hint" id="h_name_hint_${i}"></span>
+            </td>
+            <td>${h.work}</td>
+            <td>
+              <select class="cell-select" id="h_skel_${i}">
+                <option value="">-- 選択 --</option>
+                <option value="ペプチド">ペプチド</option>
+                <option value="アミノ酸系">アミノ酸系</option>
+                <option value="ステロイド">ステロイド</option>
+              </select>
+              <span class="ans-hint" id="h_skel_hint_${i}"></span>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+    <button class="btn btn-primary" onclick="gradeHormoneTable()">ホルモン表を採点</button>
+    <button class="btn btn-outline" onclick="fillHormoneTable()">解答を表示</button>
+  `;
+  container.appendChild(d1);
+
+  // 2. Autonomic Nervous System Table Drill
+  const d2 = document.createElement("div");
+  d2.className = "drill-card";
+  d2.innerHTML = `
+    <h3>ドリル2：自律神経の働く方向性まとめ（p.56）</h3>
+    <p style="font-size:0.86rem;color:var(--muted);">交感神経と副交感神経が各器官に与える作用を選択してください。「分布していない」に注意！</p>
+    <table class="study-table">
+      <thead>
+        <tr><th>器官</th><th>交感神経</th><th>副交感神経</th></tr>
+      </thead>
+      <tbody>
+        ${AUTONOMIC_DATA.map((a, i) => `
+          <tr>
+            <td><strong>${a.organ}</strong></td>
+            <td>
+              <select class="cell-select" id="a_symp_${i}">
+                <option value="">-- 選択 --</option>
+                ${a.opts.map(o => `<option value="${o}">${o}</option>`).join("")}
+              </select>
+              <span class="ans-hint" id="a_symp_hint_${i}"></span>
+            </td>
+            <td>
+              <select class="cell-select" id="a_para_${i}">
+                <option value="">-- 選択 --</option>
+                ${a.opts.map(o => `<option value="${o}">${o}</option>`).join("")}
+              </select>
+              <span class="ans-hint" id="a_para_hint_${i}"></span>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+    <button class="btn btn-primary" onclick="gradeAutonomicTable()">自律神経表を採点</button>
+    <button class="btn btn-outline" onclick="fillAutonomicTable()">解答を表示</button>
+  `;
+  container.appendChild(d2);
+
+  // 3. Blood Sugar Mini-test Reproduction
+  const d3 = document.createElement("div");
+  d3.className = "drill-card";
+  d3.innerHTML = `
+    <h3>ドリル3：血糖量調節 小テスト完全再現（①〜㉔）</h3>
+    <p style="font-size:0.86rem;color:var(--muted);">テストプリント「生物基礎 血糖量調節 小テスト（24点満点）」の①〜㉔をすべて入力して練習できます。</p>
+    <div class="flow-grid">
+      ${BLOOD_TEST_FLOW.map((b, i) => `
+        <div class="flow-box">
+          <label>${b.no} ${b.label}</label>
+          <input type="text" class="cell-input" id="bs_${i}" placeholder="用語を入力">
+          <span class="ans-hint" id="bs_hint_${i}"></span>
+        </div>
+      `).join("")}
+    </div>
+    <button class="btn btn-primary" onclick="gradeBloodTest()">小テスト①〜㉔を採点</button>
+    <button class="btn btn-outline" onclick="fillBloodTest()">模範解答を表示</button>
+  `;
+  container.appendChild(d3);
+
+  // 4. Immune Map (Jikei Univ.) + Antibody Parts
+  const d4 = document.createElement("div");
+  d4.className = "drill-card";
+  d4.innerHTML = `
+    <h3>ドリル4：免疫相関図（17年 慈恵医大・p.70）＆ 抗体構造（p.68）</h3>
+    <p style="font-size:0.86rem;color:var(--muted);">細胞性免疫と体液性免疫の相関図（1〜5, X, Y）および抗体の構造（赤シートクリックで確認可）の総仕上げです。</p>
+    <div class="flow-grid">
+      ${IMMUNE_MAP_DATA.map((m, i) => `
+        <div class="flow-box">
+          <label>${m.label}</label>
+          <input type="text" class="cell-input" id="im_${i}" placeholder="用語を入力">
+          <span class="ans-hint" id="im_hint_${i}"></span>
+        </div>
+      `).join("")}
+    </div>
+    <button class="btn btn-primary" onclick="gradeImmuneMap()">相関図を採点</button>
+    <button class="btn btn-outline" onclick="fillImmuneMap()">解答を表示</button>
+    <hr style="margin:16px 0;border:none;border-top:1px solid var(--border);">
+    <p style="font-size:0.9rem;font-weight:700;">【赤シート確認】抗体の構造（クリックで表示）</p>
+    <ul style="font-size:0.9rem;margin:0;padding-left:20px;">
+      <li>抗原と特異的に結合する先端部：<span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">可変部</span></li>
+      <li>どの抗体でも同じ構造の根元部：<span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">定常部</span></li>
+      <li>Y字をつくる2種類の鎖：長い鎖 <span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">H鎖</span> と 短い鎖 <span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">L鎖</span></li>
+      <li>H鎖とL鎖、H鎖同士をつなぐ結合：<span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">S-S結合（ジスルフィド結合）</span></li>
+      <li>抗体を構成するタンパク質の総称：<span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">免疫グロブリン</span></li>
+    </ul>
+  `;
+  container.appendChild(d4);
+}
+
+// Drill grading helpers
+function gradeHormoneTable() {
+  HORMONES_DATA.forEach((h, i) => {
+    const nEl = document.getElementById(`h_name_${i}`);
+    const sEl = document.getElementById(`h_skel_${i}`);
+    const nHint = document.getElementById(`h_name_hint_${i}`);
+    const sHint = document.getElementById(`h_skel_hint_${i}`);
+
+    nEl.classList.remove("cell-ok", "cell-ng");
+    sEl.classList.remove("cell-ok", "cell-ng");
+    if (nEl.value === h.name) {
+      nEl.classList.add("cell-ok"); nHint.textContent = "";
+    } else {
+      nEl.classList.add("cell-ng"); nHint.textContent = `正解: ${h.name}`;
+    }
+    if (sEl.value === h.skel) {
+      sEl.classList.add("cell-ok"); sHint.textContent = "";
+    } else {
+      sEl.classList.add("cell-ng"); sHint.textContent = `正解: ${h.skel}`;
+    }
+  });
+}
+function fillHormoneTable() {
+  HORMONES_DATA.forEach((h, i) => {
+    document.getElementById(`h_name_${i}`).value = h.name;
+    document.getElementById(`h_skel_${i}`).value = h.skel;
+    document.getElementById(`h_name_hint_${i}`).textContent = "";
+    document.getElementById(`h_skel_hint_${i}`).textContent = "";
+    document.getElementById(`h_name_${i}`).classList.add("cell-ok");
+    document.getElementById(`h_skel_${i}`).classList.add("cell-ok");
+  });
+}
+
+function gradeAutonomicTable() {
+  AUTONOMIC_DATA.forEach((a, i) => {
+    const sEl = document.getElementById(`a_symp_${i}`);
+    const pEl = document.getElementById(`a_para_${i}`);
+    const sHint = document.getElementById(`a_symp_hint_${i}`);
+    const pHint = document.getElementById(`a_para_hint_${i}`);
+    sEl.classList.remove("cell-ok", "cell-ng");
+    pEl.classList.remove("cell-ok", "cell-ng");
+    if (sEl.value === a.symp) { sEl.classList.add("cell-ok"); sHint.textContent = ""; }
+    else { sEl.classList.add("cell-ng"); sHint.textContent = `正解: ${a.symp}`; }
+    if (pEl.value === a.para) { pEl.classList.add("cell-ok"); pHint.textContent = ""; }
+    else { pEl.classList.add("cell-ng"); pHint.textContent = `正解: ${a.para}`; }
+  });
+}
+function fillAutonomicTable() {
+  AUTONOMIC_DATA.forEach((a, i) => {
+    document.getElementById(`a_symp_${i}`).value = a.symp;
+    document.getElementById(`a_para_${i}`).value = a.para;
+    document.getElementById(`a_symp_hint_${i}`).textContent = "";
+    document.getElementById(`a_para_hint_${i}`).textContent = "";
+    document.getElementById(`a_symp_${i}`).classList.add("cell-ok");
+    document.getElementById(`a_para_${i}`).classList.add("cell-ok");
+  });
+}
+
+function gradeBloodTest() {
+  BLOOD_TEST_FLOW.forEach((b, i) => {
+    const el = document.getElementById(`bs_${i}`);
+    const hint = document.getElementById(`bs_hint_${i}`);
+    el.classList.remove("cell-ok", "cell-ng");
+    const ok = b.ans.some(a => normalize(a) === normalize(el.value));
+    if (ok) { el.classList.add("cell-ok"); hint.textContent = ""; }
+    else { el.classList.add("cell-ng"); hint.textContent = `正解: ${b.ans[0]}`; }
+  });
+}
+function fillBloodTest() {
+  BLOOD_TEST_FLOW.forEach((b, i) => {
+    const el = document.getElementById(`bs_${i}`);
+    el.value = b.ans[0];
+    el.classList.remove("cell-ng"); el.classList.add("cell-ok");
+    document.getElementById(`bs_hint_${i}`).textContent = "";
+  });
+}
+
+function gradeImmuneMap() {
+  IMMUNE_MAP_DATA.forEach((m, i) => {
+    const el = document.getElementById(`im_${i}`);
+    const hint = document.getElementById(`im_hint_${i}`);
+    el.classList.remove("cell-ok", "cell-ng");
+    const ok = m.ans.some(a => normalize(a) === normalize(el.value));
+    if (ok) { el.classList.add("cell-ok"); hint.textContent = ""; }
+    else { el.classList.add("cell-ng"); hint.textContent = `正解: ${m.ans[0]}`; }
+  });
+}
+function fillImmuneMap() {
+  IMMUNE_MAP_DATA.forEach((m, i) => {
+    const el = document.getElementById(`im_${i}`);
+    el.value = m.ans[0];
+    el.classList.remove("cell-ng"); el.classList.add("cell-ok");
+    document.getElementById(`im_hint_${i}`).textContent = "";
+  });
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+document.getElementById("unitTabs").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("tab-btn")) return;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentUnit = e.target.dataset.unit;
+  render();
+});
+
+updateStats();
+render();
+</script>
+</body>
+</html>
