@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物基礎 試験範囲 完全網羅問題集（p.52〜p.70）</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent: #dc2626;
+    --accent-light: #fef2f2;
+    --success: #15803d;
+    --success-light: #f0fdf4;
+    --warn: #b45309;
+    --warn-light: #fffbeb;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 20px 16px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #4ade80;
+    transition: width 0.3s ease;
+  }
+  .controls-bar {
+    max-width: 1100px;
+    margin: 16px auto 0;
+    padding: 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--primary-light); border-color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .action-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: opacity 0.15s, transform 0.05s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-success { background: var(--success); color: #fff; }
+
+  main {
+    max-width: 1100px;
+    margin: 16px auto 60px;
+    padding: 0 12px;
+  }
+  .section-title {
+    margin: 24px 0 12px;
+    padding: 10px 14px;
+    background: #e2e8f0;
+    border-left: 5px solid var(--primary);
+    border-radius: 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .q-card.correct { border-left: 5px solid var(--success); }
+  .q-card.incorrect { border-left: 5px solid var(--accent); }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+  }
+  .badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .badge-unit { background: var(--primary-light); color: var(--primary); }
+  .badge-hot { background: var(--accent-light); color: var(--accent); }
+  .badge-page { background: #f1f5f9; color: var(--muted); }
+
+  .q-text {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .choice-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+    font-size: 0.92rem;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .choice-label:hover { background: var(--primary-light); border-color: var(--primary); }
+  .choice-label input { margin: 0; accent-color: var(--primary); }
+
+  .text-answer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .text-input {
+    flex: 1;
+    min-width: 200px;
+    max-width: 420px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .text-input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+  .q-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--success-light); border: 1px solid #86efac; color: #14532d; }
+  .feedback.ng { background: var(--accent-light); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .feedback.info { background: var(--warn-light); border: 1px solid #fcd34d; color: #78350f; }
+
+  /* Tables & Diagrams */
+  .drill-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+  .drill-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+  table.study-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 10px 0;
+  }
+  table.study-table th, table.study-table td {
+    border: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.study-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+  }
+  .cell-select, .cell-input {
+    width: 100%;
+    min-width: 100px;
+    padding: 5px 6px;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    background: #fff;
+  }
+  .cell-ok { background: #dcfce7 !important; border-color: #16a34a !important; }
+  .cell-ng { background: #fee2e2 !important; border-color: #dc2626 !important; }
+  .ans-hint {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .flow-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    background: #f8fafc;
+  }
+  .flow-box label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .red-sheet-ans {
+    background: #dc2626;
+    color: #dc2626;
+    padding: 1px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .red-sheet-ans.revealed {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+  }
+
+  @media print {
+    header, .controls-bar, .q-footer .btn { display: none !important; }
+    .feedback { display: block !important; background: #fff !important; border: 1px dashed #ccc !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <h1>🧬 生物基礎 試験範囲 完全網羅問題集（p.52〜p.70）</h1>
+      <div class="stats-bar">
+        <span id="scoreText">正答: 0 / 0 問</span>
+        <span id="rateText">(0%)</span>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <div class="tabs" id="unitTabs">
+    <button class="tab-btn active" data-unit="all">すべて</button>
+    <button class="tab-btn" data-unit="u1">① 浸透圧・体液濃度</button>
+    <button class="tab-btn" data-unit="u2">② 神経・自律神経</button>
+    <button class="tab-btn" data-unit="u3">③ ホルモン・内分泌</button>
+    <button class="tab-btn" data-unit="u4">④ 血糖量・体温</button>
+    <button class="tab-btn" data-unit="u5">⑤ 生体防御・自然免疫</button>
+    <button class="tab-btn" data-unit="u6">⑥ 獲得免疫・相関図</button>
+    <button class="tab-btn" data-unit="drills">📊 表・図解ドリル</button>
+  </div>
+  <div class="action-btns">
+    <button class="btn btn-primary" onclick="gradeAllVisible()">表示中をまとめて採点</button>
+    <button class="btn btn-accent" onclick="toggleAllExplanations()">全解説を表示/非表示</button>
+    <button class="btn btn-outline" onclick="resetAll()">リセット</button>
+  </div>
+</div>
+
+<main id="mainContainer"></main>
+
+<script>
+const QUESTIONS = [
+  // ================= Unit 1: 浸透圧・体液濃度 (p.52-53, p.60) =================
+  {
+    id: "q1", unit: "u1", page: "p.52", hot: true, type: "choice",
+    text: "細胞膜の性質のうち、「リン脂質膜＋チャネルやポンプ等の存在により、特定の物質のみを通す性質」を何というか。",
+    choices: ["半透性", "選択的透過性", "能動輸送", "浸透圧"],
+    answer: "選択的透過性",
+    explain: "半透性は「溶媒（水分子）のみを通す性質（リン脂質膜としての性質）」、選択的透過性は「特定の物質のみを通す性質（リン脂質膜＋チャネル・ポンプ等）」です。"
+  },
+  {
+    id: "q2", unit: "u1", page: "p.52", hot: false, type: "choice",
+    text: "濃度の異なる2つの溶液が半透膜をはさんで接しているとき、水分子はどのように移動するか。",
+    choices: [
+      "溶質の濃度の高い方から低い方へ移動する",
+      "溶質の濃度の低い方から高い方へ移動する",
+      "水分子の濃度の低い方から高い方へ移動する",
+      "溶質と溶媒が同じ向きに移動する"
+    ],
+    answer: "溶質の濃度の低い方から高い方へ移動する",
+    explain: "濃度が均一になるように、水が薄い方（溶質濃度が低い方）から濃い方（溶質濃度が高い方）へ移動します。"
+  },
+  {
+    id: "q3", unit: "u1", page: "p.52", hot: true, type: "text",
+    text: "淡水性単細胞生物（ゾウリムシやミドリムシ）は、細胞内の浸透圧が細胞外より高いため体内に水が入ってくる。この水を体外へ排出する細胞小器官を何というか。",
+    answer: ["収縮胞", "しゅうしゅくほう"],
+    explain: "浸透圧とは「水を吸収する力」のことです。細胞内＞細胞外となるため水が入りますが、収縮胞を使って水を体外へ排出します。"
+  },
+  {
+    id: "q4", unit: "u1", page: "p.52", hot: true, type: "choice",
+    text: "無脊椎動物の浸透圧調節のグラフ（横軸：外液の塩分濃度、縦軸：体液中の塩分濃度）において、低張なときも高張なときも体液の塩分濃度をほぼ一定に保ち、汽水域や海と川を行き来する種にみられる曲線はどれか。",
+    choices: [
+      "直線 y = x に重なる（外液と同じ濃度に変化する）",
+      "外液が低張なときだけ水平に近い調節を示す",
+      "外液が低張なときも高張なときもほぼ一定を保つ（調節能力が高い）",
+      "外液が高張なときだけ調節を行う"
+    ],
+    answer: "外液が低張なときも高張なときもほぼ一定を保つ（調節能力が高い）",
+    explain: "グラフの a（ほぼ一定）は汽水域や回遊魚など調節能力が高い種、b（低張側で調節）は河口域、c（y=x）は調節を行わない外洋の種です。"
+  },
+  {
+    id: "q5", unit: "u1", page: "p.53", hot: true, type: "text",
+    text: "海水産の硬骨魚類は、浸透圧が「体液 ＜ 外液」であるため体から水が失われる。そこで海水を飲み、余分な塩分をえらの（　①　）から（　②　）によって排出し、体液と（　③　）な尿を少量排出する。①を漢字で答えよ。",
+    answer: ["塩類細胞", "えんるいさいぼう"],
+    explain: "海水産硬骨魚類：①塩類細胞、②能動輸送、③等張（同じ濃度）。魚類は高張な尿は作れません（ほ乳類は作れます）。"
+  },
+  {
+    id: "q6", unit: "u1", page: "p.53", hot: true, type: "choice",
+    text: "海水産と淡水産の硬骨魚類について、正しい組み合わせはどれか。",
+    choices: [
+      "海水魚：海水を飲む・えらから塩類放出・等張尿を少量 ／ 淡水魚：水を飲まない・えらから塩類吸収・低張尿を多量",
+      "海水魚：海水を飲む・えらから塩類吸収・高張尿を少量 ／ 淡水魚：水を飲む・えらから塩類放出・等張尿を多量",
+      "海水魚：水を飲まない・えらから塩類放出・低張尿を少量 ／ 淡水魚：水を飲まない・えらから塩類吸収・高張尿を多量",
+      "海水魚：海水を飲む・えらから塩類放出・低張尿を多量 ／ 淡水魚：水を飲む・えらから塩類吸収・等張尿を少量"
+    ],
+    answer: "海水魚：海水を飲む・えらから塩類放出・等張尿を少量 ／ 淡水魚：水を飲まない・えらから塩類吸収・低張尿を多量",
+    explain: "淡水魚は体外から水がどんどん浸透してくるため水は飲まず、塩類をえらから能動輸送で取り込み、体液より低張な尿を多量に排出します。"
+  },
+  {
+    id: "q7", unit: "u1", page: "p.60", hot: true, type: "text",
+    text: "体液の水分量が減少し体液濃度が上昇すると、間脳視床下部が感知して脳下垂体後葉から（　）が分泌され、腎臓の集合管での水の再吸収が促進される。",
+    answer: ["バソプレシン"],
+    explain: "バソプレシンは脳下垂体後葉から分泌（合成は視床下部）され、集合管での水の再吸収を促進し、体液濃度を低下させます。"
+  },
+  {
+    id: "q8", unit: "u1", page: "p.60", hot: true, type: "text",
+    text: "体液中のNa⁺濃度が減少すると、副腎皮質から分泌される（　）の働きにより、腎細管でのNa⁺の再吸収が促進される。",
+    answer: ["鉱質コルチコイド", "こうしつコルチコイド"],
+    explain: "鉱質コルチコイド（ステロイドホルモン）は副腎皮質から分泌され、腎細管（じん細管）でのNa⁺の再吸収を促進しK⁺の排出を促します。"
+  },
+  {
+    id: "q9", unit: "u1", page: "p.60", hot: true, type: "text",
+    text: "体液中のCa²⁺濃度が減少すると、副甲状腺から分泌される（　）の働きにより、骨からのCa²⁺の溶出が促進される。",
+    answer: ["パラトルモン"],
+    explain: "パラトルモンは副甲状腺から分泌され、血中Ca²⁺濃度を上昇させます。"
+  },
+
+  // ================= Unit 2: 神経・自律神経 (p.55-56) =================
+  {
+    id: "q10", unit: "u2", page: "p.55", hot: false, type: "choice",
+    text: "末梢神経系のうち、「感覚神経と運動神経」からなる神経系と、「交感神経と副交感神経」からなる神経系の組み合わせとして正しいものはどれか。",
+    choices: [
+      "中枢神経系 ／ 自律神経系",
+      "体性神経系 ／ 自律神経系",
+      "自律神経系 ／ 体性神経系",
+      "体性神経系 ／ 中枢神経系"
+    ],
+    answer: "体性神経系 ／ 自律神経系",
+    explain: "神経系は中枢神経系（脳・脊髄）と末梢神経系（体性神経系［感覚・運動］・自律神経系［交感・副交感］）に分類されます。"
+  },
+  {
+    id: "q11", unit: "u2", page: "p.55", hot: true, type: "text",
+    text: "ニューロン（神経細胞）の軸索の末端と、隣接する細胞との間のわずかなすき間を含む接続部を何というか。",
+    answer: ["シナプス"],
+    explain: "軸索末端から神経伝達物質が放出され、シナプスを介して次の細胞に興奮を伝えます。"
+  },
+  {
+    id: "q12", unit: "u2", page: "p.55", hot: true, type: "choice",
+    text: "脳の構造について、「脳幹」を構成する3つの部位の組み合わせとして正しいものはどれか。",
+    choices: [
+      "大脳・小脳・延髄",
+      "間脳・中脳・延髄",
+      "視床・小脳・脊髄",
+      "大脳・間脳・中脳"
+    ],
+    answer: "間脳・中脳・延髄",
+    explain: "脳幹＝間脳＋中脳＋延髄です。"
+  },
+  {
+    id: "q13", unit: "u2", page: "p.55", hot: true, type: "choice",
+    text: "「姿勢の保持や瞳孔の大きさを調節する中枢」と「呼吸、心臓の拍動、消化管運動、だ液の分泌の中枢」の組み合わせとして正しいものはどれか。",
+    choices: [
+      "間脳 ／ 小脳",
+      "中脳 ／ 延髄",
+      "小脳 ／ 延髄",
+      "大脳 ／ 中脳"
+    ],
+    answer: "中脳 ／ 延髄",
+    explain: "大脳（感覚・随意運動・記憶・思考・感情）、小脳（からだの平衡）、間脳（自律神経・内分泌の中枢）、中脳（姿勢保持・瞳孔の大きさ）、延髄（呼吸・心拍・消化管運動・だ液分泌）。"
+  },
+  {
+    id: "q14", unit: "u2", page: "p.56", hot: true, type: "text",
+    text: "交感神経と副交感神経は多くの器官に分布し、互いに逆の働きをして調節している。このような働きを何というか。（漢字2文字）",
+    answer: ["拮抗", "きっこう"],
+    explain: "互いに反対方向に作用してバランスを保つことを「拮抗（的）」に働くといいます。最高中枢は間脳の視床下部です。"
+  },
+  {
+    id: "q15", unit: "u2", page: "p.56", hot: true, type: "choice",
+    text: "交感神経の末端（効果器側）から放出される主な神経伝達物質と、交感神経が出てくる中枢部位の組み合わせとして正しいものはどれか。",
+    choices: [
+      "アセチルコリン ／ 中脳・延髄・脊髄（仙髄）",
+      "ノルアドレナリン ／ 脊髄（胸髄・腰髄）",
+      "アドレナリン ／ 間脳の視床下部",
+      "ノルアドレナリン ／ 中脳・延髄・脊髄"
+    ],
+    answer: "ノルアドレナリン ／ 脊髄（胸髄・腰髄）",
+    explain: "交感神経：ノルアドレナリン、中枢は脊髄（胸髄・腰髄）、シナプス形成場所は交感神経幹か神経節、節後神経が長い。副交感神経：アセチルコリン、中枢は中脳・延髄・脊髄（仙髄）、器官の直前でシナプス形成、節後神経が短い。"
+  },
+  {
+    id: "q16", unit: "u2", page: "p.56", hot: true, type: "choice",
+    text: "副交感神経が「分布していない」器官（組織）の組み合わせとして正しいものはどれか。",
+    choices: [
+      "瞳孔・心臓・気管",
+      "皮膚血管・汗腺・立毛筋",
+      "消化管・排尿筋・汗腺",
+      "皮膚血管・消化管・立毛筋"
+    ],
+    answer: "皮膚血管・汗腺・立毛筋",
+    explain: "皮膚血管（収縮）・汗腺（促進）・立毛筋（収縮）は交感神経のみが支配しており、副交感神経は分布していません。"
+  },
+
+  // ================= Unit 3: ホルモン・内分泌 (p.57-59 + 小テスト) =================
+  {
+    id: "q17", unit: "u3", page: "p.57", hot: false, type: "choice",
+    text: "内分泌腺と外分泌腺の違いとして正しい説明はどれか。",
+    choices: [
+      "内分泌腺は排出管を通じて血管へ出し、外分泌腺は直接体外へ出す",
+      "内分泌腺はホルモンを直接血管へ放出し、外分泌腺は排出管を通じて汗や消化液などを体外（消化管内含む）へ放出する",
+      "内分泌腺は受容体を持たず、外分泌腺は受容体を持つ",
+      "すい臓のランゲルハンス島は外分泌腺である"
+    ],
+    answer: "内分泌腺はホルモンを直接血管へ放出し、外分泌腺は排出管を通じて汗や消化液などを体外（消化管内含む）へ放出する",
+    explain: "ホルモンは内分泌腺から直接血液中に分泌され、全身に運ばれますが、特定の受容体をもつ標的器官の標的細胞にのみ作用します。"
+  },
+  {
+    id: "q18", unit: "u3", page: "p.58", hot: true, type: "choice",
+    text: "ホルモンの化学的性質（骨格）について、「アミノ酸系」に分類されるホルモンの組み合わせはどれか。",
+    choices: [
+      "インスリンとグルカゴン",
+      "糖質コルチコイドと鉱質コルチコイド",
+      "チロキシンとアドレナリン",
+      "成長ホルモンとバソプレシン"
+    ],
+    answer: "チロキシンとアドレナリン",
+    explain: "骨格の覚え方：アミノ酸系＝チロキシン・アドレナリン、ステロイド＝糖質・鉱質コルチコイド（副腎皮質ホルモン）、ペプチド＝それ以外すべて！"
+  },
+  {
+    id: "q19", unit: "u3", page: "p.58-59", hot: true, type: "text",
+    text: "間脳視床下部にある（　）細胞が、ホルモンを血液中に分泌することを神経分泌という。",
+    answer: ["神経分泌", "しんけいぶんぴつ", "しんけいぶんぴ"],
+    explain: "通常の神経細胞は神経伝達物質をシナプスに分泌しますが、視床下部の神経分泌細胞はホルモンを血管に直接分泌します。"
+  },
+  {
+    id: "q20", unit: "u3", page: "p.59", hot: true, type: "choice",
+    text: "脳下垂体前葉と後葉におけるホルモン分泌の仕組みの違いとして正しいものはどれか。",
+    choices: [
+      "前葉ホルモンは視床下部で作られ軸索を通って運ばれ、後葉ホルモンは血管を通って運ばれる",
+      "視床下部の放出ホルモン・放出抑制ホルモンが血管を通って前葉へ運ばれ前葉でホルモンが作られる。一方、後葉ホルモンは視床下部で作られ、軸索が後葉までのびて直接血管に分泌される",
+      "前葉も後葉もすべて視床下部の神経分泌細胞で作られ軸索で運ばれる",
+      "前葉には放出ホルモンは作用せず、自律神経のみが作用する"
+    ],
+    answer: "視床下部の放出ホルモン・放出抑制ホルモンが血管を通って前葉へ運ばれ前葉でホルモンが作られる。一方、後葉ホルモンは視床下部で作られ、軸索が後葉までのびて直接血管に分泌される",
+    explain: "試験頻出ポイント！後葉ホルモン（バソプレシン等）が作られる場所は「間脳視床下部」であり、後葉は分泌する場所です。"
+  },
+  {
+    id: "q21", unit: "u3", page: "p.59", hot: true, type: "text",
+    text: "チロキシンが十分に分泌されると、視床下部や脳下垂体前葉が感知して放出ホルモンや甲状腺刺激ホルモンの分泌を抑制し、チロキシンの分泌量が減少する。このような調節の仕組みを何というか。",
+    answer: ["負のフィードバック", "負のフィードバック調節"],
+    explain: "結果が原因にさかのぼって抑制する仕組みを「負のフィードバック」、促進する仕組みを「正のフィードバック」といいます。ホルモンの分泌は基本、負のフィードバックです。"
+  },
+  {
+    id: "q22", unit: "u3", page: "p.58", hot: false, type: "choice",
+    text: "甲状腺は気管の（　ア　）側にあり、副甲状腺は（　イ　）側にある。アとイの組み合わせで正しいものはどれか。",
+    choices: ["ア：前面 ／ イ：背面", "ア：背面 ／ イ：前面", "ア：左側 ／ イ：右側", "ア：上部 ／ イ：下部"],
+    answer: "ア：前面 ／ イ：背面",
+    explain: "p.57および小テストの図にある通り、甲状腺は前面、副甲状腺はその背面（裏側）に4つ付着しています。"
+  },
+  {
+    id: "q23", unit: "u3", page: "p.59", hot: false, type: "choice",
+    text: "自律神経系と内分泌系の特徴を比較した記述として誤っているものはどれか。",
+    choices: [
+      "最高中枢はどちらも間脳の視床下部である",
+      "作用経路は、自律神経系が神経、内分泌系が血液である",
+      "伝達速度は自律神経系の方が速く、作用時間は内分泌系の方が持続的である",
+      "自律神経系は主に負のフィードバック調節、内分泌系は拮抗的な調節を行う"
+    ],
+    answer: "自律神経系は主に負のフィードバック調節、内分泌系は拮抗的な調節を行う",
+    explain: "逆です！自律神経系は交感神経と副交感神経が「拮抗的」に働き、内分泌系は「フィードバック調節」を行います。"
+  },
+
+  // ================= Unit 4: 血糖量・体温調節 (p.61-63 + 小テスト) =================
+  {
+    id: "q24", unit: "u4", page: "p.61", hot: false, type: "text",
+    text: "血液中に含まれるグルコースの割合（血糖）は、ヒトでは通常約何％か。（半角数字・小数で答えよ）",
+    answer: ["0.1", "0.1%"],
+    explain: "ヒトの血糖値は約0.1%（約100mg/100mL）に保たれています。"
+  },
+  {
+    id: "q25", unit: "u4", page: "p.61", hot: true, type: "choice",
+    text: "血糖量を「上昇」させるホルモンと、主に作用する標的器官・反応の組み合わせとして正しいものはどれか。",
+    choices: [
+      "グルカゴン・アドレナリン：肝臓でグリコーゲンを分解 ／ 糖質コルチコイド：筋肉でタンパク質を分解",
+      "グルカゴン・インスリン：肝臓でグリコーゲンを分解 ／ アドレナリン：筋肉でタンパク質を合成",
+      "糖質コルチコイド：肝臓でグルコースからグリコーゲンを合成 ／ グルカゴン：細胞へグルコース取り込み",
+      "アドレナリン：副交感神経により分泌 ／ 糖質コルチコイド：視床下部から直接分泌"
+    ],
+    answer: "グルカゴン・アドレナリン：肝臓でグリコーゲンを分解 ／ 糖質コルチコイド：筋肉でタンパク質を分解",
+    explain: "グルカゴン（A細胞）とアドレナリン（副腎髄質）は交感神経の支配を受け肝臓でグリコーゲン→グルコースの分解を促進。糖質コルチコイド（副腎皮質）は前葉の副腎皮質刺激ホルモンにより分泌され筋肉のタンパク質→グルコース（および肝臓での糖新生）を促進します。"
+  },
+  {
+    id: "q26", unit: "u4", page: "p.61", hot: true, type: "choice",
+    text: "血糖量が増加したとき、すい臓のランゲルハンス島B細胞が直接または副交感神経を介して感知して分泌するホルモンとその働きはどれか。",
+    choices: [
+      "グルカゴン：肝臓・筋肉でグルコースを分解する",
+      "インスリン：肝臓・筋肉でグルコースからグリコーゲンを合成し、細胞へのグルコースの取り込みを促進する",
+      "バソプレシン：尿中へのグルコースの再吸収を促進する",
+      "インスリン：筋肉でタンパク質を分解して血中へ放出する"
+    ],
+    answer: "インスリン：肝臓・筋肉でグルコースからグリコーゲンを合成し、細胞へのグルコースの取り込みを促進する",
+    explain: "血糖を下げる唯一の代表的なホルモンがインスリン（ランゲルハンス島B細胞）です。"
+  },
+  {
+    id: "q27", unit: "u4", page: "p.62", hot: true, type: "choice",
+    text: "I型糖尿病とII型糖尿病の説明として正しいものはどれか。",
+    choices: [
+      "I型は生活習慣病で受容体の反応性が低下し、II型は自己免疫疾患でB細胞が破壊される",
+      "I型は自己免疫疾患によりランゲルハンス島B細胞が破壊されインスリンが分泌されなくなる。II型は生活習慣病でインスリン分泌量の低下や標的細胞の受容体のインスリン反応性の低下により起こる",
+      "I型もII型もA細胞が破壊されることで起こる",
+      "糖尿病では腎細管でのグルコース再吸収率が100%を超えるため尿に糖が出ない"
+    ],
+    answer: "I型は自己免疫疾患によりランゲルハンス島B細胞が破壊されインスリンが分泌されなくなる。II型は生活習慣病でインスリン分泌量の低下や標的細胞の受容体のインスリン反応性の低下により起こる",
+    explain: "腎細管での再吸収許容量を超えてしまうために尿中にグルコースが出てしまいます。重度になると脳血管障害・網膜障害・末端の壊死などが起こります。"
+  },
+  {
+    id: "q28", unit: "u4", page: "p.62", hot: false, type: "choice",
+    text: "食事後の血糖濃度・インスリン・グルカゴンの濃度変化グラフについて正しいものはどれか。",
+    choices: [
+      "食後、グルコース増加に伴いインスリンは増加し、グルカゴンは低下する",
+      "食後、グルコース増加に伴いインスリンもグルカゴンも両方増加する",
+      "食後、インスリンは低下し、グルカゴンが急増する",
+      "血中グルコース量が60mg/100mL以下のとき、インスリン分泌量が最大になる"
+    ],
+    answer: "食後、グルコース増加に伴いインスリンは増加し、グルカゴンは低下する",
+    explain: "食後は血糖を下げるためインスリンが分泌され、血糖を上げる必要はないのでグルカゴンは抑制（低下）されます。"
+  },
+  {
+    id: "q29", unit: "u4", page: "p.63", hot: true, type: "choice",
+    text: "体温が「低下」したとき（寒冷刺激）の調節のうち、「放熱量減少」に働く反応と「発熱量増加」に働く反応の正しい組み合わせはどれか。",
+    choices: [
+      "放熱量減少：立毛筋収縮・皮膚血管収縮・心拍促進 ／ 発熱量増加：アドレナリン・糖質コルチコイド・チロキシンによる筋肉・肝臓での代謝促進",
+      "放熱量減少：立毛筋弛緩・皮膚血管拡張 ／ 発熱量増加：発汗促進・代謝抑制",
+      "放熱量減少：発汗促進・皮膚血管収縮 ／ 発熱量増加：インスリン分泌促進",
+      "放熱量減少：心拍抑制・皮膚血管拡張 ／ 発熱量増加：チロキシン分泌抑制"
+    ],
+    answer: "放熱量減少：立毛筋収縮・皮膚血管収縮・心拍促進 ／ 発熱量増加：アドレナリン・糖質コルチコイド・チロキシンによる筋肉・肝臓での代謝促進",
+    explain: "寒冷時は交感神経により立毛筋収縮・皮膚血
