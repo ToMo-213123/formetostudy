@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生物基礎 定期考査・小テスト実戦予想問題集（p.52〜p.70）</title>
+<title>生物基礎 定期考査・小テスト実戦予想問題集（精密解剖図版・p.52〜p.70）</title>
 <style>
   :root {
     --ink: #111827;
     --sub: #4b5563;
-    --line: #374151;
     --border: #cbd5e1;
     --bg: #f1f5f9;
     --paper: #ffffff;
@@ -34,7 +33,7 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
   }
   .toolbar-inner {
-    max-width: 1040px;
+    max-width: 1060px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -42,16 +41,8 @@
     align-items: center;
     gap: 8px;
   }
-  .toolbar h1 {
-    margin: 0;
-    font-size: 1.05rem;
-  }
-  .toolbar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
+  .toolbar h1 { margin: 0; font-size: 1.02rem; }
+  .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .score-pill {
     background: rgba(255,255,255,0.16);
     padding: 4px 12px;
@@ -69,11 +60,11 @@
   }
   .btn-blue { background: #2563eb; color: #fff; }
   .btn-red { background: #dc2626; color: #fff; }
-  .btn-green { background: #16a34a; color: #fff; }
   .btn-gray { background: #e2e8f0; color: #1e293b; }
+  .btn-sm { padding: 3px 8px; font-size: 0.76rem; }
 
   .nav-tabs {
-    max-width: 1040px;
+    max-width: 1060px;
     margin: 12px auto 0;
     padding: 0 12px;
     display: flex;
@@ -96,7 +87,7 @@
   }
 
   .paper {
-    max-width: 1040px;
+    max-width: 1060px;
     margin: 14px auto 50px;
     padding: 0 12px;
   }
@@ -118,14 +109,9 @@
     padding-bottom: 8px;
     margin-bottom: 14px;
   }
-  .exam-header h2 {
-    margin: 0;
-    font-size: 1.12rem;
-  }
-  .exam-sub {
-    font-size: 0.8rem;
-    color: var(--sub);
-  }
+  .exam-header h2 { margin: 0; font-size: 1.12rem; }
+  .exam-sub { font-size: 0.8rem; color: var(--sub); }
+
   .word-bank {
     display: none;
     background: #f8fafc;
@@ -139,21 +125,16 @@
   .word-bank strong { color: var(--blue); }
 
   .sub-q {
-    margin-top: 16px;
-    padding-top: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
     border-top: 1px solid #e2e8f0;
   }
   .sub-q:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-  .q-lead {
-    font-weight: 700;
-    margin-bottom: 10px;
-    font-size: 0.95rem;
-  }
+  .q-lead { font-weight: 700; margin-bottom: 10px; font-size: 0.95rem; }
 
-  /* Inline blank & answer boxes */
   .blank-in {
     display: inline-block;
-    width: 145px;
+    width: 150px;
     padding: 3px 6px;
     margin: 2px 3px;
     border: none;
@@ -164,8 +145,8 @@
     text-align: center;
     color: var(--blue);
   }
-  .blank-in.short { width: 85px; }
-  .blank-in.long { width: 205px; }
+  .blank-in.short { width: 88px; }
+  .blank-in.long { width: 210px; }
   .blank-in:focus { outline: none; background: #eff6ff; border-bottom-color: var(--blue); }
 
   .sel-in {
@@ -183,7 +164,7 @@
   .ng { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
   .ans-tag {
     display: none;
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     color: var(--red);
     font-weight: 700;
     margin-left: 3px;
@@ -192,7 +173,7 @@
 
   .ans-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
     gap: 8px;
     margin-top: 10px;
   }
@@ -206,11 +187,7 @@
     padding: 5px 8px;
     font-size: 0.85rem;
   }
-  .ans-item .num {
-    font-weight: 700;
-    min-width: 26px;
-    color: var(--ink);
-  }
+  .ans-item .num { font-weight: 700; min-width: 26px; }
   .ans-item input, .ans-item select {
     flex: 1;
     min-width: 0;
@@ -221,18 +198,34 @@
     font-weight: 700;
   }
 
-  .svg-wrap {
-    width: 100%;
-    overflow-x: auto;
+  .fig-box {
+    position: relative;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    padding: 8px;
     margin: 10px 0;
     text-align: center;
+    overflow-x: auto;
+  }
+  .fig-tools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .custom-img {
+    max-width: 100%;
+    max-height: 440px;
+    border-radius: 4px;
+    display: none;
+    margin: 0 auto;
   }
   svg.diag {
     max-width: 100%;
     height: auto;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    background: #fff;
+    display: block;
+    margin: 0 auto;
   }
   svg text { font-family: "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
 
@@ -247,11 +240,7 @@
     padding: 6px 8px;
     vertical-align: middle;
   }
-  table.exam-table th {
-    background: #f1f5f9;
-    text-align: center;
-    font-weight: 700;
-  }
+  table.exam-table th { background: #f1f5f9; text-align: center; font-weight: 700; }
   table.exam-table input, table.exam-table select {
     width: 100%;
     padding: 4px 6px;
@@ -280,23 +269,14 @@
     border-radius: 4px;
     font-weight: 700;
   }
-  .block-actions {
-    margin-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .block-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 
   @media print {
-    .toolbar, .nav-tabs, .block-actions, .word-bank, .ans-tag { display: none !important; }
+    .toolbar, .nav-tabs, .block-actions, .word-bank, .ans-tag, .fig-tools { display: none !important; }
     body { background: #fff; }
     .paper { margin: 0; padding: 0; max-width: 100%; }
     .exam-block { border: none; box-shadow: none; padding: 10px 0; page-break-inside: avoid; }
-    input, select {
-      border-color: #333 !important;
-      background: #fff !important;
-      color: transparent !important;
-    }
+    input, select { border-color: #333 !important; background: #fff !important; color: transparent !important; }
   }
 </style>
 </head>
@@ -304,7 +284,7 @@
 
 <div class="toolbar">
   <div class="toolbar-inner">
-    <h1>📝 生物基礎 定期考査・小テスト実戦予想問題集（p.52〜p.70）</h1>
+    <h1>🧬 生物基礎 定期考査・小テスト実戦予想問題集（精密解剖図版・p.52〜p.70）</h1>
     <div class="toolbar-actions">
       <span class="score-pill" id="totalScore">得点: 0 / 0</span>
       <button class="btn btn-blue" onclick="gradeAll()">全問採点</button>
@@ -340,9 +320,8 @@
     <strong>【語群】</strong> 選択的透過性 ／ 半透性 ／ 収縮胞 ／ 塩類細胞 ／ 能動輸送 ／ 等張 ／ 高張 ／ 低張 ／ 少 ／ 多 ／ バソプレシン ／ 鉱質コルチコイド ／ パラトルモン ／ 集合管 ／ 腎細管 ／ 副腎皮質 ／ 副甲状腺
   </div>
 
-  <!-- 問1 -->
   <div class="sub-q">
-    <div class="q-lead">問1　細胞膜の性質と単細胞生物の浸透圧調節について、次の文の空欄に適する語を入れよ。（語句の選択は正しい方を選べ）</div>
+    <div class="q-lead">問1　細胞膜の性質と単細胞生物の浸透圧調節について空欄を埋めよ。</div>
     <p>
       (1) 細胞膜には、溶媒（水分子）のみを通す <input class="blank-in" data-ans="半透性"> と、特定の物質のみを通す <input class="blank-in" data-ans="選択的透過性"> がある。<br>
       (2) 濃度の異なる溶液が細胞膜をはさんで接したとき、溶質の濃度の
@@ -354,116 +333,125 @@
     </p>
   </div>
 
-  <!-- 問2 -->
   <div class="sub-q">
-    <div class="q-lead">問2　右の無脊椎動物の浸透圧調節のグラフ（a〜c）を見て、次の問いに答えよ。</div>
-    <div class="svg-wrap">
-      <svg class="diag" width="420" height="230" viewBox="0 0 420 230">
-        <!-- Axes -->
-        <line x1="70" y1="190" x2="380" y2="190" stroke="#111" stroke-width="2"/>
-        <line x1="70" y1="190" x2="70" y2="20" stroke="#111" stroke-width="2"/>
-        <text x="225" y="220" text-anchor="middle" font-size="13" font-weight="bold">外液の塩分濃度 (mM)</text>
-        <text x="25" y="105" text-anchor="middle" font-size="13" font-weight="bold" transform="rotate(-90 25 105)">体液中の塩分濃度 (mM)</text>
-        <text x="60" y="198" font-size="12">0</text>
-        <text x="220" y="205" font-size="12" text-anchor="middle">500</text>
-        <text x="64" y="95" font-size="12" text-anchor="end">500</text>
-        <!-- y=x line (c) -->
-        <line x1="70" y1="190" x2="350" y2="30" stroke="#111" stroke-width="1.8" stroke-dasharray="5,4"/>
-        <text x="195" y="138" font-size="14" font-weight="bold">c</text>
-        <!-- b curve -->
-        <path d="M 70 112 Q 150 105 220 90 L 350 30" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
-        <text x="150" y="96" font-size="14" font-weight="bold" fill="#1d4ed8">b</text>
-        <!-- a curve -->
-        <path d="M 70 102 Q 180 100 220 90 Q 280 78 350 68" fill="none" stroke="#dc2626" stroke-width="2.5"/>
-        <text x="315" y="62" font-size="14" font-weight="bold" fill="#dc2626">a</text>
-        <!-- horizontal reference -->
-        <line x1="70" y1="168" x2="340" y2="168" stroke="#111" stroke-width="2.2"/>
-        <text x="348" y="172" font-size="13" font-weight="bold">y = k</text>
+    <div class="q-lead">問2　無脊椎動物の浸透圧調節のグラフ（a〜c）を見て答えよ。</div>
+    <div class="fig-box">
+      <svg class="diag" width="420" height="225" viewBox="0 0 420 225">
+        <line x1="70" y1="185" x2="380" y2="185" stroke="#111" stroke-width="2"/>
+        <line x1="70" y1="185" x2="70" y2="20" stroke="#111" stroke-width="2"/>
+        <text x="225" y="215" text-anchor="middle" font-size="13" font-weight="bold">外液の塩分濃度 (mM)</text>
+        <text x="24" y="102" text-anchor="middle" font-size="13" font-weight="bold" transform="rotate(-90 24 102)">体液中の塩分濃度 (mM)</text>
+        <text x="60" y="193" font-size="12">0</text>
+        <text x="220" y="200" font-size="12" text-anchor="middle">500</text>
+        <text x="64" y="90" font-size="12" text-anchor="end">500</text>
+        <line x1="70" y1="185" x2="350" y2="25" stroke="#111" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <text x="195" y="133" font-size="14" font-weight="bold">c</text>
+        <path d="M 70 108 Q 150 101 220 86 L 350 25" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="150" y="92" font-size="14" font-weight="bold" fill="#1d4ed8">b</text>
+        <path d="M 70 98 Q 180 96 220 86 Q 280 74 350 64" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="315" y="58" font-size="14" font-weight="bold" fill="#dc2626">a</text>
+        <line x1="70" y1="163" x2="340" y2="163" stroke="#111" stroke-width="2"/>
+        <text x="348" y="167" font-size="13" font-weight="bold">y = k</text>
       </svg>
     </div>
     <p>
-      (1) グラフにおいて、y = k のように外液の濃度によらず体液の濃度が一定のとき、浸透圧調節能力は <select class="sel-in" data-ans="高い"><option value="">--</option><option>高い</option><option>低い</option></select> といえる。<br>
-      (2) 外液に対し浸透圧調節を行わない、塩類濃度が保証されている外洋に生息する種を示す線は <select class="sel-in" data-ans="c"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。<br>
-      (3) 外液が低張な（濃い・<select class="sel-in" data-ans="薄い"><option value="">--</option><option>濃い</option><option>薄い</option></select>）とき浸透圧調節を行う、河口域に生息する種を示す線は <select class="sel-in" data-ans="b"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。<br>
-      (4) 低張なときも高張なときも調節を行う、汽水域や海と川を行き来する種を示す線は <select class="sel-in" data-ans="a"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。
+      (1) y = k のように外液の濃度によらず体液の濃度が一定のとき、浸透圧調節能力は <select class="sel-in" data-ans="高い"><option value="">--</option><option>高い</option><option>低い</option></select> といえる。<br>
+      (2) 外液に対し浸透圧調節を行わない、外洋に生息する種は <select class="sel-in" data-ans="c"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。<br>
+      (3) 外液が低張な（濃い・<select class="sel-in" data-ans="薄い"><option value="">--</option><option>濃い</option><option>薄い</option></select>）とき浸透圧調節を行う、河口域に生息する種は <select class="sel-in" data-ans="b"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。<br>
+      (4) 低張なときも高張なときも調節を行う、汽水域や海と川を行き来する種は <select class="sel-in" data-ans="a"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。
     </p>
   </div>
 
-  <!-- 問3 -->
   <div class="sub-q">
-    <div class="q-lead">問3　下図の硬骨魚類の浸透圧調節について、図中の ①〜⑪ に当てはまる語句・記号を下の解答欄に答えよ。</div>
-    <div class="svg-wrap">
-      <svg class="diag" width="760" height="260" viewBox="0 0 760 260">
-        <!-- Left: Marine fish -->
-        <text x="185" y="24" text-anchor="middle" font-size="14" font-weight="bold">① 海水産の硬骨魚類（体液 [①] 外液）</text>
-        <path d="M 65 130 Q 150 65 265 110 L 325 75 L 315 130 L 325 185 L 265 150 Q 150 195 65 130 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
-        <circle cx="95" cy="115" r="5" fill="#111"/>
-        <path d="M 125 98 Q 140 130 125 162" fill="none" stroke="#334155" stroke-width="2.5"/>
-        <rect x="140" y="122" width="110" height="16" rx="5" fill="#fff" stroke="#334155" stroke-width="1.5"/>
-        <text x="195" y="134" text-anchor="middle" font-size="12" font-weight="bold">腸</text>
-        <!-- arrows marine -->
-        <line x1="30" y1="130" x2="62" y2="130" stroke="#2563eb" stroke-width="2.5"/>
-        <polygon points="62,130 54,125 54,135" fill="#2563eb"/>
-        <text x="12" y="155" font-size="11" font-weight="bold" fill="#2563eb">[②]を飲む</text>
+    <div class="q-lead">問3　下図の硬骨魚類の浸透圧調節（p.53）について、図中の ①〜⑪ に当てはまる語句・記号を答えよ。</div>
+    <div class="fig-box" id="fig_fish">
+      <div class="fig-tools">
+        <button class="btn btn-gray btn-sm" onclick="triggerUpload('fish')">📷 手元の画像に差し替え</button>
+        <button class="btn btn-gray btn-sm" onclick="resetFig('fish')" style="display:none" id="reset_fish">元の図に戻す</button>
+        <input type="file" accept="image/*" id="file_fish" style="display:none" onchange="loadCustomImg(event,'fish')">
+      </div>
+      <img class="custom-img" id="img_fish" alt="硬骨魚類画像">
+      <svg class="diag" id="svg_fish" width="760" height="280" viewBox="0 0 760 280">
+        <!-- Marine Fish -->
+        <text x="185" y="22" text-anchor="middle" font-size="14" font-weight="bold">① 海水産の硬骨魚類（浸透圧：体液 [①] 外液）</text>
+        <!-- Anatomical fish body with fins -->
+        <path d="M 60 135 C 75 110, 120 85, 175 88 L 195 62 L 228 88 C 255 95, 275 110, 290 120 L 335 80 L 322 135 L 335 190 L 290 150 C 270 165, 240 182, 185 184 L 168 205 L 152 182 C 110 176, 75 158, 60 135 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+        <circle cx="88" cy="122" r="5.5" fill="#111"/><circle cx="89" cy="120" r="1.8" fill="#fff"/>
+        <!-- Operculum & Gill arches -->
+        <path d="M 116 100 Q 134 135 116 170" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <path d="M 122 108 Q 135 135 122 162 M 127 112 Q 139 135 127 158" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <!-- Digestive tract (esophagus -> stomach -> intestine) -->
+        <path d="M 62 136 L 145 136 Q 162 136 168 152 Q 185 162 232 146 L 265 158" fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 62 136 L 145 136 Q 162 136 168 152 Q 185 162 232 146 L 265 158" fill="none" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>
+        <text x="198" y="148" font-size="11" font-weight="bold" fill="#78350f">腸</text>
+        <!-- Dorsal Kidney -->
+        <path d="M 160 112 Q 210 105 262 118 L 266 150" fill="none" stroke="#7c2d12" stroke-width="4"/>
 
-        <line x1="132" y1="150" x2="132" y2="196" stroke="#dc2626" stroke-width="2.5"/>
-        <polygon points="132,198 127,190 137,190" fill="#dc2626"/>
-        <text x="138" y="212" font-size="11" font-weight="bold" fill="#dc2626">えらの[③]から[④]で塩類放出</text>
+        <!-- Arrows Marine -->
+        <line x1="25" y1="136" x2="58" y2="136" stroke="#2563eb" stroke-width="2.5"/>
+        <polygon points="58,136 50,131 50,141" fill="#2563eb"/>
+        <text x="10" y="162" font-size="11" font-weight="bold" fill="#2563eb">[②]を飲む</text>
 
-        <line x1="210" y1="100" x2="245" y2="62" stroke="#2563eb" stroke-width="2"/>
-        <polygon points="247,60 239,63 244,69" fill="#2563eb"/>
-        <text x="250" y="58" font-size="11" font-weight="bold" fill="#2563eb">体内から水を放出</text>
+        <line x1="126" y1="164" x2="126" y2="215" stroke="#dc2626" stroke-width="2.5"/>
+        <polygon points="126,218 121,210 131,210" fill="#dc2626"/>
+        <text x="134" y="226" font-size="11" font-weight="bold" fill="#dc2626">えらの[③]から</text>
+        <text x="134" y="240" font-size="11" font-weight="bold" fill="#dc2626">[④]で塩類放出</text>
 
-        <line x1="245" y1="145" x2="270" y2="195" stroke="#2563eb" stroke-width="2"/>
-        <polygon points="272,197 265,191 273,187" fill="#2563eb"/>
-        <text x="220" y="242" font-size="11" font-weight="bold">体液と[⑤]な尿を[⑥]量排出</text>
+        <line x1="215" y1="92" x2="252" y2="56" stroke="#2563eb" stroke-width="2"/>
+        <polygon points="254,54 246,57 251,63" fill="#2563eb"/>
+        <text x="256" y="54" font-size="11" font-weight="bold" fill="#2563eb">体内から水を放出</text>
 
-        <!-- Divider -->
-        <line x1="380" y1="15" x2="380" y2="245" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,4"/>
+        <line x1="266" y1="158" x2="286" y2="212" stroke="#2563eb" stroke-width="2.5"/>
+        <polygon points="287,215 280,208 289,205" fill="#2563eb"/>
+        <text x="235" y="266" font-size="11" font-weight="bold">体液と[⑤]な尿を[⑥]量排出</text>
 
-        <!-- Right: Freshwater fish -->
-        <text x="570" y="24" text-anchor="middle" font-size="14" font-weight="bold">② 淡水産の硬骨魚類（体液 [⑦] 外液）</text>
-        <path d="M 445 130 Q 530 65 645 110 L 705 75 L 695 130 L 705 185 L 645 150 Q 530 195 445 130 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
-        <circle cx="475" cy="115" r="5" fill="#111"/>
-        <path d="M 505 98 Q 520 130 505 162" fill="none" stroke="#334155" stroke-width="2.5"/>
-        <rect x="520" y="122" width="110" height="16" rx="5" fill="#fff" stroke="#334155" stroke-width="1.5"/>
-        <text x="575" y="134" text-anchor="middle" font-size="12" font-weight="bold">腸</text>
-        <circle cx="628" cy="108" r="12" fill="#fff" stroke="#334155" stroke-width="1.5"/>
-        <text x="628" y="112" text-anchor="middle" font-size="11" font-weight="bold">腎</text>
-        <!-- arrows freshwater -->
-        <text x="392" y="134" font-size="11" font-weight="bold" fill="#475569">水は[⑧]</text>
+        <line x1="380" y1="15" x2="380" y2="265" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,4"/>
 
-        <line x1="512" y1="196" x2="512" y2="152" stroke="#dc2626" stroke-width="2.5"/>
-        <polygon points="512,150 507,158 517,158" fill="#dc2626"/>
-        <text x="470" y="212" font-size="11" font-weight="bold" fill="#dc2626">えらから[⑨]で塩類吸収</text>
+        <!-- Freshwater Fish -->
+        <text x="570" y="22" text-anchor="middle" font-size="14" font-weight="bold">② 淡水産の硬骨魚類（浸透圧：体液 [⑦] 外液）</text>
+        <path d="M 445 135 C 460 110, 505 85, 560 88 L 580 62 L 613 88 C 640 95, 660 110, 675 120 L 720 80 L 707 135 L 720 190 L 675 150 C 655 165, 625 182, 570 184 L 553 205 L 537 182 C 495 176, 460 158, 445 135 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+        <circle cx="473" cy="122" r="5.5" fill="#111"/><circle cx="474" cy="120" r="1.8" fill="#fff"/>
+        <path d="M 501 100 Q 519 135 501 170" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <path d="M 507 108 Q 520 135 507 162 M 512 112 Q 524 135 512 158" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <path d="M 447 136 L 530 136 Q 547 136 553 152 Q 570 162 617 146 L 650 158" fill="none" stroke="#b45309" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 447 136 L 530 136 Q 547 136 553 152 Q 570 162 617 146 L 650 158" fill="none" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>
+        <text x="583" y="148" font-size="11" font-weight="bold" fill="#78350f">腸</text>
+        <!-- Kidney highlighted -->
+        <path d="M 545 112 Q 595 105 647 118 L 651 150" fill="none" stroke="#7c2d12" stroke-width="5"/>
+        <circle cx="626" cy="113" r="12" fill="#fff" stroke="#7c2d12" stroke-width="1.8"/>
+        <text x="626" y="117" text-anchor="middle" font-size="11" font-weight="bold" fill="#7c2d12">腎</text>
 
-        <line x1="635" y1="62" x2="600" y2="95" stroke="#2563eb" stroke-width="2"/>
-        <polygon points="598,97 606,94 601,88" fill="#2563eb"/>
-        <text x="640" y="60" font-size="11" font-weight="bold" fill="#2563eb">体外から水が浸透</text>
+        <text x="392" y="138" font-size="11" font-weight="bold" fill="#475569">水は[⑧]</text>
+        <line x1="511" y1="215" x2="511" y2="165" stroke="#dc2626" stroke-width="2.5"/>
+        <polygon points="511,162 506,170 516,170" fill="#dc2626"/>
+        <text x="468" y="232" font-size="11" font-weight="bold" fill="#dc2626">えらから[⑨]で塩類吸収</text>
 
-        <line x1="635" y1="118" x2="650" y2="192" stroke="#2563eb" stroke-width="2.5"/>
-        <polygon points="651,195 645,188 654,186" fill="#2563eb"/>
-        <text x="575" y="242" font-size="11" font-weight="bold">体液より[⑩]な尿を[⑪]量排出</text>
+        <line x1="635" y1="58" x2="598" y2="92" stroke="#2563eb" stroke-width="2"/>
+        <polygon points="596,94 604,91 599,85" fill="#2563eb"/>
+        <text x="640" y="56" font-size="11" font-weight="bold" fill="#2563eb">体外から水が浸透</text>
+
+        <line x1="651" y1="158" x2="670" y2="215" stroke="#2563eb" stroke-width="3"/>
+        <polygon points="671,218 664,211 673,208" fill="#2563eb"/>
+        <text x="585" y="266" font-size="11" font-weight="bold">体液より[⑩]な尿を[⑪]量排出</text>
       </svg>
     </div>
     <div class="ans-grid">
       <div class="ans-item"><span class="num">①</span><select data-ans="＜"><option value="">--</option><option>＜</option><option>＞</option></select></div>
-      <div class="ans-item"><span class="num">②</span><input data-ans="海水" placeholder="語句"></div>
-      <div class="ans-item"><span class="num">③</span><input data-ans="塩類細胞" placeholder="語句"></div>
-      <div class="ans-item"><span class="num">④</span><input data-ans="能動輸送" placeholder="語句"></div>
+      <div class="ans-item"><span class="num">②</span><input data-ans="海水"></div>
+      <div class="ans-item"><span class="num">③</span><input data-ans="塩類細胞"></div>
+      <div class="ans-item"><span class="num">④</span><input data-ans="能動輸送"></div>
       <div class="ans-item"><span class="num">⑤</span><select data-ans="等張"><option value="">--</option><option>高張</option><option>等張</option><option>低張</option></select></div>
       <div class="ans-item"><span class="num">⑥</span><select data-ans="少"><option value="">--</option><option>少</option><option>多</option></select></div>
       <div class="ans-item"><span class="num">⑦</span><select data-ans="＞"><option value="">--</option><option>＜</option><option>＞</option></select></div>
-      <div class="ans-item"><span class="num">⑧</span><input data-ans="飲まない" placeholder="語句"></div>
-      <div class="ans-item"><span class="num">⑨</span><input data-ans="能動輸送" placeholder="語句"></div>
+      <div class="ans-item"><span class="num">⑧</span><input data-ans="飲まない"></div>
+      <div class="ans-item"><span class="num">⑨</span><input data-ans="能動輸送"></div>
       <div class="ans-item"><span class="num">⑩</span><select data-ans="低張"><option value="">--</option><option>高張</option><option>等張</option><option>低張</option></select></div>
       <div class="ans-item"><span class="num">⑪</span><select data-ans="多"><option value="">--</option><option>少</option><option>多</option></select></div>
     </div>
   </div>
 
-  <!-- 問4 -->
   <div class="sub-q">
-    <div class="q-lead">問4　ヒトの体液濃度の調節（p.60）について、3つの調節経路の空欄を埋めよ。</div>
+    <div class="q-lead">問4　ヒトの体液濃度の調節（p.60）のフローチャートを完成させよ。</div>
     <div class="flow-box-wrap">
       <strong>・水分量の調節：</strong>
       <span class="box-node">水分減少→体液濃度上昇</span> → <span class="box-node">間脳視床下部</span> →(神経分泌)→ <span class="box-node">脳下垂体後葉</span> →
@@ -497,75 +485,176 @@
     <button class="btn btn-gray" onclick="toggleBank('bank2')">語群を見る</button>
   </div>
   <div class="word-bank" id="bank2">
-    <strong>【語群】</strong> 中枢神経系 ／ 末梢神経系 ／ 体性神経系 ／ 自律神経系 ／ シナプス ／ 神経伝達物質 ／ 大脳 ／ 小脳 ／ 間脳 ／ 視床下部 ／ 脳下垂体 ／ 中脳 ／ 延髄 ／ 脳幹 ／ 拮抗 ／ ノルアドレナリン ／ アセチルコリン ／ 胸髄・腰髄 ／ 仙髄 ／ 交感神経幹か神経節 ／ 器官の直前
+    <strong>【語群】</strong> 中枢神経系 ／ 末梢神経系 ／ 体性神経系 ／ 自律神経系 ／ シナプス ／ 神経伝達物質 ／ 大脳 ／ 小脳 ／ 間脳 ／ 視床 ／ 視床下部 ／ 脳下垂体 ／ 中脳 ／ 延髄 ／ 脳幹 ／ 拮抗 ／ ノルアドレナリン ／ アセチルコリン
   </div>
 
-  <!-- 問1 -->
   <div class="sub-q">
-    <div class="q-lead">問1　神経系の分類、ニューロン、および脳の断面図（①〜⑦）について答えよ。</div>
+    <div class="q-lead">問1　神経系の分類、ニューロン・シナプスの図、および脳の矢状断面図（p.55）について答えよ。</div>
     <p>
-      (1) 脊椎動物の神経系は、脳と脊髄からなる <input class="blank-in" data-ans="中枢神経系"> と、感覚神経・運動神経からなる <input class="blank-in" data-ans="体性神経系"> および交感神経・副交感神経からなる <input class="blank-in" data-ans="自律神経系"> を合わせた <input class="blank-in" data-ans="末梢神経系"> に分類される。<br>
-      (2) 神経細胞（ニューロン）の軸索末端と次の細胞との接続部を <input class="blank-in" data-ans="シナプス"> といい、末端から <input class="blank-in" data-ans="神経伝達物質"> を分泌して興奮を伝える。
+      (1) 脊椎動物の神経系は、脳と脊髄からなる <input class="blank-in" data-ans="中枢神経系"> と、感覚神経・運動神経からなる <input class="blank-in" data-ans="体性神経系"> および交感神経・副交感神経からなる <input class="blank-in" data-ans="自律神経系"> を合わせた <input class="blank-in" data-ans="末梢神経系"> に分類される。
     </p>
-    <div class="svg-wrap">
-      <svg class="diag" width="460" height="250" viewBox="0 0 460 250">
-        <text x="45" y="130" font-size="16" font-weight="bold" stroke="#64748b" fill="none">前</text>
-        <text x="405" y="130" font-size="16" font-weight="bold" stroke="#64748b" fill="none">後</text>
-        <!-- Cerebrum -->
-        <path d="M 110 135 C 90 65, 190 35, 290 55 C 355 70, 365 135, 340 155 C 310 165, 285 145, 260 140 C 225 125, 175 130, 150 155 C 125 162, 115 150, 110 135 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
-        <!-- Corpus callosum -->
-        <path d="M 170 115 Q 225 90 275 115" fill="none" stroke="#64748b" stroke-width="3"/>
-        <!-- Diencephalon -->
-        <ellipse cx="220" cy="135" rx="22" ry="15" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
-        <!-- Pituitary -->
-        <circle cx="206" cy="164" r="7" fill="#fff" stroke="#334155" stroke-width="1.8"/>
-        <line x1="210" y1="150" x2="207" y2="157" stroke="#334155" stroke-width="2"/>
-        <!-- Midbrain & Medulla -->
-        <path d="M 225 148 Q 242 165 258 215 L 280 210 Q 262 160 245 142 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-        <!-- Cerebellum -->
-        <ellipse cx="308" cy="166" rx="34" ry="26" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
-        <path d="M 282 166 Q 308 158 335 166 M 285 175 Q 308 168 332 175 M 288 156 Q 308 150 328 156" fill="none" stroke="#475569" stroke-width="1.2"/>
 
-        <!-- Leader lines -->
-        <line x1="165" y1="68" x2="115" y2="38" stroke="#dc2626" stroke-width="1.6"/>
-        <text x="108" y="42" text-anchor="end" font-size="13" font-weight="bold" fill="#dc2626">①</text>
-
-        <line x1="242" y1="145" x2="345" y2="42" stroke="#dc2626" stroke-width="1.6"/>
-        <text x="352" y="46" font-size="13" font-weight="bold" fill="#dc2626">②</text>
-
-        <line x1="330" y1="158" x2="385" y2="95" stroke="#dc2626" stroke-width="1.6"/>
-        <text x="392" y="99" font-size="13" font-weight="bold" fill="#dc2626">③</text>
-
-        <line x1="268" y1="196" x2="365" y2="196" stroke="#dc2626" stroke-width="1.6"/>
-        <text x="372" y="200" font-size="13" font-weight="bold" fill="#dc2626">④</text>
-
-        <line x1="200" y1="165" x2="115" y2="178" stroke="#dc2626" stroke-width="1.6"/>
-        <text x="108" y="182" text-anchor="end" font-size="13" font-weight="bold" fill="#dc2626">⑤</text>
-
-        <line x1="215" y1="145" x2="135" y2="218" stroke="#dc2626" stroke-width="1.6"/>
-        <text x="128" y="222" text-anchor="end" font-size="13" font-weight="bold" fill="#dc2626">⑥（間脳の下部）</text>
-
-        <line x1="220" y1="132" x2="115" y2="120" stroke="#1d4ed8" stroke-width="1.6"/>
-        <text x="108" y="124" text-anchor="end" font-size="13" font-weight="bold" fill="#1d4ed8">⑦（視床＋⑥＋⑤）</text>
+    <!-- Neuron + Synapse Figure -->
+    <div class="fig-box">
+      <svg class="diag" width="600" height="135" viewBox="0 0 600 135">
+        <!-- Cell body & Dendrites -->
+        <path d="M 80 65 L 48 35 M 80 65 L 40 55 M 80 65 L 42 82 M 80 65 L 55 100 M 80 65 L 75 28" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="88" cy="65" r="20" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <circle cx="88" cy="65" r="7" fill="#64748b"/>
+        <text x="88" y="106" text-anchor="middle" font-size="11">細胞体・核</text>
+        <text x="32" y="25" font-size="11">樹状突起</text>
+        <!-- Axon -->
+        <line x1="108" y1="65" x2="290" y2="65" stroke="#334155" stroke-width="3.5"/>
+        <text x="195" y="54" text-anchor="middle" font-size="11">軸索</text>
+        <!-- Terminal branches -->
+        <path d="M 290 65 L 330 42 M 290 65 L 335 65 M 290 65 L 330 88" stroke="#334155" stroke-width="2"/>
+        <circle cx="337" cy="65" r="4" fill="#dc2626"/>
+        <text x="320" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">[A]</text>
+        <line x1="320" y1="98" x2="335" y2="70" stroke="#dc2626" stroke-width="1.2"/>
+        <!-- Zoomed Synapse -->
+        <rect x="375" y="12" width="205" height="110" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+        <line x1="341" y1="65" x2="375" y2="65" stroke="#64748b" stroke-dasharray="3,2"/>
+        <path d="M 390 42 L 445 42 C 462 42, 462 88, 445 88 L 390 88" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="436" cy="56" r="5" fill="#fff" stroke="#1e293b"/>
+        <circle cx="442" cy="72" r="5" fill="#fff" stroke="#1e293b"/>
+        <circle cx="424" cy="66" r="5" fill="#fff" stroke="#1e293b"/>
+        <!-- Neurotransmitters -->
+        <circle cx="470" cy="58" r="2.5" fill="#dc2626"/>
+        <circle cx="474" cy="68" r="2.5" fill="#dc2626"/>
+        <circle cx="468" cy="76" r="2.5" fill="#dc2626"/>
+        <!-- Postsynaptic membrane -->
+        <path d="M 555 32 L 492 32 L 492 98 L 555 98" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="480" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">[B] を分泌</text>
       </svg>
     </div>
+    <p>(2) 神経細胞の接続部 [A] は <input class="blank-in short" data-ans="シナプス"> 、そこから分泌される物質 [B] は <input class="blank-in" data-ans="神経伝達物質"> である。</p>
+
+    <!-- High-precision Sagittal Brain SVG -->
+    <div class="fig-box" id="fig_brain">
+      <div class="fig-tools">
+        <button class="btn btn-gray btn-sm" onclick="triggerUpload('brain')">📷 手元の脳画像に差し替え</button>
+        <button class="btn btn-gray btn-sm" onclick="resetFig('brain')" style="display:none" id="reset_brain">元の図に戻す</button>
+        <input type="file" accept="image/*" id="file_brain" style="display:none" onchange="loadCustomImg(event,'brain')">
+      </div>
+      <img class="custom-img" id="img_brain" alt="脳の断面画像">
+      <svg class="diag" id="svg_brain" width="600" height="330" viewBox="0 0 600 330">
+        <!-- 前 / 後 markers -->
+        <rect x="38" y="138" width="34" height="38" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <text x="55" y="164" text-anchor="middle" font-size="20" font-weight="bold" fill="#64748b">前</text>
+        <rect x="528" y="138" width="34" height="38" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <text x="545" y="164" text-anchor="middle" font-size="20" font-weight="bold" fill="#64748b">後</text>
+
+        <!-- Cerebrum outer contour with realistic sulci/gyri -->
+        <path d="M 150 184
+                 C 142 174, 138 158, 145 144 C 142 128, 152 108, 168 100
+                 C 172 82, 194 64, 218 60 C 234 46, 266 42, 294 46
+                 C 324 44, 356 54, 382 68 C 410 78, 434 102, 444 128
+                 C 454 146, 452 172, 438 188 C 425 202, 405 198, 386 194
+                 C 365 184, 345 178, 324 176
+                 C 296 174, 265 182, 232 190
+                 C 202 198, 168 196, 150 184 Z"
+              fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+
+        <!-- Internal cortical sulci lines (brain folds) -->
+        <g fill="none" stroke="#64748b" stroke-width="1.4" stroke-linecap="round">
+          <path d="M 168 100 C 184 108, 196 104, 210 112"/>
+          <path d="M 218 60 C 224 78, 218 94, 232 104"/>
+          <path d="M 264 46 C 260 66, 274 82, 268 98"/>
+          <path d="M 318 48 C 312 68, 326 84, 315 100"/>
+          <path d="M 368 62 C 354 80, 366 96, 350 108"/>
+          <path d="M 416 92 C 394 102, 404 120, 382 128"/>
+          <path d="M 442 138 C 418 140, 412 158, 392 156"/>
+          <path d="M 152 146 C 172 142, 184 156, 200 148"/>
+          <path d="M 176 184 C 190 172, 205 174, 218 164"/>
+          <path d="M 342 162 C 362 152, 376 164, 394 156"/>
+        </g>
+
+        <!-- Corpus callosum (C-shaped white matter) -->
+        <path d="M 214 156 C 216 112, 280 96, 346 118 C 364 124, 374 142, 362 154 C 352 162, 340 154, 336 144 C 315 124, 248 122, 232 156 C 228 164, 214 166, 214 156 Z"
+              fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+
+        <!-- Lateral ventricle & Fornix area -->
+        <path d="M 232 155 C 250 130, 315 130, 335 148 C 310 155, 260 158, 232 155 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+
+        <!-- Diencephalon: Thalamus & Hypothalamus -->
+        <ellipse cx="292" cy="166" rx="30" ry="17" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+        <circle cx="292" cy="166" r="4.5" fill="#94a3b8"/>
+        <!-- Hypothalamus (funnel down-anterior) -->
+        <path d="M 262 168 C 254 182, 260 198, 272 204 L 284 182 Z" fill="#fef3c7" stroke="#334155" stroke-width="1.6"/>
+        <!-- Pituitary gland (Anterior + Posterior lobes on stalk) -->
+        <line x1="268" y1="201" x2="265" y2="214" stroke="#334155" stroke-width="2.2"/>
+        <ellipse cx="261" cy="221" rx="6.5" ry="7.5" fill="#fca5a5" stroke="#334155" stroke-width="1.5"/>
+        <ellipse cx="270" cy="221" rx="5.5" ry="7" fill="#fecaca" stroke="#334155" stroke-width="1.5"/>
+
+        <!-- Midbrain, Pons bulge, Medulla -->
+        <path d="M 284 182 L 322 174 C 330 188, 332 202, 326 218 C 324 238, 332 268, 344 294 L 316 300 C 304 275, 294 252, 286 236 C 274 222, 272 202, 284 182 Z"
+              fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <!-- Midbrain highlight -->
+        <path d="M 286 183 L 320 176 L 316 196 L 282 198 Z" fill="#dbeafe" stroke="#475569" stroke-width="1"/>
+        <!-- Medulla lower division line -->
+        <path d="M 294 244 Q 312 246 326 238" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+        <!-- Cerebellum with Arbor Vitae (tree-like white matter) -->
+        <path d="M 332 198 C 350 176, 398 176, 422 202 C 436 220, 428 256, 396 266 C 368 274, 340 256, 330 232 Z"
+              fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+        <!-- Cerebellar folia & arbor vitae -->
+        <g fill="none" stroke="#475569" stroke-width="1.3">
+          <path d="M 334 218 L 368 214 L 395 198 M 368 214 L 404 218 M 368 214 L 392 240 M 355 216 L 368 248"/>
+          <path d="M 358 186 Q 385 190 412 206 M 348 242 Q 380 258 416 244"/>
+        </g>
+
+        <!-- Leader lines matching p.55 -->
+        <!-- ① 大脳 -->
+        <line x1="210" y1="88" x2="145" y2="55" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="138" y="59" text-anchor="end" font-size="14" font-weight="bold" fill="#dc2626">①</text>
+
+        <!-- ② 中脳 -->
+        <line x1="312" y1="186" x2="455" y2="62" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="462" y="66" font-size="14" font-weight="bold" fill="#dc2626">②</text>
+
+        <!-- ③ 小脳 -->
+        <line x1="406" y1="224" x2="465" y2="212" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="472" y="216" font-size="14" font-weight="bold" fill="#dc2626">③</text>
+
+        <!-- ④ 延髄 -->
+        <line x1="322" y1="268" x2="445" y2="278" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="452" y="282" font-size="14" font-weight="bold" fill="#dc2626">④</text>
+
+        <!-- ⑤ 脳下垂体 -->
+        <line x1="255" y1="221" x2="155" y2="221" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="148" y="225" text-anchor="end" font-size="14" font-weight="bold" fill="#dc2626">⑤</text>
+
+        <!-- ⑥ 視床 -->
+        <line x1="285" y1="170" x2="195" y2="255" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="188" y="259" text-anchor="end" font-size="14" font-weight="bold" fill="#dc2626">⑥</text>
+
+        <!-- ⑦ 視床下部 -->
+        <line x1="270" y1="192" x2="245" y2="288" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="238" y="292" text-anchor="end" font-size="14" font-weight="bold" fill="#dc2626">⑦</text>
+
+        <!-- ⑧ 間脳 bracket -->
+        <path d="M 110 212 L 96 212 L 96 296 L 110 296" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="88" y="258" text-anchor="end" font-size="14" font-weight="bold" fill="#1d4ed8">⑧(⑤〜⑦の総称)</text>
+      </svg>
+    </div>
+
     <div class="ans-grid">
       <div class="ans-item"><span class="num">①</span><input data-ans="大脳" placeholder="感覚・思考など"></div>
       <div class="ans-item"><span class="num">②</span><input data-ans="中脳" placeholder="姿勢・瞳孔調節"></div>
       <div class="ans-item"><span class="num">③</span><input data-ans="小脳" placeholder="からだの平衡"></div>
       <div class="ans-item"><span class="num">④</span><input data-ans="延髄" placeholder="呼吸・心拍など"></div>
       <div class="ans-item"><span class="num">⑤</span><input data-ans="脳下垂体" placeholder="ホルモン分泌"></div>
-      <div class="ans-item"><span class="num">⑥</span><input data-ans="視床下部" placeholder="自律神経等の中枢"></div>
-      <div class="ans-item"><span class="num">⑦</span><input data-ans="間脳" placeholder="部位の総称"></div>
+      <div class="ans-item"><span class="num">⑥</span><input data-ans="視床" placeholder="間脳の上側"></div>
+      <div class="ans-item"><span class="num">⑦</span><input data-ans="視床下部" placeholder="自律神経等の中枢"></div>
+      <div class="ans-item"><span class="num">⑧</span><input data-ans="間脳" placeholder="部位の総称"></div>
     </div>
     <p style="margin-top:8px;">
-      (3) 図の ⑦・②・④ を合わせて <input class="blank-in short" data-ans="脳幹"> という。また、呼吸・心臓の拍動・消化管運動・だ液の分泌の中枢は番号 <select class="sel-in" data-ans="④"><option value="">--</option><option>①</option><option>②</option><option>③</option><option>④</option><option>⑥</option></select> にある。
+      (3) 図の ⑧・②・④ を合わせて <input class="blank-in short" data-ans="脳幹"> という。また、呼吸・心臓の拍動・消化管運動・だ液の分泌の中枢は番号 <select class="sel-in" data-ans="④"><option value="">--</option><option>①</option><option>②</option><option>③</option><option>④</option><option>⑦</option></select> にある。
     </p>
   </div>
 
-  <!-- 問2 -->
   <div class="sub-q">
-    <div class="q-lead">問2　自律神経系による調節（p.56）について、下の2つの表の空欄を完成させよ。</div>
+    <div class="q-lead">問2　自律神経系による調節（p.56）について下の2つの表の空欄を完成させよ。</div>
     <p>交感神経と副交感神経は互いに <input class="blank-in short" data-ans="拮抗"> 的に働き、間脳の <input class="blank-in" data-ans="視床下部"> が最高中枢である。</p>
     <table class="exam-table">
       <thead>
@@ -650,50 +739,100 @@
     <strong>【語群】</strong> 脳下垂体 ／ 甲状腺 ／ 副甲状腺 ／ 副腎 ／ 皮質 ／ 髄質 ／ すい臓 ／ ランゲルハンス島 ／ 放出ホルモン ／ 放出抑制ホルモン ／ 成長ホルモン ／ 甲状腺刺激ホルモン ／ 副腎皮質刺激ホルモン ／ バソプレシン ／ チロキシン ／ パラトルモン ／ アドレナリン ／ 糖質コルチコイド ／ 鉱質コルチコイド ／ グルカゴン ／ インスリン ／ 神経分泌細胞 ／ 血管 ／ 軸索 ／ 負のフィードバック
   </div>
 
-  <!-- 問1 -->
   <div class="sub-q">
     <div class="q-lead">問1（ホルモン小テスト 問1再現）次の図の ①〜⑧ の内分泌腺・部位の名称を答えよ。</div>
-    <div class="svg-wrap">
-      <svg class="diag" width="560" height="270" viewBox="0 0 560 270">
-        <!-- Body outline -->
-        <circle cx="280" cy="45" r="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
-        <path d="M 268 70 L 268 85 L 220 100 L 225 220 L 335 220 L 340 100 L 292 85 L 292 70" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
-        <!-- Pituitary zoom -->
-        <circle cx="280" cy="42" r="4" fill="#dc2626"/>
-        <line x1="276" y1="42" x2="155" y2="42" stroke="#111" stroke-width="1.2"/>
-        <rect x="35" y="25" width="120" height="32" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
-        <text x="95" y="46" text-anchor="middle" font-size="13" font-weight="bold">①</text>
+    <div class="fig-box" id="fig_endo">
+      <div class="fig-tools">
+        <button class="btn btn-gray btn-sm" onclick="triggerUpload('endo')">📷 手元の画像に差し替え</button>
+        <button class="btn btn-gray btn-sm" onclick="resetFig('endo')" style="display:none" id="reset_endo">元の図に戻す</button>
+        <input type="file" accept="image/*" id="file_endo" style="display:none" onchange="loadCustomImg(event,'endo')">
+      </div>
+      <img class="custom-img" id="img_endo" alt="内分泌腺図">
+      <svg class="diag" id="svg_endo" width="640" height="310" viewBox="0 0 640 310">
+        <!-- Central human outline -->
+        <path d="M 320 22 C 302 22, 290 36, 290 54 C 290 68, 298 78, 306 82 L 306 95 L 255 112 C 242 116, 238 128, 240 145 L 246 218 L 265 218 L 268 148 L 274 285 L 366 285 L 372 148 L 375 218 L 394 218 L 400 145 C 402 128, 398 116, 385 112 L 334 95 L 334 82 C 342 78, 350 68, 350 54 C 350 36, 338 22, 320 22 Z"
+              fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+        <!-- Trachea in neck -->
+        <rect x="315" y="84" width="10" height="34" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+        <!-- Butterfly Thyroid in body -->
+        <path d="M 310 92 Q 320 97 330 92 Q 335 104 326 108 Q 320 102 314 108 Q 305 104 310 92 Z" fill="#fca5a5" stroke="#7f1d1d" stroke-width="1"/>
+        <!-- Kidneys & Adrenals in body -->
+        <ellipse cx="294" cy="186" rx="11" ry="16" fill="#cbd5e1" stroke="#475569"/>
+        <ellipse cx="346" cy="186" rx="11" ry="16" fill="#cbd5e1" stroke="#475569"/>
+        <polygon points="284,173 295,158 304,173" fill="#fde047" stroke="#854d0e"/>
+        <polygon points="336,173 345,158 356,173" fill="#fde047" stroke="#854d0e"/>
+        <!-- Pancreas in body -->
+        <path d="M 300 164 Q 328 156 352 164 Q 332 174 302 172 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="1"/>
 
-        <!-- Thyroid front & Parathyroid back -->
-        <path d="M 270 84 Q 280 90 290 84 Q 294 98 286 102 Q 280 94 274 102 Q 266 98 270 84 Z" fill="#fca5a5" stroke="#111" stroke-width="1.2"/>
-        <line x1="290" y1="88" x2="395" y2="55" stroke="#111" stroke-width="1.2"/>
-        <rect x="395" y="38" width="125" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
-        <text x="457" y="58" text-anchor="middle" font-size="13" font-weight="bold">⑤（前面）</text>
+        <!-- ① Pituitary zoomed inset (top left) -->
+        <line x1="316" y1="54" x2="215" y2="54" stroke="#111" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <circle cx="318" cy="54" r="4" fill="#dc2626"/>
+        <g transform="translate(80,15)">
+          <rect x="0" y="0" width="135" height="72" rx="6" fill="#fff" stroke="#475569"/>
+          <path d="M 35 10 Q 55 25 60 36 M 85 10 Q 70 25 68 36" fill="none" stroke="#475569" stroke-width="2"/>
+          <ellipse cx="52" cy="48" rx="14" ry="14" fill="#fca5a5" stroke="#111" stroke-width="1.5"/>
+          <ellipse cx="76" cy="48" rx="11" ry="13" fill="#fed7aa" stroke="#111" stroke-width="1.5"/>
+          <text x="52" y="52" text-anchor="middle" font-size="9">前葉</text>
+          <text x="76" y="52" text-anchor="middle" font-size="9">後葉</text>
+          <text x="108" y="45" font-size="14" font-weight="bold" fill="#dc2626">①</text>
+        </g>
 
-        <line x1="290" y1="95" x2="395" y2="112" stroke="#111" stroke-width="1.2"/>
-        <rect x="395" y="96" width="125" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
-        <text x="457" y="116" text-anchor="middle" font-size="13" font-weight="bold">⑥（背面）</text>
+        <!-- ② ③ ④ Adrenal gland zoomed cutaway (bottom left) -->
+        <line x1="286" y1="168" x2="215" y2="168" stroke="#111" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <g transform="translate(55,118)">
+          <rect x="0" y="0" width="160" height="120" rx="6" fill="#fff" stroke="#475569"/>
+          <!-- Kidney top -->
+          <path d="M 45 96 C 45 72, 115 72, 115 96" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+          <!-- Adrenal cortex (outer triangle) & medulla (inner) -->
+          <path d="M 46 78 C 58 38, 92 22, 114 78 Z" fill="#fef08a" stroke="#111" stroke-width="1.8"/>
+          <path d="M 60 72 C 70 48, 88 42, 98 72 Z" fill="#fca5a5" stroke="#111" stroke-width="1.4"/>
+          <text x="20" y="22" font-size="14" font-weight="bold" fill="#dc2626">②</text>
+          <line x1="34" y1="22" x2="66" y2="42" stroke="#111" stroke-width="1.2"/>
+          <text x="15" y="58" font-size="13" font-weight="bold" fill="#dc2626">③</text>
+          <line x1="30" y1="54" x2="56" y2="58" stroke="#111" stroke-width="1.2"/>
+          <text x="128" y="58" font-size="13" font-weight="bold" fill="#dc2626">④</text>
+          <line x1="125" y1="54" x2="84" y2="62" stroke="#111" stroke-width="1.2"/>
+        </g>
 
-        <!-- Adrenal zoom -->
-        <polygon points="245,148 258,136 266,148" fill="#fde047" stroke="#111" stroke-width="1.2"/>
-        <ellipse cx="256" cy="158" rx="10" ry="13" fill="#cbd5e1" stroke="#111" stroke-width="1.2"/>
-        <polygon points="95,120 135,95 145,140" fill="#fef08a" stroke="#111" stroke-width="1.5"/>
-        <polygon points="108,122 132,108 137,133" fill="#fca5a5" stroke="#111" stroke-width="1.2"/>
-        <line x1="245" y1="145" x2="145" y2="122" stroke="#111" stroke-width="1.2"/>
-        <text x="65" y="102" font-size="13" font-weight="bold">②</text>
-        <text x="35" y="138" font-size="13" font-weight="bold">③(外側):</text>
-        <text x="35" y="162" font-size="13" font-weight="bold">④(内側):</text>
+        <!-- ⑤ Thyroid (front) & ⑥ Parathyroid (back) zoomed (top right) -->
+        <line x1="330" y1="98" x2="435" y2="68" stroke="#111" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <g transform="translate(435,12)">
+          <rect x="0" y="0" width="175" height="146" rx="6" fill="#fff" stroke="#475569"/>
+          <!-- Front view -->
+          <rect x="52" y="10" width="22" height="58" fill="#e2e8f0" stroke="#64748b"/>
+          <path d="M 42 20 C 30 24, 30 56, 46 58 Q 63 50 80 58 C 96 56, 96 24, 84 20 Q 63 32 42 20 Z" fill="#fca5a5" stroke="#111" stroke-width="1.5"/>
+          <text x="128" y="34" font-size="13" font-weight="bold" fill="#dc2626">⑤(前面)</text>
+          <!-- Back view with 4 parathyroids -->
+          <rect x="52" y="82" width="22" height="54" fill="#e2e8f0" stroke="#64748b"/>
+          <path d="M 42 92 C 32 96, 32 126, 48 128 Q 63 120 78 128 C 94 126, 94 96, 84 92 Q 63 102 42 92 Z" fill="#fecaca" stroke="#111" stroke-width="1.5"/>
+          <circle cx="46" cy="100" r="3.5" fill="#f59e0b" stroke="#111"/>
+          <circle cx="46" cy="118" r="3.5" fill="#f59e0b" stroke="#111"/>
+          <circle cx="80" cy="100" r="3.5" fill="#f59e0b" stroke="#111"/>
+          <circle cx="80" cy="118" r="3.5" fill="#f59e0b" stroke="#111"/>
+          <line x1="84" y1="100" x2="112" y2="105" stroke="#111" stroke-width="1.2"/>
+          <text x="116" y="110" font-size="13" font-weight="bold" fill="#dc2626">⑥(背面)</text>
+        </g>
 
-        <!-- Pancreas & Islet -->
-        <path d="M 262 155 Q 290 148 312 158 Q 295 168 265 165 Z" fill="#fed7aa" stroke="#111" stroke-width="1.2"/>
-        <line x1="305" y1="160" x2="385" y2="185" stroke="#111" stroke-width="1.2"/>
-        <rect x="385" y="170" width="90" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
-        <text x="430" y="190" text-anchor="middle" font-size="13" font-weight="bold">⑦</text>
-        <circle cx="515" cy="215" r="24" fill="#fff" stroke="#111" stroke-width="1.5"/>
-        <text x="515" y="219" text-anchor="middle" font-size="12" font-weight="bold">⑧</text>
-        <line x1="475" y1="195" x2="493" y2="206" stroke="#111" stroke-width="1.2"/>
+        <!-- ⑦ Pancreas & ⑧ Islet zoomed (bottom right) -->
+        <line x1="350" y1="166" x2="435" y2="195" stroke="#111" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <g transform="translate(435,172)">
+          <rect x="0" y="0" width="175" height="115" rx="6" fill="#fff" stroke="#475569"/>
+          <!-- Duodenum & Pancreas -->
+          <path d="M 22 25 C 4 38, 4 76, 28 84" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 20 46 Q 60 32 100 36 Q 75 56 26 62 Z" fill="#fed7aa" stroke="#111" stroke-width="1.5"/>
+          <path d="M 24 54 Q 60 44 92 38" fill="none" stroke="#9a3412" stroke-width="1.5"/>
+          <text x="48" y="88" font-size="13" font-weight="bold" fill="#dc2626">⑦</text>
+          <line x1="56" y1="74" x2="62" y2="54" stroke="#111" stroke-width="1.2"/>
+          <!-- Islet circle -->
+          <circle cx="136" cy="68" r="24" fill="#fef3c7" stroke="#111" stroke-width="1.5"/>
+          <circle cx="130" cy="62" r="4" fill="#ef4444"/><circle cx="142" cy="70" r="4" fill="#3b82f6"/>
+          <circle cx="134" cy="75" r="4" fill="#3b82f6"/><circle cx="140" cy="58" r="3.5" fill="#ef4444"/>
+          <text x="136" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">⑧</text>
+          <line x1="88" y1="44" x2="115" y2="58" stroke="#111" stroke-width="1" stroke-dasharray="2,2"/>
+        </g>
       </svg>
     </div>
+
     <div class="ans-grid">
       <div class="ans-item"><span class="num">①</span><input data-ans="脳下垂体"></div>
       <div class="ans-item"><span class="num">②</span><input data-ans="副腎"></div>
@@ -706,7 +845,6 @@
     </div>
   </div>
 
-  <!-- 問2 -->
   <div class="sub-q">
     <div class="q-lead">問2（ホルモン小テスト 問2再現）表の空欄にホルモンの名称と骨格を入れよ。</div>
     <table class="exam-table">
@@ -788,7 +926,6 @@
     </table>
   </div>
 
-  <!-- 問3 -->
   <div class="sub-q">
     <div class="q-lead">問3　神経分泌、フィードバック調節、および自律神経系と内分泌系の比較について空欄を埋めよ。（p.58〜59）</div>
     <p>
@@ -814,15 +951,13 @@
     <button class="btn btn-gray" onclick="toggleBank('bank4')">語群を見る</button>
   </div>
   <div class="word-bank" id="bank4">
-    <strong>【語群】</strong> 間脳視床下部 ／ 放出ホルモン ／ 脳下垂体前葉 ／ 交感神経 ／ 副交感神経 ／ 副腎皮質刺激ホルモン ／ すい臓ランゲルハンス島A細胞 ／ すい臓ランゲルハンス島B細胞 ／ 副腎髄質 ／ 副腎皮質 ／ 成長ホルモン ／ グルカゴン ／ アドレナリン ／ 糖質コルチコイド ／ インスリン ／ グリコーゲン ／ グルコース ／ タンパク質 ／ チロキシン ／ 立毛筋 ／ 皮膚の血管 ／ 心臓の拍動 ／ 発汗
+    <strong>【語群】</strong> 間脳視床下部 ／ 放出ホルモン ／ 脳下垂体前葉 ／ 交感神経 ／ 副交感神経 ／ 副腎皮質刺激ホルモン ／ すい臓ランゲルハンス島A細胞 ／ すい臓ランゲルハンス島B細胞 ／ 副腎髄質 ／ 副腎皮質 ／ 成長ホルモン ／ グルカゴン ／ アドレナリン ／ 糖質コルチコイド ／ インスリン ／ グリコーゲン ／ グルコース ／ タンパク質 ／ チロキシン
   </div>
 
-  <!-- 問1 -->
   <div class="sub-q">
     <div class="q-lead">問1（血糖量調節 小テスト完全再現）ヒトの血糖は約 <input class="blank-in short" data-ans="0.1|0.1%"> ％である。下のフローチャートの ①〜㉔ に当てはまる語句を答えよ。</div>
-    <div class="svg-wrap">
+    <div class="fig-box">
       <svg class="diag" width="760" height="470" viewBox="0 0 760 470">
-        <!-- Upper: Increase blood sugar -->
         <text x="15" y="22" font-size="14" font-weight="bold">● 血糖量の上昇（血糖量が減少したとき）</text>
         <ellipse cx="75" cy="52" rx="34" ry="18" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/>
         <text x="75" y="49" text-anchor="middle" font-size="11" font-weight="bold">血糖量</text>
@@ -843,7 +978,6 @@
         <rect x="235" y="142" width="120" height="30" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="295" y="162" text-anchor="middle" font-size="13" font-weight="bold">⑨</text>
 
-        <!-- Liver & Muscle -->
         <ellipse cx="620" cy="115" rx="68" ry="62" fill="#f8fafc" stroke="#111" stroke-width="1.5"/>
         <text x="620" y="75" text-anchor="middle" font-size="12" font-weight="bold">肝臓</text>
         <text x="620" y="96" text-anchor="middle" font-size="13" font-weight="bold">[⑭]</text>
@@ -858,62 +992,46 @@
         <text x="620" y="268" text-anchor="middle" font-size="13" font-weight="bold">[⑰]</text>
         <text x="620" y="285" text-anchor="middle" font-size="10">血中へ放出</text>
 
-        <!-- Arrows upper -->
         <line x1="75" y1="70" x2="75" y2="112" stroke="#111" stroke-width="2"/>
         <line x1="109" y1="52" x2="212" y2="52" stroke="#111" stroke-width="2"/>
         <text x="155" y="45" font-size="11">感知</text>
-
         <line x1="75" y1="149" x2="75" y2="242" stroke="#111" stroke-width="2"/>
         <text x="82" y="198" font-size="12" font-weight="bold">②</text>
-
         <line x1="130" y1="120" x2="213" y2="62" stroke="#111" stroke-width="1.6" stroke-dasharray="4,3"/>
         <text x="152" y="88" font-size="12" font-weight="bold">④</text>
         <line x1="130" y1="132" x2="233" y2="128" stroke="#111" stroke-width="1.6" stroke-dasharray="4,3"/>
         <text x="180" y="124" font-size="12" font-weight="bold">⑤</text>
-
         <line x1="130" y1="252" x2="233" y2="164" stroke="#111" stroke-width="2"/>
         <text x="172" y="200" font-size="12" font-weight="bold">⑥</text>
-
         <line x1="130" y1="265" x2="552" y2="235" stroke="#64748b" stroke-width="2.5"/>
         <text x="315" y="242" font-size="12" font-weight="bold">⑩</text>
-
         <line x1="375" y1="55" x2="556" y2="95" stroke="#111" stroke-width="2.5"/>
         <text x="455" y="68" font-size="12" font-weight="bold">⑪</text>
-
         <line x1="355" y1="125" x2="552" y2="115" stroke="#111" stroke-width="2.5"/>
         <text x="455" y="114" font-size="12" font-weight="bold">⑫</text>
-
         <line x1="355" y1="158" x2="555" y2="215" stroke="#111" stroke-width="2.5"/>
         <text x="455" y="176" font-size="12" font-weight="bold">⑬</text>
 
-        <!-- Divider -->
         <line x1="15" y1="312" x2="745" y2="312" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,4"/>
 
-        <!-- Lower: Decrease blood sugar -->
         <text x="15" y="334" font-size="14" font-weight="bold">● 血糖量の低下（血糖量が増加したとき）</text>
         <ellipse cx="75" cy="365" rx="34" ry="18" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/>
         <text x="75" y="362" text-anchor="middle" font-size="11" font-weight="bold">血糖量</text>
         <text x="75" y="375" text-anchor="middle" font-size="11" font-weight="bold">増加</text>
-
         <rect x="25" y="418" width="105" height="32" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="77" y="439" text-anchor="middle" font-size="13" font-weight="bold">⑱</text>
-
         <rect x="215" y="352" width="160" height="36" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="295" y="375" text-anchor="middle" font-size="13" font-weight="bold">⑳</text>
-
         <line x1="75" y1="383" x2="75" y2="416" stroke="#111" stroke-width="2"/>
         <line x1="109" y1="365" x2="212" y2="365" stroke="#111" stroke-width="2"/>
         <line x1="130" y1="428" x2="215" y2="380" stroke="#111" stroke-width="1.6" stroke-dasharray="4,3"/>
         <text x="175" y="416" font-size="12" font-weight="bold">⑲</text>
-
         <ellipse cx="620" cy="362" rx="72" ry="38" fill="#f8fafc" stroke="#111" stroke-width="1.5"/>
         <text x="620" y="340" text-anchor="middle" font-size="11" font-weight="bold">肝臓・筋肉</text>
         <text x="620" y="358" text-anchor="middle" font-size="12" font-weight="bold">[㉒] → 合成 → [㉓]</text>
-
         <ellipse cx="620" cy="434" rx="72" ry="30" fill="#f8fafc" stroke="#111" stroke-width="1.5"/>
         <text x="620" y="426" text-anchor="middle" font-size="11" font-weight="bold">細胞</text>
         <text x="620" y="444" text-anchor="middle" font-size="12" font-weight="bold">[㉔] の細胞内への取り込み</text>
-
         <line x1="375" y1="370" x2="546" y2="362" stroke="#111" stroke-width="2.5"/>
         <line x1="375" y1="372" x2="546" y2="430" stroke="#111" stroke-width="2.5"/>
         <text x="450" y="362" font-size="12" font-weight="bold">㉑</text>
@@ -947,19 +1065,16 @@
     </div>
   </div>
 
-  <!-- 問2 -->
   <div class="sub-q">
     <div class="q-lead">問2　次のグラフ（食後の濃度変化・腎細管でのグルコース再吸収）および糖尿病・低血糖症について答えよ。（p.62）</div>
-    <div class="svg-wrap">
+    <div class="fig-box">
       <svg class="diag" width="620" height="200" viewBox="0 0 620 200">
-        <!-- Left Graph -->
         <text x="150" y="18" text-anchor="middle" font-size="12" font-weight="bold">食事後の濃度変化</text>
         <line x1="45" y1="165" x2="275" y2="165" stroke="#111" stroke-width="1.5"/>
         <line x1="45" y1="165" x2="45" y2="30" stroke="#111" stroke-width="1.5"/>
         <line x1="95" y1="165" x2="95" y2="30" stroke="#94a3b8" stroke-dasharray="3,3"/>
         <text x="95" y="180" text-anchor="middle" font-size="11">0 (食事)</text>
         <text x="160" y="194" text-anchor="middle" font-size="11">時間 (分)</text>
-        <!-- Curves A: Glucose, B: Insulin, C: Glucagon -->
         <polyline points="50,65 95,65 115,38 155,62 260,65" fill="none" stroke="#111" stroke-width="2"/>
         <text x="122" y="38" font-size="12" font-weight="bold">A</text>
         <polyline points="50,118 95,115 118,75 160,102 260,115" fill="none" stroke="#2563eb" stroke-width="2"/>
@@ -967,15 +1082,12 @@
         <polyline points="50,140 95,135 125,158 175,148 260,140" fill="none" stroke="#dc2626" stroke-width="2"/>
         <text x="180" y="143" font-size="12" font-weight="bold" fill="#dc2626">C</text>
 
-        <!-- Right Graph -->
         <text x="465" y="18" text-anchor="middle" font-size="12" font-weight="bold">腎細管を流れるグルコース量と再吸収・排出量</text>
         <line x1="355" y1="165" x2="585" y2="165" stroke="#111" stroke-width="1.5"/>
         <line x1="355" y1="165" x2="355" y2="30" stroke="#111" stroke-width="1.5"/>
         <text x="470" y="194" text-anchor="middle" font-size="11">腎細管を流れるグルコース量 (mg/分)</text>
-        <!-- Reabsorption -->
         <polyline points="355,165 445,75 570,75" fill="none" stroke="#111" stroke-width="2.2"/>
         <text x="495" y="68" font-size="11" font-weight="bold">D (再吸収量)</text>
-        <!-- Excretion -->
         <polyline points="355,165 445,165 565,65" fill="none" stroke="#dc2626" stroke-width="2.2"/>
         <text x="530" y="110" font-size="11" font-weight="bold" fill="#dc2626">E (尿への排出量)</text>
         <line x1="445" y1="75" x2="445" y2="165" stroke="#64748b" stroke-dasharray="3,3"/>
@@ -983,14 +1095,13 @@
       </svg>
     </div>
     <p>
-      (1) 左グラフで、Aはグルコース濃度を示す。では、Bは <input class="blank-in short" data-ans="インスリン"> 、Cは <input class="blank-in short" data-ans="グルカゴン"> の濃度変化である。<br>
-      (2) 右グラフで、腎細管での <input class="blank-in short" data-ans="再吸収"> 許容量を超えてしまい、尿中にグルコースが出てしまう病気を <input class="blank-in short" data-ans="糖尿病"> という。<br>
+      (1) 左グラフでAはグルコース濃度を示す。Bは <input class="blank-in short" data-ans="インスリン"> 、Cは <input class="blank-in short" data-ans="グルカゴン"> の濃度変化である。<br>
+      (2) 右グラフで腎細管での <input class="blank-in short" data-ans="再吸収"> 許容量を超えると尿中にグルコースが出てしまう病気を <input class="blank-in short" data-ans="糖尿病"> という。<br>
       (3) <select class="sel-in" data-ans="Ⅰ型"><option value="">--</option><option>Ⅰ型</option><option>Ⅱ型</option></select> 糖尿病は自己免疫疾患によりランゲルハンス島B細胞が破壊されて起こる。一方、<select class="sel-in" data-ans="Ⅱ型"><option value="">--</option><option>Ⅰ型</option><option>Ⅱ型</option></select> 糖尿病は生活習慣病で、標的細胞の受容体のインスリン反応性の低下などにより起こる。<br>
       (4) 血糖値が異常に低下し、ふるえや冷や汗、重篤な場合はけいれんや昏睡状態に陥る症状を <input class="blank-in short" data-ans="低血糖症"> という。
     </p>
   </div>
 
-  <!-- 問3 -->
   <div class="sub-q">
     <div class="q-lead">問3　体温の調節（p.63）について空欄を埋めよ。</div>
     <p>
@@ -1017,45 +1128,66 @@
     <button class="btn btn-gray" onclick="toggleBank('bank5')">語群を見る</button>
   </div>
   <div class="word-bank" id="bank5">
-    <strong>【語群】</strong> 自己 ／ 非自己 ／ 好中球 ／ マクロファージ ／ 樹状細胞 ／ NK細胞 ／ ヘルパーT細胞 ／ キラーT細胞 ／ B細胞 ／ 骨髄 ／ 胸腺 ／ リンパ節 ／ パイエル板 ／ 脾臓 ／ 扁桃腺 ／ 角質層 ／ リゾチーム ／ 繊毛 ／ 食作用 ／ 活性酸素 ／ TLR ／ MHCクラスI ／ HLA ／ 補体 ／ ヒスタミン ／ サイトカイン ／ 炎症
+    <strong>【語群】</strong> 好中球 ／ マクロファージ ／ 樹状細胞 ／ NK細胞 ／ ヘルパーT細胞 ／ キラーT細胞 ／ B細胞 ／ 骨髄 ／ 胸腺 ／ リンパ節 ／ パイエル板 ／ 脾臓 ／ 扁桃腺 ／ 角質層 ／ リゾチーム ／ 繊毛 ／ 活性酸素 ／ TLR ／ MHCクラスI ／ HLA ／ 補体 ／ ヒスタミン ／ サイトカイン ／ 炎症
   </div>
 
-  <!-- 問1 -->
   <div class="sub-q">
     <div class="q-lead">問1　免疫にかかわる細胞と組織・器官（p.64〜65）について、図の ①〜⑥ と空欄を埋めよ。</div>
     <p>
       ・自然免疫に関わる「食細胞」は <input class="blank-in short" data-ans="好中球"> 、<input class="blank-in short" data-ans="マクロファージ"> 、<input class="blank-in short" data-ans="樹状細胞"> の3種である。<br>
       ・リンパ球のうち自然免疫に関わるのは <input class="blank-in short" data-ans="NK細胞|ナチュラルキラー細胞"> であり、獲得免疫に関わるのは <input class="blank-in" data-ans="ヘルパーT細胞"> 、<input class="blank-in" data-ans="キラーT細胞"> 、<input class="blank-in short" data-ans="B細胞"> である。
     </p>
-    <div class="svg-wrap">
-      <svg class="diag" width="460" height="260" viewBox="0 0 460 260">
-        <!-- Simple human figure for lymph organs -->
-        <circle cx="230" cy="40" r="22" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
-        <path d="M 218 62 L 218 76 L 175 90 L 185 180 L 200 245 L 222 245 L 225 185 L 235 185 L 238 245 L 260 245 L 275 180 L 285 90 L 242 76 L 242 62" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
-        <!-- Organs -->
-        <circle cx="230" cy="56" r="4" fill="#dc2626"/>
-        <line x1="226" y1="56" x2="120" y2="38" stroke="#111" stroke-width="1.2"/>
-        <text x="112" y="42" text-anchor="end" font-size="12" font-weight="bold">① (鼻腔・口腔)</text>
+    <div class="fig-box" id="fig_lymph">
+      <div class="fig-tools">
+        <button class="btn btn-gray btn-sm" onclick="triggerUpload('lymph')">📷 手元の画像に差し替え</button>
+        <button class="btn btn-gray btn-sm" onclick="resetFig('lymph')" style="display:none" id="reset_lymph">元の図に戻す</button>
+        <input type="file" accept="image/*" id="file_lymph" style="display:none" onchange="loadCustomImg(event,'lymph')">
+      </div>
+      <img class="custom-img" id="img_lymph" alt="免疫器官図">
+      <svg class="diag" id="svg_lymph" width="540" height="295" viewBox="0 0 540 295">
+        <!-- Human body outline -->
+        <path d="M 270 20 C 252 20, 240 34, 240 52 C 240 66, 248 76, 256 80 L 256 94 L 204 110 C 194 114, 190 128, 192 145 L 198 205 L 216 205 L 220 145 L 224 280 L 258 280 L 266 205 L 274 205 L 282 280 L 316 280 L 320 145 L 324 205 L 342 205 L 348 145 C 350 128, 346 114, 336 110 L 284 94 L 284 80 C 292 76, 300 66, 300 52 C 300 34, 288 20, 270 20 Z"
+              fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+        <!-- Lymphatic vessels network -->
+        <g stroke="#16a34a" stroke-width="1.2" fill="none">
+          <path d="M 258 76 L 266 105 L 266 190 L 244 250"/>
+          <path d="M 282 76 L 274 105 L 274 190 L 296 250"/>
+          <path d="M 225 112 L 264 108 M 315 112 L 276 108"/>
+        </g>
+        <!-- ① Tonsils (throat) -->
+        <circle cx="266" cy="64" r="4" fill="#dc2626"/>
+        <circle cx="274" cy="64" r="4" fill="#dc2626"/>
+        <line x1="262" y1="64" x2="155" y2="48" stroke="#111" stroke-width="1.2"/>
+        <text x="148" y="52" text-anchor="end" font-size="12" font-weight="bold">① (鼻腔・口腔・咽頭)</text>
 
-        <circle cx="242" cy="74" r="4" fill="#2563eb"/>
-        <line x1="246" y1="74" x2="340" y2="54" stroke="#111" stroke-width="1.2"/>
-        <text x="345" y="58" font-size="12" font-weight="bold">② (リンパ濾胞が中心)</text>
+        <!-- ② Lymph nodes (neck, armpit, groin) -->
+        <circle cx="288" cy="84" r="4" fill="#15803d"/>
+        <circle cx="312" cy="115" r="4.5" fill="#15803d"/>
+        <circle cx="288" cy="192" r="4.5" fill="#15803d"/>
+        <line x1="292" y1="84" x2="390" y2="56" stroke="#111" stroke-width="1.2"/>
+        <text x="396" y="60" font-size="12" font-weight="bold">② (皮質とリンパ濾胞が中心)</text>
 
-        <path d="M 224 94 L 236 94 L 232 108 L 228 108 Z" fill="#f59e0b" stroke="#111"/>
-        <line x1="234" y1="98" x2="340" y2="105" stroke="#111" stroke-width="1.2"/>
-        <text x="345" y="109" font-size="12" font-weight="bold">③ (T細胞の成熟)</text>
+        <!-- ③ Thymus (bilobed above heart) -->
+        <path d="M 263 102 C 260 112, 266 122, 270 114 C 274 122, 280 112, 277 102 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>
+        <line x1="278" y1="108" x2="390" y2="112" stroke="#111" stroke-width="1.2"/>
+        <text x="396" y="116" font-size="12" font-weight="bold">③ (T細胞の成熟)</text>
 
-        <ellipse cx="256" cy="128" rx="9" ry="6" fill="#dc2626"/>
-        <line x1="265" y1="128" x2="340" y2="150" stroke="#111" stroke-width="1.2"/>
-        <text x="345" y="154" font-size="12" font-weight="bold">④ (血液中の病原体防御)</text>
+        <!-- ④ Spleen (left upper abdomen) -->
+        <ellipse cx="298" cy="144" rx="10" ry="6.5" fill="#dc2626" stroke="#7f1d1d"/>
+        <line x1="308" y1="144" x2="390" y2="164" stroke="#111" stroke-width="1.2"/>
+        <text x="396" y="168" font-size="12" font-weight="bold">④ (血液中の病原体防御)</text>
 
-        <rect x="215" y="145" width="30" height="22" rx="6" fill="#fed7aa" stroke="#111"/>
-        <line x1="215" y1="156" x2="120" y2="156" stroke="#111" stroke-width="1.2"/>
-        <text x="112" y="160" text-anchor="end" font-size="12" font-weight="bold">⑤ (小腸の免疫組織)</text>
+        <!-- ⑤ Small intestine & Peyer's patch -->
+        <path d="M 250 158 C 260 152, 280 152, 288 160 C 292 172, 284 184, 270 184 C 254 184, 246 172, 250 158 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="1.2"/>
+        <circle cx="264" cy="168" r="3" fill="#dc2626"/><circle cx="276" cy="172" r="3" fill="#dc2626"/>
+        <line x1="252" y1="168" x2="155" y2="168" stroke="#111" stroke-width="1.2"/>
+        <text x="148" y="172" text-anchor="end" font-size="12" font-weight="bold">⑤ (小腸にある免疫組織)</text>
 
-        <line x1="208" y1="196" x2="213" y2="235" stroke="#111" stroke-width="5"/>
-        <line x1="208" y1="215" x2="120" y2="215" stroke="#111" stroke-width="1.2"/>
-        <text x="112" y="219" text-anchor="end" font-size="12" font-weight="bold">⑥ (血球産生・B細胞成熟)</text>
+        <!-- ⑥ Femur Bone Marrow -->
+        <path d="M 244 214 L 240 272" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M 244 224 L 241 262" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="238" y1="242" x2="155" y2="242" stroke="#111" stroke-width="1.2"/>
+        <text x="148" y="246" text-anchor="end" font-size="12" font-weight="bold">⑥ (血球産生・B細胞成熟)</text>
       </svg>
     </div>
     <div class="ans-grid">
@@ -1068,7 +1200,6 @@
     </div>
   </div>
 
-  <!-- 問2 -->
   <div class="sub-q">
     <div class="q-lead">問2　物理的・化学的防御および自然免疫の仕組み（p.66）について空欄を埋めよ。</div>
     <p>
@@ -1078,12 +1209,10 @@
     </p>
   </div>
 
-  <!-- 問3 -->
   <div class="sub-q">
     <div class="q-lead">問3　NK細胞とMHCの認識、および自然免疫の全体像（p.67）について答えよ。</div>
-    <div class="svg-wrap">
+    <div class="fig-box">
       <svg class="diag" width="560" height="170" viewBox="0 0 560 170">
-        <!-- Normal Cell -->
         <rect x="10" y="10" width="255" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
         <text x="137" y="28" text-anchor="middle" font-size="12" font-weight="bold">正常な有核細胞</text>
         <circle cx="80" cy="95" r="38" fill="#fff" stroke="#111" stroke-width="1.8"/>
@@ -1093,7 +1222,6 @@
         <text x="205" y="99" text-anchor="middle" font-size="11" font-weight="bold">NK細胞</text>
         <text x="137" y="148" text-anchor="middle" font-size="11" fill="#15803d" font-weight="bold">[ア]が自己成分を提示→攻撃しない</text>
 
-        <!-- Infected Cell -->
         <rect x="295" y="10" width="255" height="150" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
         <text x="422" y="28" text-anchor="middle" font-size="12" font-weight="bold">感染細胞・がん細胞</text>
         <circle cx="365" cy="95" r="38" fill="#fff" stroke="#111" stroke-width="1.8"/>
@@ -1130,39 +1258,45 @@
     <strong>【語群】</strong> 可変部 ／ 定常部 ／ H鎖 ／ L鎖 ／ S-S結合 ／ 免疫グロブリン ／ 免疫寛容 ／ TCR ／ B細胞レセプター ／ 形質細胞 ／ 抗体産生細胞 ／ オプソニン化 ／ 免疫記憶細胞 ／ 樹状細胞 ／ B細胞 ／ ヘルパーT細胞 ／ キラーT細胞 ／ 体液 ／ 細胞
   </div>
 
-  <!-- 問1 -->
   <div class="sub-q">
     <div class="q-lead">問1　抗体の模式図（①〜⑤）と免疫寛容（p.68〜69）について答えよ。</div>
-    <div class="svg-wrap">
-      <svg class="diag" width="380" height="220" viewBox="0 0 380 220">
-        <!-- Y-shaped Antibody -->
-        <!-- H chains -->
-        <polyline points="178,195 178,110 130,40" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
-        <polyline points="202,195 202,110 250,40" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
-        <!-- L chains -->
-        <line x1="154" y1="108" x2="112" y2="48" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
-        <line x1="226" y1="108" x2="268" y2="48" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+    <div class="fig-box">
+      <svg class="diag" width="400" height="230" viewBox="0 0 400 230">
+        <!-- Y-shaped Antibody with Variable/Constant split -->
+        <!-- Constant H chains -->
+        <polyline points="188,202 188,115 152,65" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+        <polyline points="212,202 212,115 248,65" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+        <!-- Variable H chains (hatched/blue) -->
+        <line x1="152" y1="65" x2="128" y2="32" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+        <line x1="248" y1="65" x2="272" y2="32" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+        <!-- Constant L chains -->
+        <line x1="164" y1="112" x2="136" y2="74" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+        <line x1="236" y1="112" x2="264" y2="74" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+        <!-- Variable L chains -->
+        <line x1="136" y1="74" x2="112" y2="42" stroke="#60a5fa" stroke-width="8" stroke-linecap="round"/>
+        <line x1="264" y1="74" x2="288" y2="42" stroke="#60a5fa" stroke-width="8" stroke-linecap="round"/>
         <!-- S-S bonds -->
-        <line x1="178" y1="125" x2="202" y2="125" stroke="#dc2626" stroke-width="3"/>
-        <line x1="178" y1="138" x2="202" y2="138" stroke="#dc2626" stroke-width="3"/>
-        <line x1="145" y1="95" x2="165" y2="85" stroke="#dc2626" stroke-width="2.5"/>
-        <!-- Variable region highlight -->
-        <line x1="104" y1="62" x2="138" y2="25" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+        <line x1="188" y1="126" x2="212" y2="126" stroke="#dc2626" stroke-width="3"/>
+        <line x1="188" y1="138" x2="212" y2="138" stroke="#dc2626" stroke-width="3"/>
+        <line x1="154" y1="98" x2="174" y2="88" stroke="#dc2626" stroke-width="2.5"/>
+        <line x1="246" y1="98" x2="226" y2="88" stroke="#dc2626" stroke-width="2.5"/>
+
         <!-- Leaders -->
-        <line x1="118" y1="36" x2="72" y2="24" stroke="#111" stroke-width="1.2"/>
-        <text x="68" y="28" text-anchor="end" font-size="13" font-weight="bold">① (先端部)</text>
+        <path d="M 102 52 L 138 22" stroke="#111" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="118" y1="36" x2="72" y2="26" stroke="#111" stroke-width="1.2"/>
+        <text x="68" y="30" text-anchor="end" font-size="13" font-weight="bold">① (先端部)</text>
 
-        <line x1="178" y1="168" x2="90" y2="168" stroke="#111" stroke-width="1.2"/>
-        <text x="85" y="172" text-anchor="end" font-size="13" font-weight="bold">② (根元部)</text>
+        <line x1="184" y1="170" x2="92" y2="170" stroke="#111" stroke-width="1.2"/>
+        <text x="87" y="174" text-anchor="end" font-size="13" font-weight="bold">② (根元部)</text>
 
-        <line x1="258" y1="62" x2="305" y2="48" stroke="#111" stroke-width="1.2"/>
-        <text x="310" y="52" font-size="13" font-weight="bold">③ (短い鎖)</text>
+        <line x1="268" y1="76" x2="315" y2="58" stroke="#111" stroke-width="1.2"/>
+        <text x="320" y="62" font-size="13" font-weight="bold">③ (短い鎖)</text>
 
-        <line x1="204" y1="184" x2="300" y2="184" stroke="#111" stroke-width="1.2"/>
-        <text x="305" y="188" font-size="13" font-weight="bold">④ (長い鎖)</text>
+        <line x1="215" y1="188" x2="310" y2="188" stroke="#111" stroke-width="1.2"/>
+        <text x="315" y="192" font-size="13" font-weight="bold">④ (長い鎖)</text>
 
-        <line x1="202" y1="131" x2="295" y2="125" stroke="#dc2626" stroke-width="1.4"/>
-        <text x="300" y="129" font-size="13" font-weight="bold" fill="#dc2626">⑤</text>
+        <line x1="212" y1="132" x2="305" y2="126" stroke="#dc2626" stroke-width="1.4"/>
+        <text x="310" y="130" font-size="13" font-weight="bold" fill="#dc2626">⑤</text>
       </svg>
     </div>
     <div class="ans-grid">
@@ -1178,7 +1312,6 @@
     </p>
   </div>
 
-  <!-- 問2 -->
   <div class="sub-q">
     <div class="q-lead">問2　細胞性免疫と体液性免疫の過程（p.69〜70）について空欄を埋めよ。</div>
     <p>
@@ -1188,76 +1321,56 @@
     </p>
   </div>
 
-  <!-- 問3 -->
   <div class="sub-q">
     <div class="q-lead">問3（17年 慈恵医大・p.70そのまま）細胞性免疫と体液性免疫の相関図について、1〜5 と X・Y に入る語句を答えよ。</div>
-    <div class="svg-wrap">
+    <div class="fig-box">
       <svg class="diag" width="440" height="330" viewBox="0 0 440 330">
-        <!-- Antigen -->
         <rect x="180" y="12" width="60" height="24" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="210" y="29" text-anchor="middle" font-size="12" font-weight="bold">抗原</text>
-        <!-- 1 -->
         <circle cx="210" cy="68" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="210" y="73" text-anchor="middle" font-size="13" font-weight="bold">1</text>
-        <!-- 3 -->
         <circle cx="210" cy="126" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="210" y="131" text-anchor="middle" font-size="13" font-weight="bold">3</text>
-        <!-- 2 -->
         <circle cx="80" cy="126" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="80" y="131" text-anchor="middle" font-size="13" font-weight="bold">2</text>
-        <!-- 5 -->
         <circle cx="80" cy="196" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="80" y="201" text-anchor="middle" font-size="13" font-weight="bold">5</text>
-        <!-- Antibodies -->
         <rect x="46" y="245" width="24" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
         <text x="58" y="266" text-anchor="middle" font-size="10">抗体</text>
         <rect x="88" y="245" width="24" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
         <text x="100" y="266" text-anchor="middle" font-size="10">抗体</text>
-        <!-- Memory cells -->
         <circle cx="210" cy="186" r="18" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="210" y="183" text-anchor="middle" font-size="10">記憶</text>
         <text x="210" y="195" text-anchor="middle" font-size="10">細胞</text>
-
         <circle cx="135" cy="252" r="18" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="135" y="249" text-anchor="middle" font-size="10">記憶</text>
         <text x="135" y="261" text-anchor="middle" font-size="10">細胞</text>
-
         <rect x="185" y="242" width="50" height="22" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="210" y="257" text-anchor="middle" font-size="11" font-weight="bold">抗原</text>
-
-        <!-- 4 -->
         <circle cx="340" cy="126" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="340" y="131" text-anchor="middle" font-size="13" font-weight="bold">4</text>
-
         <circle cx="290" cy="252" r="18" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="290" y="249" text-anchor="middle" font-size="10">記憶</text>
         <text x="290" y="261" text-anchor="middle" font-size="10">細胞</text>
-
         <circle cx="345" cy="252" r="22" fill="#fff" stroke="#111" stroke-width="1.5"/>
         <text x="345" y="246" text-anchor="middle" font-size="10">がん</text>
         <text x="345" y="257" text-anchor="middle" font-size="10">細胞</text>
         <text x="345" y="268" text-anchor="middle" font-size="10">など</text>
-
-        <!-- Arrows -->
-        <!-- Dashed: antigen stimulus -->
         <line x1="210" y1="36" x2="210" y2="50" stroke="#111" stroke-width="1.4" stroke-dasharray="3,2"/>
         <line x1="180" y1="24" x2="80" y2="108" stroke="#111" stroke-width="1.4" stroke-dasharray="3,2"/>
         <line x1="210" y1="84" x2="210" y2="108" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
         <line x1="224" y1="74" x2="326" y2="116" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
         <line x1="194" y1="126" x2="98" y2="126" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
         <line x1="226" y1="126" x2="322" y2="126" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
-        <!-- Solid: differentiation -->
         <line x1="80" y1="142" x2="80" y2="178" stroke="#111" stroke-width="1.8"/>
         <line x1="92" y1="138" x2="128" y2="234" stroke="#111" stroke-width="1.5"/>
         <line x1="210" y1="142" x2="210" y2="166" stroke="#111" stroke-width="1.5"/>
         <line x1="332" y1="140" x2="296" y2="234" stroke="#111" stroke-width="1.5"/>
         <line x1="342" y1="142" x2="345" y2="228" stroke="#111" stroke-width="2.2"/>
         <text x="358" y="185" font-size="11" font-weight="bold">攻撃</text>
-        <!-- Secretion -->
         <line x1="72" y1="210" x2="60" y2="243" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
         <line x1="88" y1="210" x2="100" y2="243" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
         <text x="80" y="232" text-anchor="middle" font-size="10">分泌</text>
-        <!-- Labels X, Y -->
         <line x1="40" y1="292" x2="205" y2="292" stroke="#111" stroke-width="1.5"/>
         <text x="122" y="312" text-anchor="middle" font-size="13" font-weight="bold">[ X ] 性免疫</text>
         <line x1="245" y1="292" x2="385" y2="292" stroke="#111" stroke-width="1.5"/>
@@ -1305,7 +1418,6 @@ function checkField(el) {
   el.classList.remove("ok", "ng");
   el.classList.add(ok ? "ok" : "ng");
 
-  // show answer tag if wrong
   let tag = el.nextElementSibling;
   if (!tag || !tag.classList.contains("ans-tag")) {
     tag = document.createElement("span");
@@ -1324,15 +1436,12 @@ function checkField(el) {
 }
 
 function gradeBlock(blockId) {
-  const block = document.getElementById(blockId);
-  const fields = getFields(block);
-  fields.forEach(checkField);
+  getFields(document.getElementById(blockId)).forEach(checkField);
   updateTotalScore();
 }
 
 function gradeAll() {
-  const fields = getFields(document);
-  fields.forEach(checkField);
+  getFields(document).forEach(checkField);
   updateTotalScore();
 }
 
@@ -1345,8 +1454,7 @@ function updateTotalScore() {
 
 let allShown = false;
 function showBlockAnswers(blockId) {
-  const block = document.getElementById(blockId);
-  getFields(block).forEach(el => {
+  getFields(document.getElementById(blockId)).forEach(el => {
     const primaryAns = el.dataset.ans.split("|")[0];
     el.value = primaryAns;
     el.classList.remove("ng");
@@ -1392,6 +1500,29 @@ function toggleBank(id) {
   document.getElementById(id).classList.toggle("show");
 }
 
+function triggerUpload(key) {
+  document.getElementById(`file_${key}`).click();
+}
+function loadCustomImg(e, key) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = document.getElementById(`img_${key}`);
+    img.src = ev.target.result;
+    img.style.display = "block";
+    document.getElementById(`svg_${key}`).style.display = "none";
+    document.getElementById(`reset_${key}`).style.display = "inline-block";
+  };
+  reader.readAsDataURL(file);
+}
+function resetFig(key) {
+  document.getElementById(`img_${key}`).style.display = "none";
+  document.getElementById(`svg_${key}`).style.display = "block";
+  document.getElementById(`reset_${key}`).style.display = "none";
+  document.getElementById(`file_${key}`).value = "";
+}
+
 document.getElementById("navTabs").addEventListener("click", (e) => {
   if (!e.target.classList.contains("nav-tab")) return;
   document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
@@ -1402,7 +1533,6 @@ document.getElementById("navTabs").addEventListener("click", (e) => {
   });
 });
 
-// Init total count
 updateTotalScore();
 </script>
 </body>
