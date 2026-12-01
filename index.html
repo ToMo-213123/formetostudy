@@ -3,1297 +3,1407 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生物基礎 試験範囲 完全網羅問題集（p.52〜p.70）</title>
+<title>生物基礎 定期考査・小テスト実戦予想問題集（p.52〜p.70）</title>
 <style>
   :root {
-    --primary: #1d4ed8;
-    --primary-light: #eff6ff;
-    --accent: #dc2626;
-    --accent-light: #fef2f2;
-    --success: #15803d;
-    --success-light: #f0fdf4;
-    --warn: #b45309;
-    --warn-light: #fffbeb;
-    --bg: #f8fafc;
-    --card: #ffffff;
+    --ink: #111827;
+    --sub: #4b5563;
+    --line: #374151;
     --border: #cbd5e1;
-    --text: #0f172a;
-    --muted: #475569;
+    --bg: #f1f5f9;
+    --paper: #ffffff;
+    --blue: #1d4ed8;
+    --red: #dc2626;
+    --green: #15803d;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
+    color: var(--ink);
+    line-height: 1.6;
   }
-  header {
-    background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: #fff;
-    padding: 20px 16px 16px;
+  .toolbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
   }
-  .header-inner {
-    max-width: 1100px;
+  .toolbar-inner {
+    max-width: 1040px;
     margin: 0 auto;
-  }
-  .header-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-  }
-  h1 {
-    margin: 0;
-    font-size: 1.25rem;
-    letter-spacing: 0.02em;
-  }
-  .stats-bar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.9rem;
-    background: rgba(255,255,255,0.15);
-    padding: 6px 12px;
-    border-radius: 999px;
-  }
-  .progress-wrap {
-    width: 100%;
-    height: 8px;
-    background: rgba(255,255,255,0.25);
-    border-radius: 999px;
-    margin-top: 10px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #4ade80;
-    transition: width 0.3s ease;
-  }
-  .controls-bar {
-    max-width: 1100px;
-    margin: 16px auto 0;
-    padding: 0 12px;
-    display: flex;
-    flex-wrap: wrap;
     gap: 8px;
-    align-items: center;
-    justify-content: space-between;
   }
-  .tabs {
+  .toolbar h1 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .toolbar-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    align-items: center;
   }
-  .tab-btn {
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    padding: 7px 12px;
-    border-radius: 8px;
-    cursor: pointer;
+  .score-pill {
+    background: rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
     font-size: 0.85rem;
-    font-weight: 600;
-    transition: all 0.15s;
-  }
-  .tab-btn:hover { background: var(--primary-light); border-color: var(--primary); }
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .action-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    font-weight: 700;
   }
   .btn {
     border: none;
-    padding: 8px 14px;
-    border-radius: 8px;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
     cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 700;
-    transition: opacity 0.15s, transform 0.05s;
   }
-  .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-accent { background: var(--accent); color: #fff; }
-  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-  .btn-success { background: var(--success); color: #fff; }
+  .btn-blue { background: #2563eb; color: #fff; }
+  .btn-red { background: #dc2626; color: #fff; }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-gray { background: #e2e8f0; color: #1e293b; }
 
-  main {
-    max-width: 1100px;
-    margin: 16px auto 60px;
+  .nav-tabs {
+    max-width: 1040px;
+    margin: 12px auto 0;
     padding: 0 12px;
-  }
-  .section-title {
-    margin: 24px 0 12px;
-    padding: 10px 14px;
-    background: #e2e8f0;
-    border-left: 5px solid var(--primary);
-    border-radius: 4px;
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-  .q-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .q-card.correct { border-left: 5px solid var(--success); }
-  .q-card.incorrect { border-left: 5px solid var(--accent); }
-
-  .q-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    align-items: center;
-    margin-bottom: 8px;
-    font-size: 0.78rem;
   }
-  .badge {
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 700;
-  }
-  .badge-unit { background: var(--primary-light); color: var(--primary); }
-  .badge-hot { background: var(--accent-light); color: var(--accent); }
-  .badge-page { background: #f1f5f9; color: var(--muted); }
-
-  .q-text {
-    font-size: 0.98rem;
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  .choices {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .choice-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    cursor: pointer;
-    background: #fff;
-    font-size: 0.92rem;
-    transition: background 0.12s, border-color 0.12s;
-  }
-  .choice-label:hover { background: var(--primary-light); border-color: var(--primary); }
-  .choice-label input { margin: 0; accent-color: var(--primary); }
-
-  .text-answer-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .text-input {
-    flex: 1;
-    min-width: 200px;
-    max-width: 420px;
-    padding: 8px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 0.95rem;
-  }
-  .text-input:focus { outline: 2px solid var(--primary); border-color: transparent; }
-
-  .q-footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-  .feedback {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    display: none;
-  }
-  .feedback.show { display: block; }
-  .feedback.ok { background: var(--success-light); border: 1px solid #86efac; color: #14532d; }
-  .feedback.ng { background: var(--accent-light); border: 1px solid #fca5a5; color: #7f1d1d; }
-  .feedback.info { background: var(--warn-light); border: 1px solid #fcd34d; color: #78350f; }
-
-  /* Tables & Diagrams */
-  .drill-card {
+  .nav-tab {
     background: #fff;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 20px;
-    overflow-x: auto;
-  }
-  .drill-card h3 {
-    margin: 0 0 8px;
-    font-size: 1.05rem;
-    color: var(--primary);
-  }
-  table.study-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.88rem;
-    margin: 10px 0;
-  }
-  table.study-table th, table.study-table td {
-    border: 1px solid var(--border);
-    padding: 7px 8px;
-    text-align: left;
-    vertical-align: middle;
-  }
-  table.study-table th {
-    background: #f1f5f9;
-    font-weight: 700;
-  }
-  .cell-select, .cell-input {
-    width: 100%;
-    min-width: 100px;
-    padding: 5px 6px;
-    border: 1px solid #94a3b8;
-    border-radius: 5px;
-    font-size: 0.85rem;
-    background: #fff;
-  }
-  .cell-ok { background: #dcfce7 !important; border-color: #16a34a !important; }
-  .cell-ng { background: #fee2e2 !important; border-color: #dc2626 !important; }
-  .ans-hint {
-    display: block;
-    font-size: 0.76rem;
-    color: var(--accent);
-    font-weight: 700;
-    margin-top: 2px;
-  }
-
-  .flow-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 10px;
-    margin: 10px 0;
-  }
-  .flow-box {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-    background: #f8fafc;
-  }
-  .flow-box label {
-    display: block;
+    padding: 6px 11px;
+    border-radius: 6px;
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 4px;
+    cursor: pointer;
+  }
+  .nav-tab.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: #1e293b;
   }
 
-  .red-sheet-ans {
-    background: #dc2626;
-    color: #dc2626;
-    padding: 1px 6px;
-    border-radius: 4px;
-    cursor: pointer;
-    user-select: none;
-    transition: all 0.15s;
+  .paper {
+    max-width: 1040px;
+    margin: 14px auto 50px;
+    padding: 0 12px;
   }
-  .red-sheet-ans.revealed {
-    background: #fef2f2;
-    color: #b91c1c;
-    border: 1px solid #fca5a5;
+  .exam-block {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .exam-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .exam-header h2 {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+  .exam-sub {
+    font-size: 0.8rem;
+    color: var(--sub);
+  }
+  .word-bank {
+    display: none;
+    background: #f8fafc;
+    border: 1px dashed #64748b;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+  }
+  .word-bank.show { display: block; }
+  .word-bank strong { color: var(--blue); }
+
+  .sub-q {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .sub-q:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .q-lead {
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+
+  /* Inline blank & answer boxes */
+  .blank-in {
+    display: inline-block;
+    width: 145px;
+    padding: 3px 6px;
+    margin: 2px 3px;
+    border: none;
+    border-bottom: 2px solid #334155;
+    background: #f8fafc;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--blue);
+  }
+  .blank-in.short { width: 85px; }
+  .blank-in.long { width: 205px; }
+  .blank-in:focus { outline: none; background: #eff6ff; border-bottom-color: var(--blue); }
+
+  .sel-in {
+    display: inline-block;
+    padding: 3px 6px;
+    margin: 2px 3px;
+    border: 1px solid #64748b;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+  .ng { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; }
+  .ans-tag {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--red);
+    font-weight: 700;
+    margin-left: 3px;
+  }
+  .ans-tag.show { display: inline; }
+
+  .ans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ans-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 0.85rem;
+  }
+  .ans-item .num {
+    font-weight: 700;
+    min-width: 26px;
+    color: var(--ink);
+  }
+  .ans-item input, .ans-item select {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 10px 0;
+    text-align: center;
+  }
+  svg.diag {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+  }
+  svg text { font-family: "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
+
+  table.exam-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 10px 0;
+  }
+  table.exam-table th, table.exam-table td {
+    border: 1px solid #334155;
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  table.exam-table th {
+    background: #f1f5f9;
+    text-align: center;
+    font-weight: 700;
+  }
+  table.exam-table input, table.exam-table select {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .flow-box-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+  .box-node {
+    border: 1.5px solid #1e293b;
+    background: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .block-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   @media print {
-    header, .controls-bar, .q-footer .btn { display: none !important; }
-    .feedback { display: block !important; background: #fff !important; border: 1px dashed #ccc !important; }
+    .toolbar, .nav-tabs, .block-actions, .word-bank, .ans-tag { display: none !important; }
     body { background: #fff; }
+    .paper { margin: 0; padding: 0; max-width: 100%; }
+    .exam-block { border: none; box-shadow: none; padding: 10px 0; page-break-inside: avoid; }
+    input, select {
+      border-color: #333 !important;
+      background: #fff !important;
+      color: transparent !important;
+    }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="header-top">
-      <h1>🧬 生物基礎 試験範囲 完全網羅問題集（p.52〜p.70）</h1>
-      <div class="stats-bar">
-        <span id="scoreText">正答: 0 / 0 問</span>
-        <span id="rateText">(0%)</span>
-      </div>
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <h1>📝 生物基礎 定期考査・小テスト実戦予想問題集（p.52〜p.70）</h1>
+    <div class="toolbar-actions">
+      <span class="score-pill" id="totalScore">得点: 0 / 0</span>
+      <button class="btn btn-blue" onclick="gradeAll()">全問採点</button>
+      <button class="btn btn-red" onclick="toggleAllAnswers()">模範解答 表示/非表示</button>
+      <button class="btn btn-gray" onclick="window.print()">印刷</button>
+      <button class="btn btn-gray" onclick="resetAll()">リセット</button>
     </div>
-    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
-  </div>
-</header>
-
-<div class="controls-bar">
-  <div class="tabs" id="unitTabs">
-    <button class="tab-btn active" data-unit="all">すべて</button>
-    <button class="tab-btn" data-unit="u1">① 浸透圧・体液濃度</button>
-    <button class="tab-btn" data-unit="u2">② 神経・自律神経</button>
-    <button class="tab-btn" data-unit="u3">③ ホルモン・内分泌</button>
-    <button class="tab-btn" data-unit="u4">④ 血糖量・体温</button>
-    <button class="tab-btn" data-unit="u5">⑤ 生体防御・自然免疫</button>
-    <button class="tab-btn" data-unit="u6">⑥ 獲得免疫・相関図</button>
-    <button class="tab-btn" data-unit="drills">📊 表・図解ドリル</button>
-  </div>
-  <div class="action-btns">
-    <button class="btn btn-primary" onclick="gradeAllVisible()">表示中をまとめて採点</button>
-    <button class="btn btn-accent" onclick="toggleAllExplanations()">全解説を表示/非表示</button>
-    <button class="btn btn-outline" onclick="resetAll()">リセット</button>
   </div>
 </div>
 
-<main id="mainContainer"></main>
+<div class="nav-tabs" id="navTabs">
+  <button class="nav-tab active" data-target="all">すべて表示</button>
+  <button class="nav-tab" data-target="b1">大問1 浸透圧・体液調節</button>
+  <button class="nav-tab" data-target="b2">大問2 脳・神経・自律神経</button>
+  <button class="nav-tab" data-target="b3">大問3 内分泌・ホルモン</button>
+  <button class="nav-tab" data-target="b4">大問4 血糖量・体温調節</button>
+  <button class="nav-tab" data-target="b5">大問5 防御・自然免疫</button>
+  <button class="nav-tab" data-target="b6">大問6 獲得免疫・相関図</button>
+</div>
+
+<div class="paper">
+
+<!-- ==================== 大問1 ==================== -->
+<section class="exam-block" id="b1">
+  <div class="exam-header">
+    <div>
+      <h2>大問1　体液の浸透圧と濃度の調節</h2>
+      <div class="exam-sub">出題範囲：p.52〜p.53、p.60</div>
+    </div>
+    <button class="btn btn-gray" onclick="toggleBank('bank1')">語群を見る</button>
+  </div>
+  <div class="word-bank" id="bank1">
+    <strong>【語群】</strong> 選択的透過性 ／ 半透性 ／ 収縮胞 ／ 塩類細胞 ／ 能動輸送 ／ 等張 ／ 高張 ／ 低張 ／ 少 ／ 多 ／ バソプレシン ／ 鉱質コルチコイド ／ パラトルモン ／ 集合管 ／ 腎細管 ／ 副腎皮質 ／ 副甲状腺
+  </div>
+
+  <!-- 問1 -->
+  <div class="sub-q">
+    <div class="q-lead">問1　細胞膜の性質と単細胞生物の浸透圧調節について、次の文の空欄に適する語を入れよ。（語句の選択は正しい方を選べ）</div>
+    <p>
+      (1) 細胞膜には、溶媒（水分子）のみを通す <input class="blank-in" data-ans="半透性"> と、特定の物質のみを通す <input class="blank-in" data-ans="選択的透過性"> がある。<br>
+      (2) 濃度の異なる溶液が細胞膜をはさんで接したとき、溶質の濃度の
+      <select class="sel-in" data-ans="低い"><option value="">--</option><option>高い</option><option>低い</option></select>
+      方から、溶質の濃度の
+      <select class="sel-in" data-ans="高い"><option value="">--</option><option>高い</option><option>低い</option></select>
+      方へ水分子が移動する。<br>
+      (3) 淡水にすむ生物は、細胞内の浸透圧 <select class="sel-in" data-ans="＞"><option value="">--</option><option>＞</option><option>＜</option></select> 細胞外の浸透圧 になっているので、体内に水が入る。ゾウリムシやミドリムシは <input class="blank-in" data-ans="収縮胞"> を用いて水を体外へ排出する。
+    </p>
+  </div>
+
+  <!-- 問2 -->
+  <div class="sub-q">
+    <div class="q-lead">問2　右の無脊椎動物の浸透圧調節のグラフ（a〜c）を見て、次の問いに答えよ。</div>
+    <div class="svg-wrap">
+      <svg class="diag" width="420" height="230" viewBox="0 0 420 230">
+        <!-- Axes -->
+        <line x1="70" y1="190" x2="380" y2="190" stroke="#111" stroke-width="2"/>
+        <line x1="70" y1="190" x2="70" y2="20" stroke="#111" stroke-width="2"/>
+        <text x="225" y="220" text-anchor="middle" font-size="13" font-weight="bold">外液の塩分濃度 (mM)</text>
+        <text x="25" y="105" text-anchor="middle" font-size="13" font-weight="bold" transform="rotate(-90 25 105)">体液中の塩分濃度 (mM)</text>
+        <text x="60" y="198" font-size="12">0</text>
+        <text x="220" y="205" font-size="12" text-anchor="middle">500</text>
+        <text x="64" y="95" font-size="12" text-anchor="end">500</text>
+        <!-- y=x line (c) -->
+        <line x1="70" y1="190" x2="350" y2="30" stroke="#111" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <text x="195" y="138" font-size="14" font-weight="bold">c</text>
+        <!-- b curve -->
+        <path d="M 70 112 Q 150 105 220 90 L 350 30" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="150" y="96" font-size="14" font-weight="bold" fill="#1d4ed8">b</text>
+        <!-- a curve -->
+        <path d="M 70 102 Q 180 100 220 90 Q 280 78 350 68" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="315" y="62" font-size="14" font-weight="bold" fill="#dc2626">a</text>
+        <!-- horizontal reference -->
+        <line x1="70" y1="168" x2="340" y2="168" stroke="#111" stroke-width="2.2"/>
+        <text x="348" y="172" font-size="13" font-weight="bold">y = k</text>
+      </svg>
+    </div>
+    <p>
+      (1) グラフにおいて、y = k のように外液の濃度によらず体液の濃度が一定のとき、浸透圧調節能力は <select class="sel-in" data-ans="高い"><option value="">--</option><option>高い</option><option>低い</option></select> といえる。<br>
+      (2) 外液に対し浸透圧調節を行わない、塩類濃度が保証されている外洋に生息する種を示す線は <select class="sel-in" data-ans="c"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。<br>
+      (3) 外液が低張な（濃い・<select class="sel-in" data-ans="薄い"><option value="">--</option><option>濃い</option><option>薄い</option></select>）とき浸透圧調節を行う、河口域に生息する種を示す線は <select class="sel-in" data-ans="b"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。<br>
+      (4) 低張なときも高張なときも調節を行う、汽水域や海と川を行き来する種を示す線は <select class="sel-in" data-ans="a"><option value="">--</option><option>a</option><option>b</option><option>c</option></select> である。
+    </p>
+  </div>
+
+  <!-- 問3 -->
+  <div class="sub-q">
+    <div class="q-lead">問3　下図の硬骨魚類の浸透圧調節について、図中の ①〜⑪ に当てはまる語句・記号を下の解答欄に答えよ。</div>
+    <div class="svg-wrap">
+      <svg class="diag" width="760" height="260" viewBox="0 0 760 260">
+        <!-- Left: Marine fish -->
+        <text x="185" y="24" text-anchor="middle" font-size="14" font-weight="bold">① 海水産の硬骨魚類（体液 [①] 外液）</text>
+        <path d="M 65 130 Q 150 65 265 110 L 325 75 L 315 130 L 325 185 L 265 150 Q 150 195 65 130 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+        <circle cx="95" cy="115" r="5" fill="#111"/>
+        <path d="M 125 98 Q 140 130 125 162" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <rect x="140" y="122" width="110" height="16" rx="5" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+        <text x="195" y="134" text-anchor="middle" font-size="12" font-weight="bold">腸</text>
+        <!-- arrows marine -->
+        <line x1="30" y1="130" x2="62" y2="130" stroke="#2563eb" stroke-width="2.5"/>
+        <polygon points="62,130 54,125 54,135" fill="#2563eb"/>
+        <text x="12" y="155" font-size="11" font-weight="bold" fill="#2563eb">[②]を飲む</text>
+
+        <line x1="132" y1="150" x2="132" y2="196" stroke="#dc2626" stroke-width="2.5"/>
+        <polygon points="132,198 127,190 137,190" fill="#dc2626"/>
+        <text x="138" y="212" font-size="11" font-weight="bold" fill="#dc2626">えらの[③]から[④]で塩類放出</text>
+
+        <line x1="210" y1="100" x2="245" y2="62" stroke="#2563eb" stroke-width="2"/>
+        <polygon points="247,60 239,63 244,69" fill="#2563eb"/>
+        <text x="250" y="58" font-size="11" font-weight="bold" fill="#2563eb">体内から水を放出</text>
+
+        <line x1="245" y1="145" x2="270" y2="195" stroke="#2563eb" stroke-width="2"/>
+        <polygon points="272,197 265,191 273,187" fill="#2563eb"/>
+        <text x="220" y="242" font-size="11" font-weight="bold">体液と[⑤]な尿を[⑥]量排出</text>
+
+        <!-- Divider -->
+        <line x1="380" y1="15" x2="380" y2="245" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,4"/>
+
+        <!-- Right: Freshwater fish -->
+        <text x="570" y="24" text-anchor="middle" font-size="14" font-weight="bold">② 淡水産の硬骨魚類（体液 [⑦] 外液）</text>
+        <path d="M 445 130 Q 530 65 645 110 L 705 75 L 695 130 L 705 185 L 645 150 Q 530 195 445 130 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+        <circle cx="475" cy="115" r="5" fill="#111"/>
+        <path d="M 505 98 Q 520 130 505 162" fill="none" stroke="#334155" stroke-width="2.5"/>
+        <rect x="520" y="122" width="110" height="16" rx="5" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+        <text x="575" y="134" text-anchor="middle" font-size="12" font-weight="bold">腸</text>
+        <circle cx="628" cy="108" r="12" fill="#fff" stroke="#334155" stroke-width="1.5"/>
+        <text x="628" y="112" text-anchor="middle" font-size="11" font-weight="bold">腎</text>
+        <!-- arrows freshwater -->
+        <text x="392" y="134" font-size="11" font-weight="bold" fill="#475569">水は[⑧]</text>
+
+        <line x1="512" y1="196" x2="512" y2="152" stroke="#dc2626" stroke-width="2.5"/>
+        <polygon points="512,150 507,158 517,158" fill="#dc2626"/>
+        <text x="470" y="212" font-size="11" font-weight="bold" fill="#dc2626">えらから[⑨]で塩類吸収</text>
+
+        <line x1="635" y1="62" x2="600" y2="95" stroke="#2563eb" stroke-width="2"/>
+        <polygon points="598,97 606,94 601,88" fill="#2563eb"/>
+        <text x="640" y="60" font-size="11" font-weight="bold" fill="#2563eb">体外から水が浸透</text>
+
+        <line x1="635" y1="118" x2="650" y2="192" stroke="#2563eb" stroke-width="2.5"/>
+        <polygon points="651,195 645,188 654,186" fill="#2563eb"/>
+        <text x="575" y="242" font-size="11" font-weight="bold">体液より[⑩]な尿を[⑪]量排出</text>
+      </svg>
+    </div>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="num">①</span><select data-ans="＜"><option value="">--</option><option>＜</option><option>＞</option></select></div>
+      <div class="ans-item"><span class="num">②</span><input data-ans="海水" placeholder="語句"></div>
+      <div class="ans-item"><span class="num">③</span><input data-ans="塩類細胞" placeholder="語句"></div>
+      <div class="ans-item"><span class="num">④</span><input data-ans="能動輸送" placeholder="語句"></div>
+      <div class="ans-item"><span class="num">⑤</span><select data-ans="等張"><option value="">--</option><option>高張</option><option>等張</option><option>低張</option></select></div>
+      <div class="ans-item"><span class="num">⑥</span><select data-ans="少"><option value="">--</option><option>少</option><option>多</option></select></div>
+      <div class="ans-item"><span class="num">⑦</span><select data-ans="＞"><option value="">--</option><option>＜</option><option>＞</option></select></div>
+      <div class="ans-item"><span class="num">⑧</span><input data-ans="飲まない" placeholder="語句"></div>
+      <div class="ans-item"><span class="num">⑨</span><input data-ans="能動輸送" placeholder="語句"></div>
+      <div class="ans-item"><span class="num">⑩</span><select data-ans="低張"><option value="">--</option><option>高張</option><option>等張</option><option>低張</option></select></div>
+      <div class="ans-item"><span class="num">⑪</span><select data-ans="多"><option value="">--</option><option>少</option><option>多</option></select></div>
+    </div>
+  </div>
+
+  <!-- 問4 -->
+  <div class="sub-q">
+    <div class="q-lead">問4　ヒトの体液濃度の調節（p.60）について、3つの調節経路の空欄を埋めよ。</div>
+    <div class="flow-box-wrap">
+      <strong>・水分量の調節：</strong>
+      <span class="box-node">水分減少→体液濃度上昇</span> → <span class="box-node">間脳視床下部</span> →(神経分泌)→ <span class="box-node">脳下垂体後葉</span> →
+      <input class="blank-in" data-ans="バソプレシン"> → <span class="box-node"><input class="blank-in short" data-ans="集合管"> での水の再吸収促進</span> → 体液濃度低下
+    </div>
+    <div class="flow-box-wrap">
+      <strong>・Na⁺濃度の調節：</strong>
+      <span class="box-node">体液中のNa⁺濃度減少</span> → <span class="box-node"><input class="blank-in short" data-ans="副腎皮質"></span> →
+      <input class="blank-in" data-ans="鉱質コルチコイド"> → <span class="box-node"><input class="blank-in short" data-ans="腎細管|じん細管"> でのNa⁺の再吸収促進</span>
+    </div>
+    <div class="flow-box-wrap">
+      <strong>・Ca²⁺濃度の調節：</strong>
+      <span class="box-node">体液中のCa²⁺濃度減少</span> → <span class="box-node"><input class="blank-in short" data-ans="副甲状腺"></span> →
+      <input class="blank-in" data-ans="パラトルモン"> → <span class="box-node"><input class="blank-in short" data-ans="骨"> からのCa²⁺の溶出促進</span>
+    </div>
+  </div>
+
+  <div class="block-actions">
+    <button class="btn btn-blue" onclick="gradeBlock('b1')">大問1を採点</button>
+    <button class="btn btn-gray" onclick="showBlockAnswers('b1')">大問1の解答を表示</button>
+  </div>
+</section>
+
+<!-- ==================== 大問2 ==================== -->
+<section class="exam-block" id="b2">
+  <div class="exam-header">
+    <div>
+      <h2>大問2　神経系・脳の構造と自律神経系</h2>
+      <div class="exam-sub">出題範囲：p.55〜p.56</div>
+    </div>
+    <button class="btn btn-gray" onclick="toggleBank('bank2')">語群を見る</button>
+  </div>
+  <div class="word-bank" id="bank2">
+    <strong>【語群】</strong> 中枢神経系 ／ 末梢神経系 ／ 体性神経系 ／ 自律神経系 ／ シナプス ／ 神経伝達物質 ／ 大脳 ／ 小脳 ／ 間脳 ／ 視床下部 ／ 脳下垂体 ／ 中脳 ／ 延髄 ／ 脳幹 ／ 拮抗 ／ ノルアドレナリン ／ アセチルコリン ／ 胸髄・腰髄 ／ 仙髄 ／ 交感神経幹か神経節 ／ 器官の直前
+  </div>
+
+  <!-- 問1 -->
+  <div class="sub-q">
+    <div class="q-lead">問1　神経系の分類、ニューロン、および脳の断面図（①〜⑦）について答えよ。</div>
+    <p>
+      (1) 脊椎動物の神経系は、脳と脊髄からなる <input class="blank-in" data-ans="中枢神経系"> と、感覚神経・運動神経からなる <input class="blank-in" data-ans="体性神経系"> および交感神経・副交感神経からなる <input class="blank-in" data-ans="自律神経系"> を合わせた <input class="blank-in" data-ans="末梢神経系"> に分類される。<br>
+      (2) 神経細胞（ニューロン）の軸索末端と次の細胞との接続部を <input class="blank-in" data-ans="シナプス"> といい、末端から <input class="blank-in" data-ans="神経伝達物質"> を分泌して興奮を伝える。
+    </p>
+    <div class="svg-wrap">
+      <svg class="diag" width="460" height="250" viewBox="0 0 460 250">
+        <text x="45" y="130" font-size="16" font-weight="bold" stroke="#64748b" fill="none">前</text>
+        <text x="405" y="130" font-size="16" font-weight="bold" stroke="#64748b" fill="none">後</text>
+        <!-- Cerebrum -->
+        <path d="M 110 135 C 90 65, 190 35, 290 55 C 355 70, 365 135, 340 155 C 310 165, 285 145, 260 140 C 225 125, 175 130, 150 155 C 125 162, 115 150, 110 135 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+        <!-- Corpus callosum -->
+        <path d="M 170 115 Q 225 90 275 115" fill="none" stroke="#64748b" stroke-width="3"/>
+        <!-- Diencephalon -->
+        <ellipse cx="220" cy="135" rx="22" ry="15" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+        <!-- Pituitary -->
+        <circle cx="206" cy="164" r="7" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+        <line x1="210" y1="150" x2="207" y2="157" stroke="#334155" stroke-width="2"/>
+        <!-- Midbrain & Medulla -->
+        <path d="M 225 148 Q 242 165 258 215 L 280 210 Q 262 160 245 142 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <!-- Cerebellum -->
+        <ellipse cx="308" cy="166" rx="34" ry="26" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+        <path d="M 282 166 Q 308 158 335 166 M 285 175 Q 308 168 332 175 M 288 156 Q 308 150 328 156" fill="none" stroke="#475569" stroke-width="1.2"/>
+
+        <!-- Leader lines -->
+        <line x1="165" y1="68" x2="115" y2="38" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="108" y="42" text-anchor="end" font-size="13" font-weight="bold" fill="#dc2626">①</text>
+
+        <line x1="242" y1="145" x2="345" y2="42" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="352" y="46" font-size="13" font-weight="bold" fill="#dc2626">②</text>
+
+        <line x1="330" y1="158" x2="385" y2="95" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="392" y="99" font-size="13" font-weight="bold" fill="#dc2626">③</text>
+
+        <line x1="268" y1="196" x2="365" y2="196" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="372" y="200" font-size="13" font-weight="bold" fill="#dc2626">④</text>
+
+        <line x1="200" y1="165" x2="115" y2="178" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="108" y="182" text-anchor="end" font-size="13" font-weight="bold" fill="#dc2626">⑤</text>
+
+        <line x1="215" y1="145" x2="135" y2="218" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="128" y="222" text-anchor="end" font-size="13" font-weight="bold" fill="#dc2626">⑥（間脳の下部）</text>
+
+        <line x1="220" y1="132" x2="115" y2="120" stroke="#1d4ed8" stroke-width="1.6"/>
+        <text x="108" y="124" text-anchor="end" font-size="13" font-weight="bold" fill="#1d4ed8">⑦（視床＋⑥＋⑤）</text>
+      </svg>
+    </div>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="num">①</span><input data-ans="大脳" placeholder="感覚・思考など"></div>
+      <div class="ans-item"><span class="num">②</span><input data-ans="中脳" placeholder="姿勢・瞳孔調節"></div>
+      <div class="ans-item"><span class="num">③</span><input data-ans="小脳" placeholder="からだの平衡"></div>
+      <div class="ans-item"><span class="num">④</span><input data-ans="延髄" placeholder="呼吸・心拍など"></div>
+      <div class="ans-item"><span class="num">⑤</span><input data-ans="脳下垂体" placeholder="ホルモン分泌"></div>
+      <div class="ans-item"><span class="num">⑥</span><input data-ans="視床下部" placeholder="自律神経等の中枢"></div>
+      <div class="ans-item"><span class="num">⑦</span><input data-ans="間脳" placeholder="部位の総称"></div>
+    </div>
+    <p style="margin-top:8px;">
+      (3) 図の ⑦・②・④ を合わせて <input class="blank-in short" data-ans="脳幹"> という。また、呼吸・心臓の拍動・消化管運動・だ液の分泌の中枢は番号 <select class="sel-in" data-ans="④"><option value="">--</option><option>①</option><option>②</option><option>③</option><option>④</option><option>⑥</option></select> にある。
+    </p>
+  </div>
+
+  <!-- 問2 -->
+  <div class="sub-q">
+    <div class="q-lead">問2　自律神経系による調節（p.56）について、下の2つの表の空欄を完成させよ。</div>
+    <p>交感神経と副交感神経は互いに <input class="blank-in short" data-ans="拮抗"> 的に働き、間脳の <input class="blank-in" data-ans="視床下部"> が最高中枢である。</p>
+    <table class="exam-table">
+      <thead>
+        <tr><th>項目</th><th>交感神経</th><th>副交感神経</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>働くときと方向性</td>
+          <td><input data-ans="興奮"> 時（緊張時）・ <input class="blank-in short" style="width:65px" data-ans="寒い"> とき</td>
+          <td><input data-ans="安静"> 時・ <input class="blank-in short" style="width:65px" data-ans="暑い"> とき</td>
+        </tr>
+        <tr>
+          <td>神経伝達物質</td>
+          <td><input data-ans="ノルアドレナリン"></td>
+          <td><input data-ans="アセチルコリン"></td>
+        </tr>
+        <tr>
+          <td>中枢部位</td>
+          <td><input data-ans="脊髄"> （胸髄・腰髄）</td>
+          <td>中脳・延髄・脊髄（仙髄）</td>
+        </tr>
+        <tr>
+          <td>シナプスを形成する場所</td>
+          <td><input data-ans="交感神経幹か神経節|交感神経幹・神経節"></td>
+          <td><input data-ans="器官の直前"></td>
+        </tr>
+        <tr>
+          <td>節後神経の長さ</td>
+          <td><select data-ans="長い"><option value="">--</option><option>長い</option><option>短い</option></select></td>
+          <td><select data-ans="短い"><option value="">--</option><option>長い</option><option>短い</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="exam-table">
+      <thead>
+        <tr><th>器官</th><th>瞳孔</th><th>心臓の拍動</th><th>排尿</th><th>気管・気管支</th><th>消化管(ぜん動)</th><th>皮膚血管</th><th>汗腺(汗)</th><th>立毛筋</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>交感神経</th>
+          <td><select data-ans="散大"><option value="">--</option><option>散大</option><option>縮小</option></select></td>
+          <td><select data-ans="促進"><option value="">--</option><option>促進</option><option>抑制</option></select></td>
+          <td><select data-ans="抑制"><option value="">--</option><option>促進</option><option>抑制</option></select></td>
+          <td><select data-ans="拡張"><option value="">--</option><option>拡張</option><option>収縮</option></select></td>
+          <td><select data-ans="抑制"><option value="">--</option><option>促進</option><option>抑制</option></select></td>
+          <td><select data-ans="収縮"><option value="">--</option><option>収縮</option><option>拡張</option></select></td>
+          <td><select data-ans="促進"><option value="">--</option><option>促進</option><option>抑制</option></select></td>
+          <td><select data-ans="収縮"><option value="">--</option><option>収縮</option><option>弛緩</option></select></td>
+        </tr>
+        <tr>
+          <th>副交感神経</th>
+          <td><select data-ans="縮小"><option value="">--</option><option>散大</option><option>縮小</option></select></td>
+          <td><select data-ans="抑制"><option value="">--</option><option>促進</option><option>抑制</option></select></td>
+          <td><select data-ans="促進"><option value="">--</option><option>促進</option><option>抑制</option></select></td>
+          <td><select data-ans="収縮"><option value="">--</option><option>拡張</option><option>収縮</option></select></td>
+          <td><select data-ans="促進"><option value="">--</option><option>促進</option><option>抑制</option></select></td>
+          <td><select data-ans="分布していない"><option value="">--</option><option>拡張</option><option>分布していない</option></select></td>
+          <td><select data-ans="分布していない"><option value="">--</option><option>抑制</option><option>分布していない</option></select></td>
+          <td><select data-ans="分布していない"><option value="">--</option><option>弛緩</option><option>分布していない</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block-actions">
+    <button class="btn btn-blue" onclick="gradeBlock('b2')">大問2を採点</button>
+    <button class="btn btn-gray" onclick="showBlockAnswers('b2')">大問2の解答を表示</button>
+  </div>
+</section>
+
+<!-- ==================== 大問3 ==================== -->
+<section class="exam-block" id="b3">
+  <div class="exam-header">
+    <div>
+      <h2>大問3　内分泌系とホルモン（ホルモン小テスト再現含む）</h2>
+      <div class="exam-sub">出題範囲：p.57〜p.59・小テスト</div>
+    </div>
+    <button class="btn btn-gray" onclick="toggleBank('bank3')">語群を見る</button>
+  </div>
+  <div class="word-bank" id="bank3">
+    <strong>【語群】</strong> 脳下垂体 ／ 甲状腺 ／ 副甲状腺 ／ 副腎 ／ 皮質 ／ 髄質 ／ すい臓 ／ ランゲルハンス島 ／ 放出ホルモン ／ 放出抑制ホルモン ／ 成長ホルモン ／ 甲状腺刺激ホルモン ／ 副腎皮質刺激ホルモン ／ バソプレシン ／ チロキシン ／ パラトルモン ／ アドレナリン ／ 糖質コルチコイド ／ 鉱質コルチコイド ／ グルカゴン ／ インスリン ／ 神経分泌細胞 ／ 血管 ／ 軸索 ／ 負のフィードバック
+  </div>
+
+  <!-- 問1 -->
+  <div class="sub-q">
+    <div class="q-lead">問1（ホルモン小テスト 問1再現）次の図の ①〜⑧ の内分泌腺・部位の名称を答えよ。</div>
+    <div class="svg-wrap">
+      <svg class="diag" width="560" height="270" viewBox="0 0 560 270">
+        <!-- Body outline -->
+        <circle cx="280" cy="45" r="26" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+        <path d="M 268 70 L 268 85 L 220 100 L 225 220 L 335 220 L 340 100 L 292 85 L 292 70" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+        <!-- Pituitary zoom -->
+        <circle cx="280" cy="42" r="4" fill="#dc2626"/>
+        <line x1="276" y1="42" x2="155" y2="42" stroke="#111" stroke-width="1.2"/>
+        <rect x="35" y="25" width="120" height="32" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="95" y="46" text-anchor="middle" font-size="13" font-weight="bold">①</text>
+
+        <!-- Thyroid front & Parathyroid back -->
+        <path d="M 270 84 Q 280 90 290 84 Q 294 98 286 102 Q 280 94 274 102 Q 266 98 270 84 Z" fill="#fca5a5" stroke="#111" stroke-width="1.2"/>
+        <line x1="290" y1="88" x2="395" y2="55" stroke="#111" stroke-width="1.2"/>
+        <rect x="395" y="38" width="125" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="457" y="58" text-anchor="middle" font-size="13" font-weight="bold">⑤（前面）</text>
+
+        <line x1="290" y1="95" x2="395" y2="112" stroke="#111" stroke-width="1.2"/>
+        <rect x="395" y="96" width="125" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="457" y="116" text-anchor="middle" font-size="13" font-weight="bold">⑥（背面）</text>
+
+        <!-- Adrenal zoom -->
+        <polygon points="245,148 258,136 266,148" fill="#fde047" stroke="#111" stroke-width="1.2"/>
+        <ellipse cx="256" cy="158" rx="10" ry="13" fill="#cbd5e1" stroke="#111" stroke-width="1.2"/>
+        <polygon points="95,120 135,95 145,140" fill="#fef08a" stroke="#111" stroke-width="1.5"/>
+        <polygon points="108,122 132,108 137,133" fill="#fca5a5" stroke="#111" stroke-width="1.2"/>
+        <line x1="245" y1="145" x2="145" y2="122" stroke="#111" stroke-width="1.2"/>
+        <text x="65" y="102" font-size="13" font-weight="bold">②</text>
+        <text x="35" y="138" font-size="13" font-weight="bold">③(外側):</text>
+        <text x="35" y="162" font-size="13" font-weight="bold">④(内側):</text>
+
+        <!-- Pancreas & Islet -->
+        <path d="M 262 155 Q 290 148 312 158 Q 295 168 265 165 Z" fill="#fed7aa" stroke="#111" stroke-width="1.2"/>
+        <line x1="305" y1="160" x2="385" y2="185" stroke="#111" stroke-width="1.2"/>
+        <rect x="385" y="170" width="90" height="30" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="430" y="190" text-anchor="middle" font-size="13" font-weight="bold">⑦</text>
+        <circle cx="515" cy="215" r="24" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="515" y="219" text-anchor="middle" font-size="12" font-weight="bold">⑧</text>
+        <line x1="475" y1="195" x2="493" y2="206" stroke="#111" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="num">①</span><input data-ans="脳下垂体"></div>
+      <div class="ans-item"><span class="num">②</span><input data-ans="副腎"></div>
+      <div class="ans-item"><span class="num">③</span><input data-ans="皮質|副腎皮質"></div>
+      <div class="ans-item"><span class="num">④</span><input data-ans="髄質|副腎髄質"></div>
+      <div class="ans-item"><span class="num">⑤</span><input data-ans="甲状腺"></div>
+      <div class="ans-item"><span class="num">⑥</span><input data-ans="副甲状腺"></div>
+      <div class="ans-item"><span class="num">⑦</span><input data-ans="すい臓|膵臓"></div>
+      <div class="ans-item"><span class="num">⑧</span><input data-ans="ランゲルハンス島"></div>
+    </div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="sub-q">
+    <div class="q-lead">問2（ホルモン小テスト 問2再現）表の空欄にホルモンの名称と骨格を入れよ。</div>
+    <table class="exam-table">
+      <thead>
+        <tr><th>内分泌腺</th><th>ホルモンの名称</th><th>ホルモンの働き</th><th>骨格</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2">間脳視床下部</td>
+          <td><input data-ans="放出ホルモン"></td>
+          <td rowspan="2">前葉のホルモンの分泌調節</td>
+          <td rowspan="2"><select data-ans="ペプチド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr><td><input data-ans="放出抑制ホルモン"></td></tr>
+        <tr>
+          <td rowspan="3">脳下垂体 前葉</td>
+          <td><input data-ans="成長ホルモン"></td>
+          <td>タンパク質合成・Ca²⁺代謝促進・糖代謝促進</td>
+          <td><select data-ans="ペプチド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td><input data-ans="甲状腺刺激ホルモン"></td>
+          <td>甲状腺の発達と甲状腺ホルモンの分泌促進</td>
+          <td><select data-ans="ペプチド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td><input data-ans="副腎皮質刺激ホルモン"></td>
+          <td>副腎皮質の発達と糖質コルチコイドの分泌促進</td>
+          <td><select data-ans="ペプチド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td>脳下垂体 後葉</td>
+          <td><input data-ans="バソプレシン"></td>
+          <td>腎臓、集合管での水の再吸収促進、血圧上昇</td>
+          <td><select data-ans="ペプチド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td>甲状腺</td>
+          <td><input data-ans="チロキシン"></td>
+          <td>代謝・成長の促進</td>
+          <td><select data-ans="アミノ酸系"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td>副甲状腺</td>
+          <td><input data-ans="パラトルモン"></td>
+          <td>血中Ca²⁺濃度の上昇</td>
+          <td><select data-ans="ペプチド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td>副腎 髄質</td>
+          <td><input data-ans="アドレナリン"></td>
+          <td>グリコーゲン分解による血中グルコース濃度上昇</td>
+          <td><select data-ans="アミノ酸系"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td rowspan="2">副腎 皮質</td>
+          <td><input data-ans="糖質コルチコイド"></td>
+          <td>タンパク質分解による血中グルコース濃度上昇</td>
+          <td><select data-ans="ステロイド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td><input data-ans="鉱質コルチコイド"></td>
+          <td>じん細管でのNa⁺の再吸収を促進、K⁺の排出</td>
+          <td><select data-ans="ステロイド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td>すい臓 ランゲルハンス島 A細胞</td>
+          <td><input data-ans="グルカゴン"></td>
+          <td>グリコーゲン分解による血中グルコース濃度上昇</td>
+          <td><select data-ans="ペプチド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+        <tr>
+          <td>すい臓 ランゲルハンス島 B細胞</td>
+          <td><input data-ans="インスリン"></td>
+          <td>グリコーゲン合成、細胞へのグルコース取り込み促進による血中グルコース濃度低下</td>
+          <td><select data-ans="ペプチド"><option value="">--</option><option>ペプチド</option><option>アミノ酸系</option><option>ステロイド</option></select></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 問3 -->
+  <div class="sub-q">
+    <div class="q-lead">問3　神経分泌、フィードバック調節、および自律神経系と内分泌系の比較について空欄を埋めよ。（p.58〜59）</div>
+    <p>
+      (1) 間脳視床下部にある <input class="blank-in" data-ans="神経分泌細胞"> がホルモンを血液中に分泌することを神経分泌という。脳下垂体前葉へは放出ホルモンなどが <input class="blank-in short" data-ans="血管"> を通って運ばれる。一方、後葉のホルモンは視床下部で作られ、神経分泌細胞の <input class="blank-in short" data-ans="軸索"> が後葉までのびて直接血管に分泌される。<br>
+      (2) チロキシンの濃度上昇を視床下部や脳下垂体前葉が感知して放出ホルモン・甲状腺刺激ホルモンの分泌を抑制し、チロキシンの分泌量が減少する調節を <input class="blank-in" data-ans="負のフィードバック|負のフィードバック調節"> 調節という。<br>
+      (3) 自律神経系と内分泌系を比較すると、伝達速度は <select class="sel-in" data-ans="自律神経系"><option value="">--</option><option>自律神経系</option><option>内分泌系</option></select> の方が速く、作用時間は <select class="sel-in" data-ans="内分泌系"><option value="">--</option><option>自律神経系</option><option>内分泌系</option></select> の方が持続的である。またホルモンは <input class="blank-in short" data-ans="受容体"> を持つ <input class="blank-in short" data-ans="標的細胞"> にのみ働く。
+    </p>
+  </div>
+
+  <div class="block-actions">
+    <button class="btn btn-blue" onclick="gradeBlock('b3')">大問3を採点</button>
+    <button class="btn btn-gray" onclick="showBlockAnswers('b3')">大問3の解答を表示</button>
+  </div>
+</section>
+
+<!-- ==================== 大問4 ==================== -->
+<section class="exam-block" id="b4">
+  <div class="exam-header">
+    <div>
+      <h2>大問4　血糖量と体温の調節（血糖量調節小テスト再現含む）</h2>
+      <div class="exam-sub">出題範囲：p.61〜p.63・小テスト</div>
+    </div>
+    <button class="btn btn-gray" onclick="toggleBank('bank4')">語群を見る</button>
+  </div>
+  <div class="word-bank" id="bank4">
+    <strong>【語群】</strong> 間脳視床下部 ／ 放出ホルモン ／ 脳下垂体前葉 ／ 交感神経 ／ 副交感神経 ／ 副腎皮質刺激ホルモン ／ すい臓ランゲルハンス島A細胞 ／ すい臓ランゲルハンス島B細胞 ／ 副腎髄質 ／ 副腎皮質 ／ 成長ホルモン ／ グルカゴン ／ アドレナリン ／ 糖質コルチコイド ／ インスリン ／ グリコーゲン ／ グルコース ／ タンパク質 ／ チロキシン ／ 立毛筋 ／ 皮膚の血管 ／ 心臓の拍動 ／ 発汗
+  </div>
+
+  <!-- 問1 -->
+  <div class="sub-q">
+    <div class="q-lead">問1（血糖量調節 小テスト完全再現）ヒトの血糖は約 <input class="blank-in short" data-ans="0.1|0.1%"> ％である。下のフローチャートの ①〜㉔ に当てはまる語句を答えよ。</div>
+    <div class="svg-wrap">
+      <svg class="diag" width="760" height="470" viewBox="0 0 760 470">
+        <!-- Upper: Increase blood sugar -->
+        <text x="15" y="22" font-size="14" font-weight="bold">● 血糖量の上昇（血糖量が減少したとき）</text>
+        <ellipse cx="75" cy="52" rx="34" ry="18" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/>
+        <text x="75" y="49" text-anchor="middle" font-size="11" font-weight="bold">血糖量</text>
+        <text x="75" y="62" text-anchor="middle" font-size="11" font-weight="bold">減少</text>
+
+        <rect x="25" y="115" width="105" height="34" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="77" y="137" text-anchor="middle" font-size="13" font-weight="bold">①</text>
+
+        <rect x="25" y="245" width="105" height="34" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="77" y="267" text-anchor="middle" font-size="13" font-weight="bold">③</text>
+
+        <rect x="215" y="38" width="160" height="34" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="295" y="60" text-anchor="middle" font-size="13" font-weight="bold">⑦</text>
+
+        <rect x="235" y="112" width="120" height="30" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="295" y="132" text-anchor="middle" font-size="13" font-weight="bold">⑧</text>
+
+        <rect x="235" y="142" width="120" height="30" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="295" y="162" text-anchor="middle" font-size="13" font-weight="bold">⑨</text>
+
+        <!-- Liver & Muscle -->
+        <ellipse cx="620" cy="115" rx="68" ry="62" fill="#f8fafc" stroke="#111" stroke-width="1.5"/>
+        <text x="620" y="75" text-anchor="middle" font-size="12" font-weight="bold">肝臓</text>
+        <text x="620" y="96" text-anchor="middle" font-size="13" font-weight="bold">[⑭]</text>
+        <text x="620" y="118" text-anchor="middle" font-size="11">↓ 分解</text>
+        <text x="620" y="140" text-anchor="middle" font-size="13" font-weight="bold">[⑮]</text>
+        <text x="620" y="158" text-anchor="middle" font-size="10">血中へ放出</text>
+
+        <ellipse cx="620" cy="245" rx="68" ry="56" fill="#f8fafc" stroke="#111" stroke-width="1.5"/>
+        <text x="620" y="208" text-anchor="middle" font-size="12" font-weight="bold">筋肉</text>
+        <text x="620" y="228" text-anchor="middle" font-size="13" font-weight="bold">[⑯]</text>
+        <text x="620" y="248" text-anchor="middle" font-size="11">↓ 分解</text>
+        <text x="620" y="268" text-anchor="middle" font-size="13" font-weight="bold">[⑰]</text>
+        <text x="620" y="285" text-anchor="middle" font-size="10">血中へ放出</text>
+
+        <!-- Arrows upper -->
+        <line x1="75" y1="70" x2="75" y2="112" stroke="#111" stroke-width="2"/>
+        <line x1="109" y1="52" x2="212" y2="52" stroke="#111" stroke-width="2"/>
+        <text x="155" y="45" font-size="11">感知</text>
+
+        <line x1="75" y1="149" x2="75" y2="242" stroke="#111" stroke-width="2"/>
+        <text x="82" y="198" font-size="12" font-weight="bold">②</text>
+
+        <line x1="130" y1="120" x2="213" y2="62" stroke="#111" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <text x="152" y="88" font-size="12" font-weight="bold">④</text>
+        <line x1="130" y1="132" x2="233" y2="128" stroke="#111" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <text x="180" y="124" font-size="12" font-weight="bold">⑤</text>
+
+        <line x1="130" y1="252" x2="233" y2="164" stroke="#111" stroke-width="2"/>
+        <text x="172" y="200" font-size="12" font-weight="bold">⑥</text>
+
+        <line x1="130" y1="265" x2="552" y2="235" stroke="#64748b" stroke-width="2.5"/>
+        <text x="315" y="242" font-size="12" font-weight="bold">⑩</text>
+
+        <line x1="375" y1="55" x2="556" y2="95" stroke="#111" stroke-width="2.5"/>
+        <text x="455" y="68" font-size="12" font-weight="bold">⑪</text>
+
+        <line x1="355" y1="125" x2="552" y2="115" stroke="#111" stroke-width="2.5"/>
+        <text x="455" y="114" font-size="12" font-weight="bold">⑫</text>
+
+        <line x1="355" y1="158" x2="555" y2="215" stroke="#111" stroke-width="2.5"/>
+        <text x="455" y="176" font-size="12" font-weight="bold">⑬</text>
+
+        <!-- Divider -->
+        <line x1="15" y1="312" x2="745" y2="312" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,4"/>
+
+        <!-- Lower: Decrease blood sugar -->
+        <text x="15" y="334" font-size="14" font-weight="bold">● 血糖量の低下（血糖量が増加したとき）</text>
+        <ellipse cx="75" cy="365" rx="34" ry="18" fill="#f1f5f9" stroke="#111" stroke-width="1.5"/>
+        <text x="75" y="362" text-anchor="middle" font-size="11" font-weight="bold">血糖量</text>
+        <text x="75" y="375" text-anchor="middle" font-size="11" font-weight="bold">増加</text>
+
+        <rect x="25" y="418" width="105" height="32" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="77" y="439" text-anchor="middle" font-size="13" font-weight="bold">⑱</text>
+
+        <rect x="215" y="352" width="160" height="36" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="295" y="375" text-anchor="middle" font-size="13" font-weight="bold">⑳</text>
+
+        <line x1="75" y1="383" x2="75" y2="416" stroke="#111" stroke-width="2"/>
+        <line x1="109" y1="365" x2="212" y2="365" stroke="#111" stroke-width="2"/>
+        <line x1="130" y1="428" x2="215" y2="380" stroke="#111" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <text x="175" y="416" font-size="12" font-weight="bold">⑲</text>
+
+        <ellipse cx="620" cy="362" rx="72" ry="38" fill="#f8fafc" stroke="#111" stroke-width="1.5"/>
+        <text x="620" y="340" text-anchor="middle" font-size="11" font-weight="bold">肝臓・筋肉</text>
+        <text x="620" y="358" text-anchor="middle" font-size="12" font-weight="bold">[㉒] → 合成 → [㉓]</text>
+
+        <ellipse cx="620" cy="434" rx="72" ry="30" fill="#f8fafc" stroke="#111" stroke-width="1.5"/>
+        <text x="620" y="426" text-anchor="middle" font-size="11" font-weight="bold">細胞</text>
+        <text x="620" y="444" text-anchor="middle" font-size="12" font-weight="bold">[㉔] の細胞内への取り込み</text>
+
+        <line x1="375" y1="370" x2="546" y2="362" stroke="#111" stroke-width="2.5"/>
+        <line x1="375" y1="372" x2="546" y2="430" stroke="#111" stroke-width="2.5"/>
+        <text x="450" y="362" font-size="12" font-weight="bold">㉑</text>
+      </svg>
+    </div>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="num">①</span><input data-ans="間脳視床下部|視床下部"></div>
+      <div class="ans-item"><span class="num">②</span><input data-ans="放出ホルモン"></div>
+      <div class="ans-item"><span class="num">③</span><input data-ans="脳下垂体前葉"></div>
+      <div class="ans-item"><span class="num">④</span><input data-ans="交感神経"></div>
+      <div class="ans-item"><span class="num">⑤</span><input data-ans="交感神経"></div>
+      <div class="ans-item"><span class="num">⑥</span><input data-ans="副腎皮質刺激ホルモン"></div>
+      <div class="ans-item"><span class="num">⑦</span><input data-ans="すい臓ランゲルハンス島A細胞|ランゲルハンス島A細胞"></div>
+      <div class="ans-item"><span class="num">⑧</span><input data-ans="副腎髄質"></div>
+      <div class="ans-item"><span class="num">⑨</span><input data-ans="副腎皮質"></div>
+      <div class="ans-item"><span class="num">⑩</span><input data-ans="成長ホルモン"></div>
+      <div class="ans-item"><span class="num">⑪</span><input data-ans="グルカゴン"></div>
+      <div class="ans-item"><span class="num">⑫</span><input data-ans="アドレナリン"></div>
+      <div class="ans-item"><span class="num">⑬</span><input data-ans="糖質コルチコイド"></div>
+      <div class="ans-item"><span class="num">⑭</span><input data-ans="グリコーゲン"></div>
+      <div class="ans-item"><span class="num">⑮</span><input data-ans="グルコース"></div>
+      <div class="ans-item"><span class="num">⑯</span><input data-ans="タンパク質"></div>
+      <div class="ans-item"><span class="num">⑰</span><input data-ans="グルコース"></div>
+      <div class="ans-item"><span class="num">⑱</span><input data-ans="間脳視床下部|視床下部"></div>
+      <div class="ans-item"><span class="num">⑲</span><input data-ans="副交感神経"></div>
+      <div class="ans-item"><span class="num">⑳</span><input data-ans="すい臓ランゲルハンス島B細胞|ランゲルハンス島B細胞"></div>
+      <div class="ans-item"><span class="num">㉑</span><input data-ans="インスリン"></div>
+      <div class="ans-item"><span class="num">㉒</span><input data-ans="グルコース"></div>
+      <div class="ans-item"><span class="num">㉓</span><input data-ans="グリコーゲン"></div>
+      <div class="ans-item"><span class="num">㉔</span><input data-ans="グルコース"></div>
+    </div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="sub-q">
+    <div class="q-lead">問2　次のグラフ（食後の濃度変化・腎細管でのグルコース再吸収）および糖尿病・低血糖症について答えよ。（p.62）</div>
+    <div class="svg-wrap">
+      <svg class="diag" width="620" height="200" viewBox="0 0 620 200">
+        <!-- Left Graph -->
+        <text x="150" y="18" text-anchor="middle" font-size="12" font-weight="bold">食事後の濃度変化</text>
+        <line x1="45" y1="165" x2="275" y2="165" stroke="#111" stroke-width="1.5"/>
+        <line x1="45" y1="165" x2="45" y2="30" stroke="#111" stroke-width="1.5"/>
+        <line x1="95" y1="165" x2="95" y2="30" stroke="#94a3b8" stroke-dasharray="3,3"/>
+        <text x="95" y="180" text-anchor="middle" font-size="11">0 (食事)</text>
+        <text x="160" y="194" text-anchor="middle" font-size="11">時間 (分)</text>
+        <!-- Curves A: Glucose, B: Insulin, C: Glucagon -->
+        <polyline points="50,65 95,65 115,38 155,62 260,65" fill="none" stroke="#111" stroke-width="2"/>
+        <text x="122" y="38" font-size="12" font-weight="bold">A</text>
+        <polyline points="50,118 95,115 118,75 160,102 260,115" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <text x="165" y="96" font-size="12" font-weight="bold" fill="#2563eb">B</text>
+        <polyline points="50,140 95,135 125,158 175,148 260,140" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <text x="180" y="143" font-size="12" font-weight="bold" fill="#dc2626">C</text>
+
+        <!-- Right Graph -->
+        <text x="465" y="18" text-anchor="middle" font-size="12" font-weight="bold">腎細管を流れるグルコース量と再吸収・排出量</text>
+        <line x1="355" y1="165" x2="585" y2="165" stroke="#111" stroke-width="1.5"/>
+        <line x1="355" y1="165" x2="355" y2="30" stroke="#111" stroke-width="1.5"/>
+        <text x="470" y="194" text-anchor="middle" font-size="11">腎細管を流れるグルコース量 (mg/分)</text>
+        <!-- Reabsorption -->
+        <polyline points="355,165 445,75 570,75" fill="none" stroke="#111" stroke-width="2.2"/>
+        <text x="495" y="68" font-size="11" font-weight="bold">D (再吸収量)</text>
+        <!-- Excretion -->
+        <polyline points="355,165 445,165 565,65" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="530" y="110" font-size="11" font-weight="bold" fill="#dc2626">E (尿への排出量)</text>
+        <line x1="445" y1="75" x2="445" y2="165" stroke="#64748b" stroke-dasharray="3,3"/>
+        <text x="445" y="178" text-anchor="middle" font-size="10">閾値</text>
+      </svg>
+    </div>
+    <p>
+      (1) 左グラフで、Aはグルコース濃度を示す。では、Bは <input class="blank-in short" data-ans="インスリン"> 、Cは <input class="blank-in short" data-ans="グルカゴン"> の濃度変化である。<br>
+      (2) 右グラフで、腎細管での <input class="blank-in short" data-ans="再吸収"> 許容量を超えてしまい、尿中にグルコースが出てしまう病気を <input class="blank-in short" data-ans="糖尿病"> という。<br>
+      (3) <select class="sel-in" data-ans="Ⅰ型"><option value="">--</option><option>Ⅰ型</option><option>Ⅱ型</option></select> 糖尿病は自己免疫疾患によりランゲルハンス島B細胞が破壊されて起こる。一方、<select class="sel-in" data-ans="Ⅱ型"><option value="">--</option><option>Ⅰ型</option><option>Ⅱ型</option></select> 糖尿病は生活習慣病で、標的細胞の受容体のインスリン反応性の低下などにより起こる。<br>
+      (4) 血糖値が異常に低下し、ふるえや冷や汗、重篤な場合はけいれんや昏睡状態に陥る症状を <input class="blank-in short" data-ans="低血糖症"> という。
+    </p>
+  </div>
+
+  <!-- 問3 -->
+  <div class="sub-q">
+    <div class="q-lead">問3　体温の調節（p.63）について空欄を埋めよ。</div>
+    <p>
+      <strong>・体温が低下したとき（寒冷刺激→感覚神経→間脳視床下部）：</strong><br>
+      　交感神経により、立毛筋が <select class="sel-in" data-ans="収縮"><option value="">--</option><option>収縮</option><option>弛緩</option></select> 、皮膚の血管が <select class="sel-in" data-ans="収縮"><option value="">--</option><option>収縮</option><option>拡張</option></select> 、心臓の拍動が <select class="sel-in" data-ans="促進"><option value="">--</option><option>促進</option><option>抑制</option></select> され（放熱量減少）、さらにアドレナリン・糖質コルチコイド・ <input class="blank-in short" data-ans="チロキシン"> により筋肉・肝臓での代謝が <select class="sel-in" data-ans="促進"><option value="">--</option><option>促進</option><option>抑制</option></select> される（発熱量増加）。<br>
+      <strong>・体温が上昇したとき（温熱刺激→感覚神経→間脳視床下部）：</strong><br>
+      　副交感神経により心臓の拍動と代謝が抑制され（発熱量減少）、交感神経により <input class="blank-in short" data-ans="発汗"> が促進される。さらに、<input class="blank-in" data-ans="交感神経からの作用停止|交感神経の作用停止"> によって立毛筋の弛緩と皮膚の血管の拡張が起こる（放熱量増加）。
+    </p>
+  </div>
+
+  <div class="block-actions">
+    <button class="btn btn-blue" onclick="gradeBlock('b4')">大問4を採点</button>
+    <button class="btn btn-gray" onclick="showBlockAnswers('b4')">大問4の解答を表示</button>
+  </div>
+</section>
+
+<!-- ==================== 大問5 ==================== -->
+<section class="exam-block" id="b5">
+  <div class="exam-header">
+    <div>
+      <h2>大問5　生体防御と自然免疫</h2>
+      <div class="exam-sub">出題範囲：p.64〜p.67</div>
+    </div>
+    <button class="btn btn-gray" onclick="toggleBank('bank5')">語群を見る</button>
+  </div>
+  <div class="word-bank" id="bank5">
+    <strong>【語群】</strong> 自己 ／ 非自己 ／ 好中球 ／ マクロファージ ／ 樹状細胞 ／ NK細胞 ／ ヘルパーT細胞 ／ キラーT細胞 ／ B細胞 ／ 骨髄 ／ 胸腺 ／ リンパ節 ／ パイエル板 ／ 脾臓 ／ 扁桃腺 ／ 角質層 ／ リゾチーム ／ 繊毛 ／ 食作用 ／ 活性酸素 ／ TLR ／ MHCクラスI ／ HLA ／ 補体 ／ ヒスタミン ／ サイトカイン ／ 炎症
+  </div>
+
+  <!-- 問1 -->
+  <div class="sub-q">
+    <div class="q-lead">問1　免疫にかかわる細胞と組織・器官（p.64〜65）について、図の ①〜⑥ と空欄を埋めよ。</div>
+    <p>
+      ・自然免疫に関わる「食細胞」は <input class="blank-in short" data-ans="好中球"> 、<input class="blank-in short" data-ans="マクロファージ"> 、<input class="blank-in short" data-ans="樹状細胞"> の3種である。<br>
+      ・リンパ球のうち自然免疫に関わるのは <input class="blank-in short" data-ans="NK細胞|ナチュラルキラー細胞"> であり、獲得免疫に関わるのは <input class="blank-in" data-ans="ヘルパーT細胞"> 、<input class="blank-in" data-ans="キラーT細胞"> 、<input class="blank-in short" data-ans="B細胞"> である。
+    </p>
+    <div class="svg-wrap">
+      <svg class="diag" width="460" height="260" viewBox="0 0 460 260">
+        <!-- Simple human figure for lymph organs -->
+        <circle cx="230" cy="40" r="22" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+        <path d="M 218 62 L 218 76 L 175 90 L 185 180 L 200 245 L 222 245 L 225 185 L 235 185 L 238 245 L 260 245 L 275 180 L 285 90 L 242 76 L 242 62" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+        <!-- Organs -->
+        <circle cx="230" cy="56" r="4" fill="#dc2626"/>
+        <line x1="226" y1="56" x2="120" y2="38" stroke="#111" stroke-width="1.2"/>
+        <text x="112" y="42" text-anchor="end" font-size="12" font-weight="bold">① (鼻腔・口腔)</text>
+
+        <circle cx="242" cy="74" r="4" fill="#2563eb"/>
+        <line x1="246" y1="74" x2="340" y2="54" stroke="#111" stroke-width="1.2"/>
+        <text x="345" y="58" font-size="12" font-weight="bold">② (リンパ濾胞が中心)</text>
+
+        <path d="M 224 94 L 236 94 L 232 108 L 228 108 Z" fill="#f59e0b" stroke="#111"/>
+        <line x1="234" y1="98" x2="340" y2="105" stroke="#111" stroke-width="1.2"/>
+        <text x="345" y="109" font-size="12" font-weight="bold">③ (T細胞の成熟)</text>
+
+        <ellipse cx="256" cy="128" rx="9" ry="6" fill="#dc2626"/>
+        <line x1="265" y1="128" x2="340" y2="150" stroke="#111" stroke-width="1.2"/>
+        <text x="345" y="154" font-size="12" font-weight="bold">④ (血液中の病原体防御)</text>
+
+        <rect x="215" y="145" width="30" height="22" rx="6" fill="#fed7aa" stroke="#111"/>
+        <line x1="215" y1="156" x2="120" y2="156" stroke="#111" stroke-width="1.2"/>
+        <text x="112" y="160" text-anchor="end" font-size="12" font-weight="bold">⑤ (小腸の免疫組織)</text>
+
+        <line x1="208" y1="196" x2="213" y2="235" stroke="#111" stroke-width="5"/>
+        <line x1="208" y1="215" x2="120" y2="215" stroke="#111" stroke-width="1.2"/>
+        <text x="112" y="219" text-anchor="end" font-size="12" font-weight="bold">⑥ (血球産生・B細胞成熟)</text>
+      </svg>
+    </div>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="num">①</span><input data-ans="扁桃腺"></div>
+      <div class="ans-item"><span class="num">②</span><input data-ans="リンパ節"></div>
+      <div class="ans-item"><span class="num">③</span><input data-ans="胸腺"></div>
+      <div class="ans-item"><span class="num">④</span><input data-ans="脾臓"></div>
+      <div class="ans-item"><span class="num">⑤</span><input data-ans="パイエル板"></div>
+      <div class="ans-item"><span class="num">⑥</span><input data-ans="骨髄"></div>
+    </div>
+  </div>
+
+  <!-- 問2 -->
+  <div class="sub-q">
+    <div class="q-lead">問2　物理的・化学的防御および自然免疫の仕組み（p.66）について空欄を埋めよ。</div>
+    <p>
+      (1) 皮膚表面の <input class="blank-in short" data-ans="角質層"> は死細胞からなり、抗原の侵入を防ぐ。だ液・汗・涙に含まれる <input class="blank-in short" data-ans="リゾチーム"> は細菌の細胞壁を破壊する酵素である。胃液はpH1〜2の強い酸性であり、消化管・呼吸器は粘膜・ <input class="blank-in short" data-ans="繊毛|せん毛"> で異物を排出する。<br>
+      (2) 食細胞は病原体をエンドサイトーシスで取り込み、エンドソームとリソソームが合体し酵素や強力な殺菌作用をもつ <input class="blank-in short" data-ans="活性酸素"> によって分解する。<br>
+      (3) 多くの病原体が共通して持っている分子を認識するパターン認識受容体の代表例を <input class="blank-in short" data-ans="TLR|トル様受容体"> という。
+    </p>
+  </div>
+
+  <!-- 問3 -->
+  <div class="sub-q">
+    <div class="q-lead">問3　NK細胞とMHCの認識、および自然免疫の全体像（p.67）について答えよ。</div>
+    <div class="svg-wrap">
+      <svg class="diag" width="560" height="170" viewBox="0 0 560 170">
+        <!-- Normal Cell -->
+        <rect x="10" y="10" width="255" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="137" y="28" text-anchor="middle" font-size="12" font-weight="bold">正常な有核細胞</text>
+        <circle cx="80" cy="95" r="38" fill="#fff" stroke="#111" stroke-width="1.8"/>
+        <text x="80" y="99" text-anchor="middle" font-size="11">自己の成分</text>
+        <rect x="115" y="88" width="16" height="14" fill="#2563eb"/>
+        <circle cx="205" cy="95" r="34" fill="#e2e8f0" stroke="#111" stroke-width="1.8"/>
+        <text x="205" y="99" text-anchor="middle" font-size="11" font-weight="bold">NK細胞</text>
+        <text x="137" y="148" text-anchor="middle" font-size="11" fill="#15803d" font-weight="bold">[ア]が自己成分を提示→攻撃しない</text>
+
+        <!-- Infected Cell -->
+        <rect x="295" y="10" width="255" height="150" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+        <text x="422" y="28" text-anchor="middle" font-size="12" font-weight="bold">感染細胞・がん細胞</text>
+        <circle cx="365" cy="95" r="38" fill="#fff" stroke="#111" stroke-width="1.8"/>
+        <text x="365" y="99" text-anchor="middle" font-size="11">ウイルス等</text>
+        <circle cx="490" cy="95" r="34" fill="#fecaca" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="490" y="99" text-anchor="middle" font-size="11" font-weight="bold">NK細胞</text>
+        <line x1="454" y1="95" x2="408" y2="95" stroke="#dc2626" stroke-width="2.5"/>
+        <polygon points="405,95 413,90 413,100" fill="#dc2626"/>
+        <text x="422" y="148" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="bold">[ア]減少や異常提示→活性化して破壊</text>
+      </svg>
+    </div>
+    <p>
+      (1) 図中の [ア] に当てはまるほとんどの有核細胞が持つ膜タンパク質は <input class="blank-in short" data-ans="MHCクラスI|MHC|MHC分子"> であり、ヒトでは <input class="blank-in short" data-ans="HLA"> という。<br>
+      (2) 自然免疫の全体像において、病原体に穴をあけて破壊する物質を <input class="blank-in short" data-ans="補体"> 、病原体によって活性化したマスト細胞が分泌し血管拡張・血管透過性を高める物質を <input class="blank-in short" data-ans="ヒスタミン"> という。マクロファージなどが放出し他の免疫細胞を誘導する物質を <input class="blank-in short" data-ans="サイトカイン"> といい、発赤・発熱・はれ・痛みが起こる反応を <input class="blank-in short" data-ans="炎症|炎症反応"> 反応という。
+    </p>
+  </div>
+
+  <div class="block-actions">
+    <button class="btn btn-blue" onclick="gradeBlock('b5')">大問5を採点</button>
+    <button class="btn btn-gray" onclick="showBlockAnswers('b5')">大問5の解答を表示</button>
+  </div>
+</section>
+
+<!-- ==================== 大問6 ==================== -->
+<section class="exam-block" id="b6">
+  <div class="exam-header">
+    <div>
+      <h2>大問6　獲得免疫・抗体・免疫相関図（17年 慈恵医大含む）</h2>
+      <div class="exam-sub">出題範囲：p.68〜p.70</div>
+    </div>
+    <button class="btn btn-gray" onclick="toggleBank('bank6')">語群を見る</button>
+  </div>
+  <div class="word-bank" id="bank6">
+    <strong>【語群】</strong> 可変部 ／ 定常部 ／ H鎖 ／ L鎖 ／ S-S結合 ／ 免疫グロブリン ／ 免疫寛容 ／ TCR ／ B細胞レセプター ／ 形質細胞 ／ 抗体産生細胞 ／ オプソニン化 ／ 免疫記憶細胞 ／ 樹状細胞 ／ B細胞 ／ ヘルパーT細胞 ／ キラーT細胞 ／ 体液 ／ 細胞
+  </div>
+
+  <!-- 問1 -->
+  <div class="sub-q">
+    <div class="q-lead">問1　抗体の模式図（①〜⑤）と免疫寛容（p.68〜69）について答えよ。</div>
+    <div class="svg-wrap">
+      <svg class="diag" width="380" height="220" viewBox="0 0 380 220">
+        <!-- Y-shaped Antibody -->
+        <!-- H chains -->
+        <polyline points="178,195 178,110 130,40" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
+        <polyline points="202,195 202,110 250,40" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
+        <!-- L chains -->
+        <line x1="154" y1="108" x2="112" y2="48" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+        <line x1="226" y1="108" x2="268" y2="48" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+        <!-- S-S bonds -->
+        <line x1="178" y1="125" x2="202" y2="125" stroke="#dc2626" stroke-width="3"/>
+        <line x1="178" y1="138" x2="202" y2="138" stroke="#dc2626" stroke-width="3"/>
+        <line x1="145" y1="95" x2="165" y2="85" stroke="#dc2626" stroke-width="2.5"/>
+        <!-- Variable region highlight -->
+        <line x1="104" y1="62" x2="138" y2="25" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+        <!-- Leaders -->
+        <line x1="118" y1="36" x2="72" y2="24" stroke="#111" stroke-width="1.2"/>
+        <text x="68" y="28" text-anchor="end" font-size="13" font-weight="bold">① (先端部)</text>
+
+        <line x1="178" y1="168" x2="90" y2="168" stroke="#111" stroke-width="1.2"/>
+        <text x="85" y="172" text-anchor="end" font-size="13" font-weight="bold">② (根元部)</text>
+
+        <line x1="258" y1="62" x2="305" y2="48" stroke="#111" stroke-width="1.2"/>
+        <text x="310" y="52" font-size="13" font-weight="bold">③ (短い鎖)</text>
+
+        <line x1="204" y1="184" x2="300" y2="184" stroke="#111" stroke-width="1.2"/>
+        <text x="305" y="188" font-size="13" font-weight="bold">④ (長い鎖)</text>
+
+        <line x1="202" y1="131" x2="295" y2="125" stroke="#dc2626" stroke-width="1.4"/>
+        <text x="300" y="129" font-size="13" font-weight="bold" fill="#dc2626">⑤</text>
+      </svg>
+    </div>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="num">①</span><input data-ans="可変部"></div>
+      <div class="ans-item"><span class="num">②</span><input data-ans="定常部"></div>
+      <div class="ans-item"><span class="num">③</span><input data-ans="L鎖"></div>
+      <div class="ans-item"><span class="num">④</span><input data-ans="H鎖"></div>
+      <div class="ans-item"><span class="num">⑤</span><input data-ans="S-S結合|ジスルフィド結合"></div>
+    </div>
+    <p style="margin-top:8px;">
+      (1) 抗体を構成するタンパク質を <input class="blank-in" data-ans="免疫グロブリン"> といい、1つのB細胞からは <select class="sel-in" data-ans="1種類"><option value="">--</option><option>1種類</option><option>多種類</option></select> の抗体が産生される。<br>
+      (2) ある抗原に対して獲得免疫の反応が見られない状態を <input class="blank-in short" data-ans="免疫寛容"> という。リンパ球の選別では、第1段階で自分の <input class="blank-in short" data-ans="MHC"> を認識できる細胞のみを残し、第2段階で <select class="sel-in" data-ans="反応しない"><option value="">--</option><option>反応する</option><option>反応しない</option></select> 細胞のみを残す（自己を攻撃する細胞を排除する）。
+    </p>
+  </div>
+
+  <!-- 問2 -->
+  <div class="sub-q">
+    <div class="q-lead">問2　細胞性免疫と体液性免疫の過程（p.69〜70）について空欄を埋めよ。</div>
+    <p>
+      (1) 細胞性免疫では、樹状細胞などが抗原提示したMHC分子＋抗原ペプチドを、ヘルパーT細胞やキラーT細胞が <input class="blank-in short" data-ans="TCR"> によって認識し活性化する。キラーT細胞は感染細胞を直接攻撃して破壊し、ヘルパーT細胞はマクロファージや好中球、NK細胞の活性化を行う。<br>
+      (2) 体液性免疫では、B細胞も細胞表面の <input class="blank-in" data-ans="B細胞レセプター"> で抗原を認識・取り込み、ヘルパーT細胞によって活性化される。B細胞は増殖し、<input class="blank-in" data-ans="形質細胞|抗体産生細胞"> に分化して抗体を産生する。<br>
+      (3) 抗体が抗原に結合して凝集（抗原抗体反応）させ不活化し、マクロファージや好中球の食作用を促進させることを <input class="blank-in" data-ans="オプソニン化"> という。また、増殖した細胞の一部は <input class="blank-in" data-ans="免疫記憶細胞"> となり次の侵入に備える。
+    </p>
+  </div>
+
+  <!-- 問3 -->
+  <div class="sub-q">
+    <div class="q-lead">問3（17年 慈恵医大・p.70そのまま）細胞性免疫と体液性免疫の相関図について、1〜5 と X・Y に入る語句を答えよ。</div>
+    <div class="svg-wrap">
+      <svg class="diag" width="440" height="330" viewBox="0 0 440 330">
+        <!-- Antigen -->
+        <rect x="180" y="12" width="60" height="24" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="210" y="29" text-anchor="middle" font-size="12" font-weight="bold">抗原</text>
+        <!-- 1 -->
+        <circle cx="210" cy="68" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="210" y="73" text-anchor="middle" font-size="13" font-weight="bold">1</text>
+        <!-- 3 -->
+        <circle cx="210" cy="126" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="210" y="131" text-anchor="middle" font-size="13" font-weight="bold">3</text>
+        <!-- 2 -->
+        <circle cx="80" cy="126" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="80" y="131" text-anchor="middle" font-size="13" font-weight="bold">2</text>
+        <!-- 5 -->
+        <circle cx="80" cy="196" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="80" y="201" text-anchor="middle" font-size="13" font-weight="bold">5</text>
+        <!-- Antibodies -->
+        <rect x="46" y="245" width="24" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+        <text x="58" y="266" text-anchor="middle" font-size="10">抗体</text>
+        <rect x="88" y="245" width="24" height="32" fill="#fff" stroke="#111" stroke-width="1.2"/>
+        <text x="100" y="266" text-anchor="middle" font-size="10">抗体</text>
+        <!-- Memory cells -->
+        <circle cx="210" cy="186" r="18" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="210" y="183" text-anchor="middle" font-size="10">記憶</text>
+        <text x="210" y="195" text-anchor="middle" font-size="10">細胞</text>
+
+        <circle cx="135" cy="252" r="18" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="135" y="249" text-anchor="middle" font-size="10">記憶</text>
+        <text x="135" y="261" text-anchor="middle" font-size="10">細胞</text>
+
+        <rect x="185" y="242" width="50" height="22" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="210" y="257" text-anchor="middle" font-size="11" font-weight="bold">抗原</text>
+
+        <!-- 4 -->
+        <circle cx="340" cy="126" r="16" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="340" y="131" text-anchor="middle" font-size="13" font-weight="bold">4</text>
+
+        <circle cx="290" cy="252" r="18" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="290" y="249" text-anchor="middle" font-size="10">記憶</text>
+        <text x="290" y="261" text-anchor="middle" font-size="10">細胞</text>
+
+        <circle cx="345" cy="252" r="22" fill="#fff" stroke="#111" stroke-width="1.5"/>
+        <text x="345" y="246" text-anchor="middle" font-size="10">がん</text>
+        <text x="345" y="257" text-anchor="middle" font-size="10">細胞</text>
+        <text x="345" y="268" text-anchor="middle" font-size="10">など</text>
+
+        <!-- Arrows -->
+        <!-- Dashed: antigen stimulus -->
+        <line x1="210" y1="36" x2="210" y2="50" stroke="#111" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <line x1="180" y1="24" x2="80" y2="108" stroke="#111" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <line x1="210" y1="84" x2="210" y2="108" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
+        <line x1="224" y1="74" x2="326" y2="116" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
+        <line x1="194" y1="126" x2="98" y2="126" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
+        <line x1="226" y1="126" x2="322" y2="126" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
+        <!-- Solid: differentiation -->
+        <line x1="80" y1="142" x2="80" y2="178" stroke="#111" stroke-width="1.8"/>
+        <line x1="92" y1="138" x2="128" y2="234" stroke="#111" stroke-width="1.5"/>
+        <line x1="210" y1="142" x2="210" y2="166" stroke="#111" stroke-width="1.5"/>
+        <line x1="332" y1="140" x2="296" y2="234" stroke="#111" stroke-width="1.5"/>
+        <line x1="342" y1="142" x2="345" y2="228" stroke="#111" stroke-width="2.2"/>
+        <text x="358" y="185" font-size="11" font-weight="bold">攻撃</text>
+        <!-- Secretion -->
+        <line x1="72" y1="210" x2="60" y2="243" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
+        <line x1="88" y1="210" x2="100" y2="243" stroke="#111" stroke-width="1.4" stroke-dasharray="2,2"/>
+        <text x="80" y="232" text-anchor="middle" font-size="10">分泌</text>
+        <!-- Labels X, Y -->
+        <line x1="40" y1="292" x2="205" y2="292" stroke="#111" stroke-width="1.5"/>
+        <text x="122" y="312" text-anchor="middle" font-size="13" font-weight="bold">[ X ] 性免疫</text>
+        <line x1="245" y1="292" x2="385" y2="292" stroke="#111" stroke-width="1.5"/>
+        <text x="315" y="312" text-anchor="middle" font-size="13" font-weight="bold">[ Y ] 性免疫</text>
+      </svg>
+    </div>
+    <div class="ans-grid">
+      <div class="ans-item"><span class="num">1</span><input data-ans="樹状細胞"></div>
+      <div class="ans-item"><span class="num">2</span><input data-ans="B細胞"></div>
+      <div class="ans-item"><span class="num">3</span><input data-ans="ヘルパーT細胞"></div>
+      <div class="ans-item"><span class="num">4</span><input data-ans="キラーT細胞"></div>
+      <div class="ans-item"><span class="num">5</span><input data-ans="形質細胞|抗体産生細胞"></div>
+      <div class="ans-item"><span class="num">X</span><input data-ans="体液|体液性免疫"></div>
+      <div class="ans-item"><span class="num">Y</span><input data-ans="細胞|細胞性免疫"></div>
+    </div>
+  </div>
+
+  <div class="block-actions">
+    <button class="btn btn-blue" onclick="gradeBlock('b6')">大問6を採点</button>
+    <button class="btn btn-gray" onclick="showBlockAnswers('b6')">大問6の解答を表示</button>
+  </div>
+</section>
+
+</div>
 
 <script>
-const QUESTIONS = [
-  // ================= Unit 1: 浸透圧・体液濃度 (p.52-53, p.60) =================
-  {
-    id: "q1", unit: "u1", page: "p.52", hot: true, type: "choice",
-    text: "細胞膜の性質のうち、「リン脂質膜＋チャネルやポンプ等の存在により、特定の物質のみを通す性質」を何というか。",
-    choices: ["半透性", "選択的透過性", "能動輸送", "浸透圧"],
-    answer: "選択的透過性",
-    explain: "半透性は「溶媒（水分子）のみを通す性質（リン脂質膜としての性質）」、選択的透過性は「特定の物質のみを通す性質（リン脂質膜＋チャネル・ポンプ等）」です。"
-  },
-  {
-    id: "q2", unit: "u1", page: "p.52", hot: false, type: "choice",
-    text: "濃度の異なる2つの溶液が半透膜をはさんで接しているとき、水分子はどのように移動するか。",
-    choices: [
-      "溶質の濃度の高い方から低い方へ移動する",
-      "溶質の濃度の低い方から高い方へ移動する",
-      "水分子の濃度の低い方から高い方へ移動する",
-      "溶質と溶媒が同じ向きに移動する"
-    ],
-    answer: "溶質の濃度の低い方から高い方へ移動する",
-    explain: "濃度が均一になるように、水が薄い方（溶質濃度が低い方）から濃い方（溶質濃度が高い方）へ移動します。"
-  },
-  {
-    id: "q3", unit: "u1", page: "p.52", hot: true, type: "text",
-    text: "淡水性単細胞生物（ゾウリムシやミドリムシ）は、細胞内の浸透圧が細胞外より高いため体内に水が入ってくる。この水を体外へ排出する細胞小器官を何というか。",
-    answer: ["収縮胞", "しゅうしゅくほう"],
-    explain: "浸透圧とは「水を吸収する力」のことです。細胞内＞細胞外となるため水が入りますが、収縮胞を使って水を体外へ排出します。"
-  },
-  {
-    id: "q4", unit: "u1", page: "p.52", hot: true, type: "choice",
-    text: "無脊椎動物の浸透圧調節のグラフ（横軸：外液の塩分濃度、縦軸：体液中の塩分濃度）において、低張なときも高張なときも体液の塩分濃度をほぼ一定に保ち、汽水域や海と川を行き来する種にみられる曲線はどれか。",
-    choices: [
-      "直線 y = x に重なる（外液と同じ濃度に変化する）",
-      "外液が低張なときだけ水平に近い調節を示す",
-      "外液が低張なときも高張なときもほぼ一定を保つ（調節能力が高い）",
-      "外液が高張なときだけ調節を行う"
-    ],
-    answer: "外液が低張なときも高張なときもほぼ一定を保つ（調節能力が高い）",
-    explain: "グラフの a（ほぼ一定）は汽水域や回遊魚など調節能力が高い種、b（低張側で調節）は河口域、c（y=x）は調節を行わない外洋の種です。"
-  },
-  {
-    id: "q5", unit: "u1", page: "p.53", hot: true, type: "text",
-    text: "海水産の硬骨魚類は、浸透圧が「体液 ＜ 外液」であるため体から水が失われる。そこで海水を飲み、余分な塩分をえらの（　①　）から（　②　）によって排出し、体液と（　③　）な尿を少量排出する。①を漢字で答えよ。",
-    answer: ["塩類細胞", "えんるいさいぼう"],
-    explain: "海水産硬骨魚類：①塩類細胞、②能動輸送、③等張（同じ濃度）。魚類は高張な尿は作れません（ほ乳類は作れます）。"
-  },
-  {
-    id: "q6", unit: "u1", page: "p.53", hot: true, type: "choice",
-    text: "海水産と淡水産の硬骨魚類について、正しい組み合わせはどれか。",
-    choices: [
-      "海水魚：海水を飲む・えらから塩類放出・等張尿を少量 ／ 淡水魚：水を飲まない・えらから塩類吸収・低張尿を多量",
-      "海水魚：海水を飲む・えらから塩類吸収・高張尿を少量 ／ 淡水魚：水を飲む・えらから塩類放出・等張尿を多量",
-      "海水魚：水を飲まない・えらから塩類放出・低張尿を少量 ／ 淡水魚：水を飲まない・えらから塩類吸収・高張尿を多量",
-      "海水魚：海水を飲む・えらから塩類放出・低張尿を多量 ／ 淡水魚：水を飲む・えらから塩類吸収・等張尿を少量"
-    ],
-    answer: "海水魚：海水を飲む・えらから塩類放出・等張尿を少量 ／ 淡水魚：水を飲まない・えらから塩類吸収・低張尿を多量",
-    explain: "淡水魚は体外から水がどんどん浸透してくるため水は飲まず、塩類をえらから能動輸送で取り込み、体液より低張な尿を多量に排出します。"
-  },
-  {
-    id: "q7", unit: "u1", page: "p.60", hot: true, type: "text",
-    text: "体液の水分量が減少し体液濃度が上昇すると、間脳視床下部が感知して脳下垂体後葉から（　）が分泌され、腎臓の集合管での水の再吸収が促進される。",
-    answer: ["バソプレシン"],
-    explain: "バソプレシンは脳下垂体後葉から分泌（合成は視床下部）され、集合管での水の再吸収を促進し、体液濃度を低下させます。"
-  },
-  {
-    id: "q8", unit: "u1", page: "p.60", hot: true, type: "text",
-    text: "体液中のNa⁺濃度が減少すると、副腎皮質から分泌される（　）の働きにより、腎細管でのNa⁺の再吸収が促進される。",
-    answer: ["鉱質コルチコイド", "こうしつコルチコイド"],
-    explain: "鉱質コルチコイド（ステロイドホルモン）は副腎皮質から分泌され、腎細管（じん細管）でのNa⁺の再吸収を促進しK⁺の排出を促します。"
-  },
-  {
-    id: "q9", unit: "u1", page: "p.60", hot: true, type: "text",
-    text: "体液中のCa²⁺濃度が減少すると、副甲状腺から分泌される（　）の働きにより、骨からのCa²⁺の溶出が促進される。",
-    answer: ["パラトルモン"],
-    explain: "パラトルモンは副甲状腺から分泌され、血中Ca²⁺濃度を上昇させます。"
-  },
-
-  // ================= Unit 2: 神経・自律神経 (p.55-56) =================
-  {
-    id: "q10", unit: "u2", page: "p.55", hot: false, type: "choice",
-    text: "末梢神経系のうち、「感覚神経と運動神経」からなる神経系と、「交感神経と副交感神経」からなる神経系の組み合わせとして正しいものはどれか。",
-    choices: [
-      "中枢神経系 ／ 自律神経系",
-      "体性神経系 ／ 自律神経系",
-      "自律神経系 ／ 体性神経系",
-      "体性神経系 ／ 中枢神経系"
-    ],
-    answer: "体性神経系 ／ 自律神経系",
-    explain: "神経系は中枢神経系（脳・脊髄）と末梢神経系（体性神経系［感覚・運動］・自律神経系［交感・副交感］）に分類されます。"
-  },
-  {
-    id: "q11", unit: "u2", page: "p.55", hot: true, type: "text",
-    text: "ニューロン（神経細胞）の軸索の末端と、隣接する細胞との間のわずかなすき間を含む接続部を何というか。",
-    answer: ["シナプス"],
-    explain: "軸索末端から神経伝達物質が放出され、シナプスを介して次の細胞に興奮を伝えます。"
-  },
-  {
-    id: "q12", unit: "u2", page: "p.55", hot: true, type: "choice",
-    text: "脳の構造について、「脳幹」を構成する3つの部位の組み合わせとして正しいものはどれか。",
-    choices: [
-      "大脳・小脳・延髄",
-      "間脳・中脳・延髄",
-      "視床・小脳・脊髄",
-      "大脳・間脳・中脳"
-    ],
-    answer: "間脳・中脳・延髄",
-    explain: "脳幹＝間脳＋中脳＋延髄です。"
-  },
-  {
-    id: "q13", unit: "u2", page: "p.55", hot: true, type: "choice",
-    text: "「姿勢の保持や瞳孔の大きさを調節する中枢」と「呼吸、心臓の拍動、消化管運動、だ液の分泌の中枢」の組み合わせとして正しいものはどれか。",
-    choices: [
-      "間脳 ／ 小脳",
-      "中脳 ／ 延髄",
-      "小脳 ／ 延髄",
-      "大脳 ／ 中脳"
-    ],
-    answer: "中脳 ／ 延髄",
-    explain: "大脳（感覚・随意運動・記憶・思考・感情）、小脳（からだの平衡）、間脳（自律神経・内分泌の中枢）、中脳（姿勢保持・瞳孔の大きさ）、延髄（呼吸・心拍・消化管運動・だ液分泌）。"
-  },
-  {
-    id: "q14", unit: "u2", page: "p.56", hot: true, type: "text",
-    text: "交感神経と副交感神経は多くの器官に分布し、互いに逆の働きをして調節している。このような働きを何というか。（漢字2文字）",
-    answer: ["拮抗", "きっこう"],
-    explain: "互いに反対方向に作用してバランスを保つことを「拮抗（的）」に働くといいます。最高中枢は間脳の視床下部です。"
-  },
-  {
-    id: "q15", unit: "u2", page: "p.56", hot: true, type: "choice",
-    text: "交感神経の末端（効果器側）から放出される主な神経伝達物質と、交感神経が出てくる中枢部位の組み合わせとして正しいものはどれか。",
-    choices: [
-      "アセチルコリン ／ 中脳・延髄・脊髄（仙髄）",
-      "ノルアドレナリン ／ 脊髄（胸髄・腰髄）",
-      "アドレナリン ／ 間脳の視床下部",
-      "ノルアドレナリン ／ 中脳・延髄・脊髄"
-    ],
-    answer: "ノルアドレナリン ／ 脊髄（胸髄・腰髄）",
-    explain: "交感神経：ノルアドレナリン、中枢は脊髄（胸髄・腰髄）、シナプス形成場所は交感神経幹か神経節、節後神経が長い。副交感神経：アセチルコリン、中枢は中脳・延髄・脊髄（仙髄）、器官の直前でシナプス形成、節後神経が短い。"
-  },
-  {
-    id: "q16", unit: "u2", page: "p.56", hot: true, type: "choice",
-    text: "副交感神経が「分布していない」器官（組織）の組み合わせとして正しいものはどれか。",
-    choices: [
-      "瞳孔・心臓・気管",
-      "皮膚血管・汗腺・立毛筋",
-      "消化管・排尿筋・汗腺",
-      "皮膚血管・消化管・立毛筋"
-    ],
-    answer: "皮膚血管・汗腺・立毛筋",
-    explain: "皮膚血管（収縮）・汗腺（促進）・立毛筋（収縮）は交感神経のみが支配しており、副交感神経は分布していません。"
-  },
-
-  // ================= Unit 3: ホルモン・内分泌 (p.57-59 + 小テスト) =================
-  {
-    id: "q17", unit: "u3", page: "p.57", hot: false, type: "choice",
-    text: "内分泌腺と外分泌腺の違いとして正しい説明はどれか。",
-    choices: [
-      "内分泌腺は排出管を通じて血管へ出し、外分泌腺は直接体外へ出す",
-      "内分泌腺はホルモンを直接血管へ放出し、外分泌腺は排出管を通じて汗や消化液などを体外（消化管内含む）へ放出する",
-      "内分泌腺は受容体を持たず、外分泌腺は受容体を持つ",
-      "すい臓のランゲルハンス島は外分泌腺である"
-    ],
-    answer: "内分泌腺はホルモンを直接血管へ放出し、外分泌腺は排出管を通じて汗や消化液などを体外（消化管内含む）へ放出する",
-    explain: "ホルモンは内分泌腺から直接血液中に分泌され、全身に運ばれますが、特定の受容体をもつ標的器官の標的細胞にのみ作用します。"
-  },
-  {
-    id: "q18", unit: "u3", page: "p.58", hot: true, type: "choice",
-    text: "ホルモンの化学的性質（骨格）について、「アミノ酸系」に分類されるホルモンの組み合わせはどれか。",
-    choices: [
-      "インスリンとグルカゴン",
-      "糖質コルチコイドと鉱質コルチコイド",
-      "チロキシンとアドレナリン",
-      "成長ホルモンとバソプレシン"
-    ],
-    answer: "チロキシンとアドレナリン",
-    explain: "骨格の覚え方：アミノ酸系＝チロキシン・アドレナリン、ステロイド＝糖質・鉱質コルチコイド（副腎皮質ホルモン）、ペプチド＝それ以外すべて！"
-  },
-  {
-    id: "q19", unit: "u3", page: "p.58-59", hot: true, type: "text",
-    text: "間脳視床下部にある（　）細胞が、ホルモンを血液中に分泌することを神経分泌という。",
-    answer: ["神経分泌", "しんけいぶんぴつ", "しんけいぶんぴ"],
-    explain: "通常の神経細胞は神経伝達物質をシナプスに分泌しますが、視床下部の神経分泌細胞はホルモンを血管に直接分泌します。"
-  },
-  {
-    id: "q20", unit: "u3", page: "p.59", hot: true, type: "choice",
-    text: "脳下垂体前葉と後葉におけるホルモン分泌の仕組みの違いとして正しいものはどれか。",
-    choices: [
-      "前葉ホルモンは視床下部で作られ軸索を通って運ばれ、後葉ホルモンは血管を通って運ばれる",
-      "視床下部の放出ホルモン・放出抑制ホルモンが血管を通って前葉へ運ばれ前葉でホルモンが作られる。一方、後葉ホルモンは視床下部で作られ、軸索が後葉までのびて直接血管に分泌される",
-      "前葉も後葉もすべて視床下部の神経分泌細胞で作られ軸索で運ばれる",
-      "前葉には放出ホルモンは作用せず、自律神経のみが作用する"
-    ],
-    answer: "視床下部の放出ホルモン・放出抑制ホルモンが血管を通って前葉へ運ばれ前葉でホルモンが作られる。一方、後葉ホルモンは視床下部で作られ、軸索が後葉までのびて直接血管に分泌される",
-    explain: "試験頻出ポイント！後葉ホルモン（バソプレシン等）が作られる場所は「間脳視床下部」であり、後葉は分泌する場所です。"
-  },
-  {
-    id: "q21", unit: "u3", page: "p.59", hot: true, type: "text",
-    text: "チロキシンが十分に分泌されると、視床下部や脳下垂体前葉が感知して放出ホルモンや甲状腺刺激ホルモンの分泌を抑制し、チロキシンの分泌量が減少する。このような調節の仕組みを何というか。",
-    answer: ["負のフィードバック", "負のフィードバック調節"],
-    explain: "結果が原因にさかのぼって抑制する仕組みを「負のフィードバック」、促進する仕組みを「正のフィードバック」といいます。ホルモンの分泌は基本、負のフィードバックです。"
-  },
-  {
-    id: "q22", unit: "u3", page: "p.58", hot: false, type: "choice",
-    text: "甲状腺は気管の（　ア　）側にあり、副甲状腺は（　イ　）側にある。アとイの組み合わせで正しいものはどれか。",
-    choices: ["ア：前面 ／ イ：背面", "ア：背面 ／ イ：前面", "ア：左側 ／ イ：右側", "ア：上部 ／ イ：下部"],
-    answer: "ア：前面 ／ イ：背面",
-    explain: "p.57および小テストの図にある通り、甲状腺は前面、副甲状腺はその背面（裏側）に4つ付着しています。"
-  },
-  {
-    id: "q23", unit: "u3", page: "p.59", hot: false, type: "choice",
-    text: "自律神経系と内分泌系の特徴を比較した記述として誤っているものはどれか。",
-    choices: [
-      "最高中枢はどちらも間脳の視床下部である",
-      "作用経路は、自律神経系が神経、内分泌系が血液である",
-      "伝達速度は自律神経系の方が速く、作用時間は内分泌系の方が持続的である",
-      "自律神経系は主に負のフィードバック調節、内分泌系は拮抗的な調節を行う"
-    ],
-    answer: "自律神経系は主に負のフィードバック調節、内分泌系は拮抗的な調節を行う",
-    explain: "逆です！自律神経系は交感神経と副交感神経が「拮抗的」に働き、内分泌系は「フィードバック調節」を行います。"
-  },
-
-  // ================= Unit 4: 血糖量・体温調節 (p.61-63 + 小テスト) =================
-  {
-    id: "q24", unit: "u4", page: "p.61", hot: false, type: "text",
-    text: "血液中に含まれるグルコースの割合（血糖）は、ヒトでは通常約何％か。（半角数字・小数で答えよ）",
-    answer: ["0.1", "0.1%"],
-    explain: "ヒトの血糖値は約0.1%（約100mg/100mL）に保たれています。"
-  },
-  {
-    id: "q25", unit: "u4", page: "p.61", hot: true, type: "choice",
-    text: "血糖量を「上昇」させるホルモンと、主に作用する標的器官・反応の組み合わせとして正しいものはどれか。",
-    choices: [
-      "グルカゴン・アドレナリン：肝臓でグリコーゲンを分解 ／ 糖質コルチコイド：筋肉でタンパク質を分解",
-      "グルカゴン・インスリン：肝臓でグリコーゲンを分解 ／ アドレナリン：筋肉でタンパク質を合成",
-      "糖質コルチコイド：肝臓でグルコースからグリコーゲンを合成 ／ グルカゴン：細胞へグルコース取り込み",
-      "アドレナリン：副交感神経により分泌 ／ 糖質コルチコイド：視床下部から直接分泌"
-    ],
-    answer: "グルカゴン・アドレナリン：肝臓でグリコーゲンを分解 ／ 糖質コルチコイド：筋肉でタンパク質を分解",
-    explain: "グルカゴン（A細胞）とアドレナリン（副腎髄質）は交感神経の支配を受け肝臓でグリコーゲン→グルコースの分解を促進。糖質コルチコイド（副腎皮質）は前葉の副腎皮質刺激ホルモンにより分泌され筋肉のタンパク質→グルコース（および肝臓での糖新生）を促進します。"
-  },
-  {
-    id: "q26", unit: "u4", page: "p.61", hot: true, type: "choice",
-    text: "血糖量が増加したとき、すい臓のランゲルハンス島B細胞が直接または副交感神経を介して感知して分泌するホルモンとその働きはどれか。",
-    choices: [
-      "グルカゴン：肝臓・筋肉でグルコースを分解する",
-      "インスリン：肝臓・筋肉でグルコースからグリコーゲンを合成し、細胞へのグルコースの取り込みを促進する",
-      "バソプレシン：尿中へのグルコースの再吸収を促進する",
-      "インスリン：筋肉でタンパク質を分解して血中へ放出する"
-    ],
-    answer: "インスリン：肝臓・筋肉でグルコースからグリコーゲンを合成し、細胞へのグルコースの取り込みを促進する",
-    explain: "血糖を下げる唯一の代表的なホルモンがインスリン（ランゲルハンス島B細胞）です。"
-  },
-  {
-    id: "q27", unit: "u4", page: "p.62", hot: true, type: "choice",
-    text: "I型糖尿病とII型糖尿病の説明として正しいものはどれか。",
-    choices: [
-      "I型は生活習慣病で受容体の反応性が低下し、II型は自己免疫疾患でB細胞が破壊される",
-      "I型は自己免疫疾患によりランゲルハンス島B細胞が破壊されインスリンが分泌されなくなる。II型は生活習慣病でインスリン分泌量の低下や標的細胞の受容体のインスリン反応性の低下により起こる",
-      "I型もII型もA細胞が破壊されることで起こる",
-      "糖尿病では腎細管でのグルコース再吸収率が100%を超えるため尿に糖が出ない"
-    ],
-    answer: "I型は自己免疫疾患によりランゲルハンス島B細胞が破壊されインスリンが分泌されなくなる。II型は生活習慣病でインスリン分泌量の低下や標的細胞の受容体のインスリン反応性の低下により起こる",
-    explain: "腎細管での再吸収許容量を超えてしまうために尿中にグルコースが出てしまいます。重度になると脳血管障害・網膜障害・末端の壊死などが起こります。"
-  },
-  {
-    id: "q28", unit: "u4", page: "p.62", hot: false, type: "choice",
-    text: "食事後の血糖濃度・インスリン・グルカゴンの濃度変化グラフについて正しいものはどれか。",
-    choices: [
-      "食後、グルコース増加に伴いインスリンは増加し、グルカゴンは低下する",
-      "食後、グルコース増加に伴いインスリンもグルカゴンも両方増加する",
-      "食後、インスリンは低下し、グルカゴンが急増する",
-      "血中グルコース量が60mg/100mL以下のとき、インスリン分泌量が最大になる"
-    ],
-    answer: "食後、グルコース増加に伴いインスリンは増加し、グルカゴンは低下する",
-    explain: "食後は血糖を下げるためインスリンが分泌され、血糖を上げる必要はないのでグルカゴンは抑制（低下）されます。"
-  },
-  {
-    id: "q29", unit: "u4", page: "p.63", hot: true, type: "choice",
-    text: "体温が「低下」したとき（寒冷刺激）の調節のうち、「放熱量減少」に働く反応と「発熱量増加」に働く反応の正しい組み合わせはどれか。",
-    choices: [
-      "放熱量減少：立毛筋収縮・皮膚血管収縮・心拍促進 ／ 発熱量増加：アドレナリン・糖質コルチコイド・チロキシンによる筋肉・肝臓での代謝促進",
-      "放熱量減少：立毛筋弛緩・皮膚血管拡張 ／ 発熱量増加：発汗促進・代謝抑制",
-      "放熱量減少：発汗促進・皮膚血管収縮 ／ 発熱量増加：インスリン分泌促進",
-      "放熱量減少：心拍抑制・皮膚血管拡張 ／ 発熱量増加：チロキシン分泌抑制"
-    ],
-    answer: "放熱量減少：立毛筋収縮・皮膚血管収縮・心拍促進 ／ 発熱量増加：アドレナリン・糖質コルチコイド・チロキシンによる筋肉・肝臓での代謝促進",
-    explain: "寒冷時は交感神経により立毛筋収縮・皮膚血管収縮・心拍促進が起こり（○放熱量減少）、さらにアドレナリン・糖質コルチコイド・チロキシンが筋肉・肝臓の代謝を促進します（●発熱量増加）。"
-  },
-  {
-    id: "q30", unit: "u4", page: "p.63", hot: true, type: "choice",
-    text: "体温が「上昇」したとき（温熱刺激）の調節において、立毛筋の弛緩と皮膚の血管の拡張を引き起こす直接的な仕組みはどれか。",
-    choices: [
-      "副交感神経からの作用の促進",
-      "交感神経からの作用の停止",
-      "アドレナリンの分泌促進",
-      "チロキシンの分泌促進"
-    ],
-    answer: "交感神経からの作用の停止",
-    explain: "立毛筋と皮膚血管には副交感神経が分布していないため、「交感神経からの作用停止」によって弛緩・拡張し放熱量を増やします！一方、発汗は交感神経によって促進されます。"
-  },
-
-  // ================= Unit 5: 生体防御・自然免疫 (p.64-67) =================
-  {
-    id: "q31", unit: "u5", page: "p.64,66", hot: true, type: "text",
-    text: "物理的・化学的防御において、だ液・汗・涙に含まれ、細菌の細胞壁を破壊する酵素を何というか。",
-    answer: ["リゾチーム"],
-    explain: "皮膚表面の角質層（死細胞）、だ液・汗・涙に含まれるリゾチーム、胃液（強酸性 pH1〜2）や皮脂（弱酸性）、粘膜・繊毛が物理的・化学的防御にあたります。"
-  },
-  {
-    id: "q32", unit: "u5", page: "p.64", hot: true, type: "choice",
-    text: "免疫に関わる細胞のうち、「食細胞（自然免疫）」と「リンパ球（獲得免疫）」の正しい分類はどれか。（※NK細胞はリンパ球だが自然免疫に働く）",
-    choices: [
-      "食細胞：好中球・マクロファージ・樹状細胞 ／ 獲得免疫のリンパ球：ヘルパーT細胞・キラーT細胞・B細胞",
-      "食細胞：B細胞・好中球・NK細胞 ／ 獲得免疫のリンパ球：マクロファージ・樹状細胞",
-      "食細胞：好中球・キラーT細胞 ／ 獲得免疫のリンパ球：樹状細胞・B細胞",
-      "食細胞：マクロファージ・NK細胞 ／ 獲得免疫のリンパ球：好中球・ヘルパーT細胞"
-    ],
-    answer: "食細胞：好中球・マクロファージ・樹状細胞 ／ 獲得免疫のリンパ球：ヘルパーT細胞・キラーT細胞・B細胞",
-    explain: "p.64の分類図そのままです！NK細胞はリンパ球ですが自然免疫に関わります。"
-  },
-  {
-    id: "q33", unit: "u5", page: "p.64", hot: false, type: "choice",
-    text: "自然免疫と獲得免疫の特徴を比較した記述として正しいものはどれか。",
-    choices: [
-      "自然免疫は即座に排除にあたり（24時間以内）免疫記憶がある。獲得免疫は7〜10日かかり免疫記憶がない。",
-      "自然免疫は即座に排除にあたり（24時間以内）免疫記憶はない。獲得免疫は特異的に認識し1回目の応答には7〜10日かかるが免疫記憶がある。",
-      "自然免疫も獲得免疫も免疫記憶があり、抗原提示を必要とする。",
-      "自然免疫は獲得免疫を活性化しない。"
-    ],
-    answer: "自然免疫は即座に排除にあたり（24時間以内）免疫記憶はない。獲得免疫は特異的に認識し1回目の応答には7〜10日かかるが免疫記憶がある。",
-    explain: "自然免疫と獲得免疫は互いに活性化しあって非自己の排除にあたります（例：樹状細胞が抗原提示し、ヘルパーT細胞が好中球やマクロファージを活性化）。"
-  },
-  {
-    id: "q34", unit: "u5", page: "p.65", hot: true, type: "choice",
-    text: "免疫細胞の「産生・分化（一次リンパ器官）」に関わる組織・器官の説明として正しいものはどれか。",
-    choices: [
-      "骨髄：T細胞の成熟が行われる ／ 胸腺：B細胞の成熟が行われる",
-      "骨髄：血球やリンパ球などの産生・分化を行い、B細胞の成熟も行われる ／ 胸腺：骨髄で作られた未熟な細胞からT細胞の成熟が行われる",
-      "脾臓：T細胞の成熟が行われる ／ パイエル板：B細胞の産生が行われる",
-      "リンパ節：赤血球や白血球の産生を行う"
-    ],
-    answer: "骨髄：血球やリンパ球などの産生・分化を行い、B細胞の成熟も行われる ／ 胸腺：骨髄で作られた未熟な細胞からT細胞の成熟が行われる",
-    explain: "B細胞はBone marrow（骨髄）のB、T細胞はThymus（胸腺）のTです。病原体侵入防御（二次リンパ器官）はリンパ節・パイエル板（小腸）・脾臓（血液中の病原体）・扁桃腺（鼻腔・口腔・咽頭）です。"
-  },
-  {
-    id: "q35", unit: "u5", page: "p.65", hot: true, type: "text",
-    text: "小腸にあり、腸管から侵入した病原体に対する免疫反応が起こる組織を何というか。",
-    answer: ["パイエル板", "パイエルばん"],
-    explain: "小腸にあるリンパ組織はパイエル板です。"
-  },
-  {
-    id: "q36", unit: "u5", page: "p.66", hot: true, type: "text",
-    text: "自然免疫で多くの病原体が共通して持っている分子を認識し細胞を活性化する「パターン認識受容体」の代表例である「トル様受容体」をアルファベット3文字で何というか。",
-    answer: ["TLR", "tlr"],
-    explain: "TLR（Toll Like Receptor：トル様受容体）はパターン認識受容体の代表で、細胞膜・細胞質基質・エンドソームに存在します。"
-  },
-  {
-    id: "q37", unit: "u5", page: "p.66", hot: false, type: "choice",
-    text: "食細胞による「食作用」の説明として正しいものはどれか。",
-    choices: [
-      "病原体をエキソサイトーシスで取り込み、ゴルジ体内の酵素で分解する",
-      "病原体をエンドサイトーシスで取り込み（エンドソーム）、リソソームと合体させて酵素や強力な殺菌作用をもつ活性酸素で分解する",
-      "リソソームだけで完全にすべての抗原を分解できるため活性酸素は使わない",
-      "B細胞が主に食作用によって細菌を殺菌する"
-    ],
-    answer: "病原体をエンドサイトーシスで取り込み（エンドソーム）、リソソームと合体させて酵素や強力な殺菌作用をもつ活性酸素で分解する",
-    explain: "p.66の図の通り、エンドソーム＋リソソームの合体と活性酸素による殺菌作用が重要です。"
-  },
-  {
-    id: "q38", unit: "u5", page: "p.67", hot: true, type: "choice",
-    text: "NK細胞（ナチュラルキラー細胞）が正常細胞と感染細胞・がん細胞を見分ける仕組み（MHC）について正しいものはどれか。",
-    choices: [
-      "正常細胞はMHCクラスIを発現せず自己の成分を提示しないためNK細胞に攻撃されない",
-      "正常細胞ではMHCクラスI分子が発現し自己成分を提示しているためNK細胞は活性化しないが、感染細胞ではMHCクラスIの発現が低下したりウイルス由来のタンパク質を提示するためNK細胞が活性化し細胞ごと破壊する",
-      "NK細胞はMHCクラスIをまったく認識せず、抗体のみに結合して破壊する",
-      "ヒトのMHCはTLRと呼ばれる"
-    ],
-    answer: "正常細胞ではMHCクラスI分子が発現し自己成分を提示しているためNK細胞は活性化しないが、感染細胞ではMHCクラスIの発現が低下したりウイルス由来のタンパク質を提示するためNK細胞が活性化し細胞ごと破壊する",
-    explain: "ヒトのMHCは「HLA」といいます（TLRはパターン認識受容体）。"
-  },
-  {
-    id: "q39", unit: "u5", page: "p.67", hot: true, type: "text",
-    text: "自然免疫の全体像において、病原体によって活性化したマスト細胞が分泌し、毛細血管を拡張させ血管透過性を高める物質は何か。",
-    answer: ["ヒスタミン"],
-    explain: "マスト細胞はヒスタミンを分泌→毛細血管拡張・血管透過性亢進→白血球（好中球・マクロファージ等）が血管から組織へ移動しやすくなり、炎症反応（発赤・発熱・はれ・痛み）が起こります。"
-  },
-  {
-    id: "q40", unit: "u5", page: "p.67", hot: false, type: "text",
-    text: "免疫細胞から放出され、標的となる細胞の増殖・分化・活性化・細胞死などを誘導する情報伝達物質の総称を何というか。（例：インターロイキン、インターフェロン、ケモカイン）",
-    answer: ["サイトカイン"],
-    explain: "サイトカインは自己にも、他の免疫細胞にも作用します。補体は病原体に穴をあけて破壊する物質です。"
-  },
-
-  // ================= Unit 6: 獲得免疫・相関図 (p.68-70) =================
-  {
-    id: "q41", unit: "u6", page: "p.68", hot: true, type: "choice",
-    text: "抗体の構造（免疫グロブリン）について誤っているものはどれか。",
-    choices: [
-      "H鎖とL鎖からなり、S-S結合（ジスルフィド結合）によって接続されている",
-      "先端にある「可変部」はB細胞ごとに異なる立体構造をしており、抗原と特異的に結合する",
-      "根元側の「定常部」はどの抗体でも特定の部位で同じ構造をしている",
-      "1つのB細胞からは、刺激を受けた抗原に応じて多種類の抗体が産生される"
-    ],
-    answer: "1つのB細胞からは、刺激を受けた抗原に応じて多種類の抗体が産生される",
-    explain: "「1つのB細胞では、1種類の抗体のみが産生される」が超重要です！"
-  },
-  {
-    id: "q42", unit: "u6", page: "p.69", hot: true, type: "choice",
-    text: "ある抗原に対して獲得免疫の反応が見られない状態を「免疫寛容」という。胸腺などで行われるリンパ球の2段階の選別として正しいものはどれか。",
-    choices: [
-      "第1段階：自己のMHCを認識できる細胞のみ残す ／ 第2段階：自己の成分に反応しない細胞のみ残す（自己を攻撃するものを排除）",
-      "第1段階：自己のMHCを認識できない細胞のみ残す ／ 第2段階：自己の成分に反応する細胞のみ残す",
-      "第1段階：すべてのB細胞を破壊する ／ 第2段階：キラーT細胞のみ残す",
-      "第1段階：非自己に反応しない細胞を残す ／ 第2段階：MHCを持たない細胞を残す"
-    ],
-    answer: "第1段階：自己のMHCを認識できる細胞のみ残す ／ 第2段階：自己の成分に反応しない細胞のみ残す（自己を攻撃するものを排除）",
-    explain: "第1段階で自分のMHCを認識できないと抗原提示を受けられないため排除し、第2段階で自己成分を攻撃してしまうものを排除します。"
-  },
-  {
-    id: "q43", unit: "u6", page: "p.69", hot: true, type: "text",
-    text: "細胞性免疫において、樹状細胞などが提示した抗原（MHC分子＋抗原ペプチド）を、ヘルパーT細胞やキラーT細胞が認識するときに使う細胞表面の受容体をアルファベット3文字で何というか。",
-    answer: ["TCR", "tcr"],
-    explain: "TCR（T細胞受容体）でMHC分子に結合した抗原ペプチドを認識します。"
-  },
-  {
-    id: "q44", unit: "u6", page: "p.69", hot: false, type: "choice",
-    text: "細胞性免疫におけるそれぞれの細胞の働きとして誤っているものはどれか。",
-    choices: [
-      "樹状細胞などが食作用により抗原を取り込み分解して抗原提示をする",
-      "キラーT細胞は抗原に感染した細胞を認識し、直接攻撃して破壊する",
-      "ヘルパーT細胞はマクロファージや好中球、NK細胞の活性化を行う",
-      "キラーT細胞が形質細胞に分化して抗体を産生する"
-    ],
-    answer: "キラーT細胞が形質細胞に分化して抗体を産生する",
-    explain: "形質細胞（抗体産生細胞）に分化して抗体を産生するのは体液性免疫における「B細胞」です。なおキラーT細胞やヘルパーT細胞の一部は免疫記憶細胞になります。"
-  },
-  {
-    id: "q45", unit: "u6", page: "p.70", hot: true, type: "text",
-    text: "体液性免疫において、B細胞が増殖して分化し、抗体を大量に産生するようになる細胞を何というか。",
-    answer: ["形質細胞", "抗体産生細胞", "形質細胞（抗体産生細胞）"],
-    explain: "B細胞は表面のB細胞レセプターで抗原を認識・取り込み、ヘルパーT細胞に活性化されて増殖し、形質細胞（抗体産生細胞）に分化します。一部は免疫記憶細胞になります。"
-  },
-  {
-    id: "q46", unit: "u6", page: "p.70", hot: false, type: "choice",
-    text: "体液性免疫で産生された抗体が抗原と特異的に結合して凝集・不活化し、さらにマクロファージや好中球の食作用を促進する現象を何というか。",
-    choices: ["オプソニン化", "免疫寛容", "フィードバック調節", "エンドサイトーシス"],
-    answer: "オプソニン化",
-    explain: "p.70図の⑦「抗原と結合した抗体は、マクロファージや好中球の食作用を促進させる（オプソニン化）」です。"
-  }
-];
-
-// ================= Data for Interactive Tables & Diagrams =================
-const HORMONES_DATA = [
-  { gland: "間脳視床下部", name: "放出ホルモン / 放出抑制ホルモン", work: "前葉のホルモンの分泌調節", skel: "ペプチド" },
-  { gland: "脳下垂体前葉", name: "成長ホルモン", work: "タンパク質合成・Ca²⁺代謝促進・糖代謝促進", skel: "ペプチド" },
-  { gland: "脳下垂体前葉", name: "甲状腺刺激ホルモン", work: "甲状腺の発達と甲状腺ホルモンの分泌促進", skel: "ペプチド" },
-  { gland: "脳下垂体前葉", name: "副腎皮質刺激ホルモン", work: "副腎皮質の発達と糖質コルチコイドの分泌促進", skel: "ペプチド" },
-  { gland: "脳下垂体後葉", name: "バソプレシン", work: "腎臓、集合管での水の再吸収促進、血圧上昇", skel: "ペプチド" },
-  { gland: "甲状腺", name: "チロキシン", work: "代謝・成長の促進", skel: "アミノ酸系" },
-  { gland: "副甲状腺", name: "パラトルモン", work: "血中Ca²⁺濃度の上昇", skel: "ペプチド" },
-  { gland: "副腎髄質", name: "アドレナリン", work: "グリコーゲン分解による血中グルコース濃度上昇", skel: "アミノ酸系" },
-  { gland: "副腎皮質", name: "糖質コルチコイド", work: "タンパク質分解による血中グルコース濃度上昇", skel: "ステロイド" },
-  { gland: "副腎皮質", name: "鉱質コルチコイド", work: "じん細管でのNa⁺の再吸収を促進、K⁺の排出", skel: "ステロイド" },
-  { gland: "すい臓(ランゲルハンス島A細胞)", name: "グルカゴン", work: "グリコーゲン分解による血中グルコース濃度上昇", skel: "ペプチド" },
-  { gland: "すい臓(ランゲルハンス島B細胞)", name: "インスリン", work: "グリコーゲン合成、細胞へのグルコース取り込み促進による血中グルコース濃度低下", skel: "ペプチド" }
-];
-
-const AUTONOMIC_DATA = [
-  { organ: "瞳孔", symp: "散大", para: "縮小", opts: ["散大", "縮小"] },
-  { organ: "心臓の拍動", symp: "促進", para: "抑制", opts: ["促進", "抑制"] },
-  { organ: "排尿", symp: "抑制", para: "促進", opts: ["促進", "抑制"] },
-  { organ: "気管・気管支", symp: "拡張", para: "収縮", opts: ["拡張", "収縮"] },
-  { organ: "消化管（ぜん動）", symp: "抑制", para: "促進", opts: ["促進", "抑制"] },
-  { organ: "皮膚血管", symp: "収縮", para: "分布していない", opts: ["収縮", "拡張", "分布していない"] },
-  { organ: "汗腺（汗の分泌）", symp: "促進", para: "分布していない", opts: ["促進", "抑制", "分布していない"] },
-  { organ: "立毛筋", symp: "収縮", para: "分布していない", opts: ["収縮", "弛緩", "分布していない"] }
-];
-
-const BLOOD_TEST_FLOW = [
-  { no: "①", label: "血糖量減少を感知する場所（左側）", ans: ["間脳視床下部", "視床下部"] },
-  { no: "②", label: "①から③へ血管で運ばれる物質", ans: ["放出ホルモン"] },
-  { no: "③", label: "②を受けて刺激ホルモンを出す部位", ans: ["脳下垂体前葉"] },
-  { no: "④", label: "①から⑦（すい臓）へつながる神経", ans: ["交感神経"] },
-  { no: "⑤", label: "①から⑧（副腎髄質）へつながる神経", ans: ["交感神経"] },
-  { no: "⑥", label: "③から⑨（副腎皮質）へ作用するホルモン", ans: ["副腎皮質刺激ホルモン"] },
-  { no: "⑦", label: "グルカゴンを出す内分泌腺（臓器＋細胞名）", ans: ["すい臓ランゲルハンス島A細胞", "ランゲルハンス島A細胞"] },
-  { no: "⑧", label: "アドレナリンを出す部位", ans: ["副腎髄質"] },
-  { no: "⑨", label: "糖質コルチコイドを出す部位", ans: ["副腎皮質"] },
-  { no: "⑩", label: "③から筋肉・肝臓側へ直接作用するホルモン", ans: ["成長ホルモン"] },
-  { no: "⑪", label: "⑦から分泌されるホルモン", ans: ["グルカゴン"] },
-  { no: "⑫", label: "⑧から分泌されるホルモン", ans: ["アドレナリン"] },
-  { no: "⑬", label: "⑨から分泌されるホルモン", ans: ["糖質コルチコイド"] },
-  { no: "⑭", label: "肝臓で分解される物質", ans: ["グリコーゲン"] },
-  { no: "⑮", label: "⑭が分解されて血中へ放出される物質", ans: ["グルコース"] },
-  { no: "⑯", label: "筋肉で分解される物質", ans: ["タンパク質"] },
-  { no: "⑰", label: "⑯が分解されて血中へ放出される物質", ans: ["グルコース"] },
-  { no: "⑱", label: "血糖量増加を感知する場所（左側）", ans: ["間脳視床下部", "視床下部"] },
-  { no: "⑲", label: "⑱から⑳へつながる神経", ans: ["副交感神経"] },
-  { no: "⑳", label: "インスリンを出す内分泌腺（臓器＋細胞名）", ans: ["すい臓ランゲルハンス島B細胞", "ランゲルハンス島B細胞"] },
-  { no: "㉑", label: "⑳から分泌されるホルモン", ans: ["インスリン"] },
-  { no: "㉒", label: "肝臓・筋肉で合成の材料となる物質", ans: ["グルコース"] },
-  { no: "㉓", label: "㉒から合成される物質", ans: ["グリコーゲン"] },
-  { no: "㉔", label: "細胞内へ取り込まれる物質", ans: ["グルコース"] }
-];
-
-const IMMUNE_MAP_DATA = [
-  { key: "1", label: "図中の 1（抗原を取り込み3や4に提示）", ans: ["樹状細胞"] },
-  { key: "2", label: "図中の 2（抗原の刺激を受け3に活性化される）", ans: ["B細胞"] },
-  { key: "3", label: "図中の 3（1から抗原提示を受け2や4を活性化）", ans: ["ヘルパーT細胞"] },
-  { key: "4", label: "図中の 4（がん細胞などを直接攻撃する）", ans: ["キラーT細胞"] },
-  { key: "5", label: "図中の 5（2が分化し、抗体を分泌する）", ans: ["形質細胞", "抗体産生細胞"] },
-  { key: "X", label: "X性免疫（2・5・抗体が関わる免疫）", ans: ["体液", "体液性免疫"] },
-  { key: "Y", label: "Y性免疫（4が直接攻撃する免疫）", ans: ["細胞", "細胞性免疫"] }
-];
-
-let currentUnit = "all";
-let showAllExp = false;
-const userResults = {}; // id -> true/false
-
-function normalize(str) {
-  return (str || "")
+function norm(s) {
+  return (s || "")
     .trim()
     .replace(/\s+/g, "")
     .replace(/　/g, "")
-    .replace(/Ａ/g, "A").replace(/Ｂ/g, "B")
-    .replace(/（/g, "(").replace(/）/g, ")")
+    .replace(/Ａ/g, "A").replace(/Ｂ/g, "B").replace(/Ｉ/g, "I")
+    .replace(/－/g, "-").replace(/ー/g, "-")
     .toLowerCase();
 }
 
-function updateStats() {
-  const total = QUESTIONS.length;
-  const correctCount = Object.values(userResults).filter(v => v === true).length;
-  const pct = total ? Math.round((correctCount / total) * 100) : 0;
-  document.getElementById("scoreText").textContent = `正答: ${correctCount} / ${total} 問`;
-  document.getElementById("rateText").textContent = `(${pct}%)`;
-  document.getElementById("progressFill").style.width = `${pct}%`;
+function getFields(scopeEl) {
+  return Array.from(scopeEl.querySelectorAll("input[data-ans], select[data-ans]"));
 }
 
-function render() {
-  const main = document.getElementById("mainContainer");
-  main.innerHTML = "";
+function checkField(el) {
+  const expectedList = el.dataset.ans.split("|").map(x => norm(x));
+  const val = norm(el.value);
+  const ok = val !== "" && expectedList.includes(val);
+  el.classList.remove("ok", "ng");
+  el.classList.add(ok ? "ok" : "ng");
 
-  if (currentUnit !== "drills") {
-    const unitNames = {
-      u1: "① 浸透圧・体液濃度の調節（p.52〜53, p.60）",
-      u2: "② 神経系・脳・自律神経系（p.55〜56）",
-      u3: "③ ホルモン・内分泌系（p.57〜59・小テスト）",
-      u4: "④ 血糖量・体温の調節（p.61〜63・小テスト）",
-      u5: "⑤ 生体防御・自然免疫（p.64〜67）",
-      u6: "⑥ 獲得免疫・免疫寛容・相関図（p.68〜70）"
-    };
+  // show answer tag if wrong
+  let tag = el.nextElementSibling;
+  if (!tag || !tag.classList.contains("ans-tag")) {
+    tag = document.createElement("span");
+    tag.className = "ans-tag";
+    el.insertAdjacentElement("afterend", tag);
+  }
+  const primaryAns = el.dataset.ans.split("|")[0];
+  if (!ok) {
+    tag.textContent = `[正:${primaryAns}]`;
+    tag.classList.add("show");
+  } else {
+    tag.textContent = "";
+    tag.classList.remove("show");
+  }
+  return ok;
+}
 
-    const filtered = currentUnit === "all"
-      ? QUESTIONS
-      : QUESTIONS.filter(q => q.unit === currentUnit);
+function gradeBlock(blockId) {
+  const block = document.getElementById(blockId);
+  const fields = getFields(block);
+  fields.forEach(checkField);
+  updateTotalScore();
+}
 
-    let lastUnit = "";
-    filtered.forEach((q, idx) => {
-      if (q.unit !== lastUnit) {
-        const h = document.createElement("div");
-        h.className = "section-title";
-        h.textContent = unitNames[q.unit];
-        main.appendChild(h);
-        lastUnit = q.unit;
-      }
-      main.appendChild(createQuestionCard(q, idx + 1));
+function gradeAll() {
+  const fields = getFields(document);
+  fields.forEach(checkField);
+  updateTotalScore();
+}
+
+function updateTotalScore() {
+  const fields = getFields(document);
+  const total = fields.length;
+  const correct = fields.filter(el => el.classList.contains("ok")).length;
+  document.getElementById("totalScore").textContent = `得点: ${correct} / ${total}`;
+}
+
+let allShown = false;
+function showBlockAnswers(blockId) {
+  const block = document.getElementById(blockId);
+  getFields(block).forEach(el => {
+    const primaryAns = el.dataset.ans.split("|")[0];
+    el.value = primaryAns;
+    el.classList.remove("ng");
+    el.classList.add("ok");
+    const tag = el.nextElementSibling;
+    if (tag && tag.classList.contains("ans-tag")) tag.classList.remove("show");
+  });
+  updateTotalScore();
+}
+
+function toggleAllAnswers() {
+  allShown = !allShown;
+  if (allShown) {
+    getFields(document).forEach(el => {
+      const primaryAns = el.dataset.ans.split("|")[0];
+      el.value = primaryAns;
+      el.classList.remove("ng");
+      el.classList.add("ok");
+      const tag = el.nextElementSibling;
+      if (tag && tag.classList.contains("ans-tag")) tag.classList.remove("show");
     });
-  }
-
-  if (currentUnit === "all" || currentUnit === "drills") {
-    const dh = document.createElement("div");
-    dh.className = "section-title";
-    dh.textContent = "📊 重要表・図解 完全攻略ドリル（小テスト＆定期考査必出）";
-    main.appendChild(dh);
-    renderDrills(main);
-  }
-}
-
-function createQuestionCard(q, num) {
-  const card = document.createElement("div");
-  card.className = "q-card";
-  card.id = `card_${q.id}`;
-  if (userResults[q.id] === true) card.classList.add("correct");
-  if (userResults[q.id] === false) card.classList.add("incorrect");
-
-  const unitLabel = {
-    u1: "浸透圧・体液", u2: "神経・自律神経", u3: "ホルモン",
-    u4: "血糖・体温", u5: "自然免疫", u6: "獲得免疫"
-  }[q.unit];
-
-  let inputHtml = "";
-  if (q.type === "choice") {
-    inputHtml = `<div class="choices">` + q.choices.map((c, i) => `
-      <label class="choice-label">
-        <input type="radio" name="ans_${q.id}" value="${escapeHtml(c)}">
-        <span>${escapeHtml(c)}</span>
-      </label>
-    `).join("") + `</div>`;
   } else {
-    inputHtml = `
-      <div class="text-answer-row">
-        <input type="text" class="text-input" id="ans_${q.id}" placeholder="解答を入力してください...">
-      </div>
-    `;
+    resetAll();
   }
-
-  card.innerHTML = `
-    <div class="q-meta">
-      <span class="badge badge-unit">${unitLabel}</span>
-      <span class="badge badge-page">${q.page}</span>
-      ${q.hot ? '<span class="badge badge-hot">頻出・小テスト範囲</span>' : ''}
-    </div>
-    <div class="q-text">Q${num}. ${escapeHtml(q.text)}</div>
-    ${inputHtml}
-    <div class="q-footer">
-      <button class="btn btn-primary" onclick="checkOne('${q.id}')">判定する</button>
-      <button class="btn btn-outline" onclick="showAnswerOne('${q.id}')">答えを見る</button>
-    </div>
-    <div class="feedback ${showAllExp ? 'show info' : ''}" id="fb_${q.id}">
-      ${showAllExp ? `<strong>正解：</strong>${escapeHtml(Array.isArray(q.answer) ? q.answer[0] : q.answer)}<br>${escapeHtml(q.explain)}` : ''}
-    </div>
-  `;
-  return card;
-}
-
-function checkOne(id) {
-  const q = QUESTIONS.find(x => x.id === id);
-  const card = document.getElementById(`card_${id}`);
-  const fb = document.getElementById(`fb_${id}`);
-  let userVal = "";
-
-  if (q.type === "choice") {
-    const checked = document.querySelector(`input[name="ans_${id}"]:checked`);
-    if (!checked) {
-      fb.className = "feedback show info";
-      fb.innerHTML = "選択肢を選んでから判定してください。";
-      return;
-    }
-    userVal = checked.value;
-  } else {
-    userVal = document.getElementById(`ans_${id}`).value;
-    if (!userVal.trim()) {
-      fb.className = "feedback show info";
-      fb.innerHTML = "解答を入力してから判定してください。";
-      return;
-    }
-  }
-
-  let isOk = false;
-  if (q.type === "choice") {
-    isOk = userVal === q.answer;
-  } else {
-    const normUser = normalize(userVal);
-    isOk = q.answer.some(a => normalize(a) === normUser);
-  }
-
-  userResults[id] = isOk;
-  card.classList.remove("correct", "incorrect");
-  card.classList.add(isOk ? "correct" : "incorrect");
-
-  const dispAns = Array.isArray(q.answer) ? q.answer[0] : q.answer;
-  fb.className = `feedback show ${isOk ? "ok" : "ng"}`;
-  fb.innerHTML = `<strong>${isOk ? "⭕ 正解！" : "❌ 不正解"}</strong>（正解：${escapeHtml(dispAns)}）<br>${escapeHtml(q.explain)}`;
-  updateStats();
-}
-
-function showAnswerOne(id) {
-  const q = QUESTIONS.find(x => x.id === id);
-  const fb = document.getElementById(`fb_${id}`);
-  const dispAns = Array.isArray(q.answer) ? q.answer[0] : q.answer;
-  fb.className = "feedback show info";
-  fb.innerHTML = `<strong>正解：</strong>${escapeHtml(dispAns)}<br>${escapeHtml(q.explain)}`;
-}
-
-function gradeAllVisible() {
-  const filtered = currentUnit === "all"
-    ? QUESTIONS
-    : (currentUnit === "drills" ? [] : QUESTIONS.filter(q => q.unit === currentUnit));
-  filtered.forEach(q => checkOne(q.id));
-}
-
-function toggleAllExplanations() {
-  showAllExp = !showAllExp;
-  render();
+  updateTotalScore();
 }
 
 function resetAll() {
-  for (const k in userResults) delete userResults[k];
-  showAllExp = false;
-  updateStats();
-  render();
-}
-
-// ================= Drills Rendering =================
-function renderDrills(container) {
-  // 1. Hormones Table Drill
-  const d1 = document.createElement("div");
-  d1.className = "drill-card";
-  const allHormoneNames = HORMONES_DATA.map(h => h.name);
-  d1.innerHTML = `
-    <h3>ドリル1：ホルモン完全網羅テーブル（p.58・小テスト）</h3>
-    <p style="font-size:0.86rem;color:var(--muted);">各内分泌腺から分泌される「ホルモン名」と「骨格」を選んで判定してください。（※小テストで満点必須の表です）</p>
-    <table class="study-table" id="hormoneTable">
-      <thead>
-        <tr><th>内分泌腺</th><th>ホルモンの名称</th><th>主な働き</th><th>骨格</th></tr>
-      </thead>
-      <tbody>
-        ${HORMONES_DATA.map((h, i) => `
-          <tr>
-            <td><strong>${h.gland}</strong></td>
-            <td>
-              <select class="cell-select" id="h_name_${i}">
-                <option value="">-- 選択 --</option>
-                ${allHormoneNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")}
-              </select>
-              <span class="ans-hint" id="h_name_hint_${i}"></span>
-            </td>
-            <td>${h.work}</td>
-            <td>
-              <select class="cell-select" id="h_skel_${i}">
-                <option value="">-- 選択 --</option>
-                <option value="ペプチド">ペプチド</option>
-                <option value="アミノ酸系">アミノ酸系</option>
-                <option value="ステロイド">ステロイド</option>
-              </select>
-              <span class="ans-hint" id="h_skel_hint_${i}"></span>
-            </td>
-          </tr>
-        `).join("")}
-      </tbody>
-    </table>
-    <button class="btn btn-primary" onclick="gradeHormoneTable()">ホルモン表を採点</button>
-    <button class="btn btn-outline" onclick="fillHormoneTable()">解答を表示</button>
-  `;
-  container.appendChild(d1);
-
-  // 2. Autonomic Nervous System Table Drill
-  const d2 = document.createElement("div");
-  d2.className = "drill-card";
-  d2.innerHTML = `
-    <h3>ドリル2：自律神経の働く方向性まとめ（p.56）</h3>
-    <p style="font-size:0.86rem;color:var(--muted);">交感神経と副交感神経が各器官に与える作用を選択してください。「分布していない」に注意！</p>
-    <table class="study-table">
-      <thead>
-        <tr><th>器官</th><th>交感神経</th><th>副交感神経</th></tr>
-      </thead>
-      <tbody>
-        ${AUTONOMIC_DATA.map((a, i) => `
-          <tr>
-            <td><strong>${a.organ}</strong></td>
-            <td>
-              <select class="cell-select" id="a_symp_${i}">
-                <option value="">-- 選択 --</option>
-                ${a.opts.map(o => `<option value="${o}">${o}</option>`).join("")}
-              </select>
-              <span class="ans-hint" id="a_symp_hint_${i}"></span>
-            </td>
-            <td>
-              <select class="cell-select" id="a_para_${i}">
-                <option value="">-- 選択 --</option>
-                ${a.opts.map(o => `<option value="${o}">${o}</option>`).join("")}
-              </select>
-              <span class="ans-hint" id="a_para_hint_${i}"></span>
-            </td>
-          </tr>
-        `).join("")}
-      </tbody>
-    </table>
-    <button class="btn btn-primary" onclick="gradeAutonomicTable()">自律神経表を採点</button>
-    <button class="btn btn-outline" onclick="fillAutonomicTable()">解答を表示</button>
-  `;
-  container.appendChild(d2);
-
-  // 3. Blood Sugar Mini-test Reproduction
-  const d3 = document.createElement("div");
-  d3.className = "drill-card";
-  d3.innerHTML = `
-    <h3>ドリル3：血糖量調節 小テスト完全再現（①〜㉔）</h3>
-    <p style="font-size:0.86rem;color:var(--muted);">テストプリント「生物基礎 血糖量調節 小テスト（24点満点）」の①〜㉔をすべて入力して練習できます。</p>
-    <div class="flow-grid">
-      ${BLOOD_TEST_FLOW.map((b, i) => `
-        <div class="flow-box">
-          <label>${b.no} ${b.label}</label>
-          <input type="text" class="cell-input" id="bs_${i}" placeholder="用語を入力">
-          <span class="ans-hint" id="bs_hint_${i}"></span>
-        </div>
-      `).join("")}
-    </div>
-    <button class="btn btn-primary" onclick="gradeBloodTest()">小テスト①〜㉔を採点</button>
-    <button class="btn btn-outline" onclick="fillBloodTest()">模範解答を表示</button>
-  `;
-  container.appendChild(d3);
-
-  // 4. Immune Map (Jikei Univ.) + Antibody Parts
-  const d4 = document.createElement("div");
-  d4.className = "drill-card";
-  d4.innerHTML = `
-    <h3>ドリル4：免疫相関図（17年 慈恵医大・p.70）＆ 抗体構造（p.68）</h3>
-    <p style="font-size:0.86rem;color:var(--muted);">細胞性免疫と体液性免疫の相関図（1〜5, X, Y）および抗体の構造（赤シートクリックで確認可）の総仕上げです。</p>
-    <div class="flow-grid">
-      ${IMMUNE_MAP_DATA.map((m, i) => `
-        <div class="flow-box">
-          <label>${m.label}</label>
-          <input type="text" class="cell-input" id="im_${i}" placeholder="用語を入力">
-          <span class="ans-hint" id="im_hint_${i}"></span>
-        </div>
-      `).join("")}
-    </div>
-    <button class="btn btn-primary" onclick="gradeImmuneMap()">相関図を採点</button>
-    <button class="btn btn-outline" onclick="fillImmuneMap()">解答を表示</button>
-    <hr style="margin:16px 0;border:none;border-top:1px solid var(--border);">
-    <p style="font-size:0.9rem;font-weight:700;">【赤シート確認】抗体の構造（クリックで表示）</p>
-    <ul style="font-size:0.9rem;margin:0;padding-left:20px;">
-      <li>抗原と特異的に結合する先端部：<span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">可変部</span></li>
-      <li>どの抗体でも同じ構造の根元部：<span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">定常部</span></li>
-      <li>Y字をつくる2種類の鎖：長い鎖 <span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">H鎖</span> と 短い鎖 <span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">L鎖</span></li>
-      <li>H鎖とL鎖、H鎖同士をつなぐ結合：<span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">S-S結合（ジスルフィド結合）</span></li>
-      <li>抗体を構成するタンパク質の総称：<span class="red-sheet-ans" onclick="this.classList.toggle('revealed')">免疫グロブリン</span></li>
-    </ul>
-  `;
-  container.appendChild(d4);
-}
-
-// Drill grading helpers
-function gradeHormoneTable() {
-  HORMONES_DATA.forEach((h, i) => {
-    const nEl = document.getElementById(`h_name_${i}`);
-    const sEl = document.getElementById(`h_skel_${i}`);
-    const nHint = document.getElementById(`h_name_hint_${i}`);
-    const sHint = document.getElementById(`h_skel_hint_${i}`);
-
-    nEl.classList.remove("cell-ok", "cell-ng");
-    sEl.classList.remove("cell-ok", "cell-ng");
-    if (nEl.value === h.name) {
-      nEl.classList.add("cell-ok"); nHint.textContent = "";
-    } else {
-      nEl.classList.add("cell-ng"); nHint.textContent = `正解: ${h.name}`;
-    }
-    if (sEl.value === h.skel) {
-      sEl.classList.add("cell-ok"); sHint.textContent = "";
-    } else {
-      sEl.classList.add("cell-ng"); sHint.textContent = `正解: ${h.skel}`;
+  allShown = false;
+  getFields(document).forEach(el => {
+    el.value = "";
+    el.classList.remove("ok", "ng");
+    const tag = el.nextElementSibling;
+    if (tag && tag.classList.contains("ans-tag")) {
+      tag.textContent = "";
+      tag.classList.remove("show");
     }
   });
-}
-function fillHormoneTable() {
-  HORMONES_DATA.forEach((h, i) => {
-    document.getElementById(`h_name_${i}`).value = h.name;
-    document.getElementById(`h_skel_${i}`).value = h.skel;
-    document.getElementById(`h_name_hint_${i}`).textContent = "";
-    document.getElementById(`h_skel_hint_${i}`).textContent = "";
-    document.getElementById(`h_name_${i}`).classList.add("cell-ok");
-    document.getElementById(`h_skel_${i}`).classList.add("cell-ok");
-  });
+  updateTotalScore();
 }
 
-function gradeAutonomicTable() {
-  AUTONOMIC_DATA.forEach((a, i) => {
-    const sEl = document.getElementById(`a_symp_${i}`);
-    const pEl = document.getElementById(`a_para_${i}`);
-    const sHint = document.getElementById(`a_symp_hint_${i}`);
-    const pHint = document.getElementById(`a_para_hint_${i}`);
-    sEl.classList.remove("cell-ok", "cell-ng");
-    pEl.classList.remove("cell-ok", "cell-ng");
-    if (sEl.value === a.symp) { sEl.classList.add("cell-ok"); sHint.textContent = ""; }
-    else { sEl.classList.add("cell-ng"); sHint.textContent = `正解: ${a.symp}`; }
-    if (pEl.value === a.para) { pEl.classList.add("cell-ok"); pHint.textContent = ""; }
-    else { pEl.classList.add("cell-ng"); pHint.textContent = `正解: ${a.para}`; }
-  });
-}
-function fillAutonomicTable() {
-  AUTONOMIC_DATA.forEach((a, i) => {
-    document.getElementById(`a_symp_${i}`).value = a.symp;
-    document.getElementById(`a_para_${i}`).value = a.para;
-    document.getElementById(`a_symp_hint_${i}`).textContent = "";
-    document.getElementById(`a_para_hint_${i}`).textContent = "";
-    document.getElementById(`a_symp_${i}`).classList.add("cell-ok");
-    document.getElementById(`a_para_${i}`).classList.add("cell-ok");
-  });
+function toggleBank(id) {
+  document.getElementById(id).classList.toggle("show");
 }
 
-function gradeBloodTest() {
-  BLOOD_TEST_FLOW.forEach((b, i) => {
-    const el = document.getElementById(`bs_${i}`);
-    const hint = document.getElementById(`bs_hint_${i}`);
-    el.classList.remove("cell-ok", "cell-ng");
-    const ok = b.ans.some(a => normalize(a) === normalize(el.value));
-    if (ok) { el.classList.add("cell-ok"); hint.textContent = ""; }
-    else { el.classList.add("cell-ng"); hint.textContent = `正解: ${b.ans[0]}`; }
-  });
-}
-function fillBloodTest() {
-  BLOOD_TEST_FLOW.forEach((b, i) => {
-    const el = document.getElementById(`bs_${i}`);
-    el.value = b.ans[0];
-    el.classList.remove("cell-ng"); el.classList.add("cell-ok");
-    document.getElementById(`bs_hint_${i}`).textContent = "";
-  });
-}
-
-function gradeImmuneMap() {
-  IMMUNE_MAP_DATA.forEach((m, i) => {
-    const el = document.getElementById(`im_${i}`);
-    const hint = document.getElementById(`im_hint_${i}`);
-    el.classList.remove("cell-ok", "cell-ng");
-    const ok = m.ans.some(a => normalize(a) === normalize(el.value));
-    if (ok) { el.classList.add("cell-ok"); hint.textContent = ""; }
-    else { el.classList.add("cell-ng"); hint.textContent = `正解: ${m.ans[0]}`; }
-  });
-}
-function fillImmuneMap() {
-  IMMUNE_MAP_DATA.forEach((m, i) => {
-    const el = document.getElementById(`im_${i}`);
-    el.value = m.ans[0];
-    el.classList.remove("cell-ng"); el.classList.add("cell-ok");
-    document.getElementById(`im_hint_${i}`).textContent = "";
-  });
-}
-
-function escapeHtml(s) {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-document.getElementById("unitTabs").addEventListener("click", (e) => {
-  if (!e.target.classList.contains("tab-btn")) return;
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+document.getElementById("navTabs").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("nav-tab")) return;
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
   e.target.classList.add("active");
-  currentUnit = e.target.dataset.unit;
-  render();
+  const target = e.target.dataset.target;
+  document.querySelectorAll(".exam-block").forEach(b => {
+    b.style.display = (target === "all" || b.id === target) ? "block" : "none";
+  });
 });
 
-updateStats();
-render();
+// Init total count
+updateTotalScore();
 </script>
 </body>
 </html>
